@@ -1,0 +1,172 @@
+Build "Stakeout" — an off-market deal sourcing + AI screening platform for
+search-fund searchers, independent sponsors, and first-time SMB acquirers.
+Think "Grata/Sourcescrub for people who can't afford Grata": the user defines
+an acquisition thesis, Stakeout surfaces off-market small businesses matching
+it from public alternative-data signals, and one click generates an AI
+screening brief and an owner-outreach letter. You know NOTHING about prior
+context; everything you need is in this prompt.
+
+## WHO IT'S FOR
+Searchers (search funds), independent sponsors, and individual buyers hunting
+$500K-$10M EBITDA businesses. They pay out of pocket, today they either pay
+$20K+/yr for enterprise tools (Grata, Sourcescrub) or grind manual lists from
+Google Maps and state registries. They congregate on Searchfunder, Twitter/X,
+and acquisition-entrepreneurship Discords. They are sophisticated buyers —
+the product must feel like serious deal software, not a consumer app.
+
+## THE CORE INSIGHT (build around this)
+Off-market sourcing is the highest-value, most manual job in small-company
+acquisition. The signals that flag a good target — steady hiring, owner
+tenure, SBA debt, patents, longevity, fragmented local markets — are all in
+PUBLIC data, but no one has packaged them self-serve at prosumer pricing.
+AI now makes the synthesis step (signals → screening judgment) automatic.
+Stakeout = a target feed with "why we flagged this" evidence + an instant
+AI analyst brief per company.
+
+## STACK (match exactly — this is a proven, deployable setup)
+- React 19 + Vite + TypeScript, Tailwind CSS v3.
+- recharts for charts, framer-motion for subtle animation, lucide-react icons.
+- Supabase for auth (email magic-link) + Postgres. All user tables RLS'd to
+  auth.uid(). Company/signal data lives in shared read-only tables.
+- Deploy target: Vercel. Dev server on port 5200.
+- ONE Anthropic-backed serverless endpoint at /api/chat.ts (Vercel function,
+  classic (req, res) handler). ANTHROPIC_API_KEY from a non-VITE env var
+  (server-only). Origin-lock it, rate-limit per IP, validate every input
+  against a strict allowlist (mode must be in a fixed Set; reject otherwise).
+  Never expose the key to the client. Add a Vite dev plugin proxying /api/*
+  so it works on localhost:5200 without vercel dev.
+
+## DATA LAYER (the heart — build real, but scope it tightly)
+Do NOT attempt live scraping of the whole economy in v1. Ship 3 "anchor
+verticals" with real ingested data, plus the ingestion pipeline as code:
+- Anchor verticals: HVAC/plumbing services, dental practices, and niche
+  manufacturing — classic search-fund targets, all in Texas to start.
+- Write Node/TypeScript ingestion scripts (scripts/ingest/) that pull from
+  FREE public sources into Supabase:
+  1. State corporate registries with free bulk data (Texas Comptroller /
+     Secretary of State public datasets) — company name, address, formation
+     date (longevity signal), registered agent.
+  2. SBA 7(a) and 504 loan public datasets (CSV downloads from sba.gov /
+     data.gov) — which businesses carry SBA debt, loan size, approval year
+     (a maturing SBA loan is a strong owner-transition signal).
+  3. USPTO PatentsView API (free) — patent activity by assignee (moat signal
+     for manufacturing targets).
+  4. Adzuna jobs API (free tier) — active job postings per company (hiring
+     momentum signal).
+  5. OpenStreetMap/Overpass — location density for market-fragmentation
+     scoring.
+- Normalize into tables: companies, signals (typed: longevity, sba_loan,
+  hiring, patent, fragmentation), and a computed target_score per company
+  with a transparent scoring function in src/engine/score.ts (pure TS,
+  unit-tested with vitest — deterministic, every score explainable).
+- Run the pipeline once during the build so the deployed app has REAL data
+  (target: 2,000+ real Texas companies across the 3 verticals). Keep raw
+  source URLs on every signal row — provenance is the trust feature.
+
+## PAGES & FLOWS (v1, shippable in days)
+1. Landing (/) — hero, the pitch, live sample target card (real data,
+   identifying details blurred until signup), how-it-works, pricing, FAQ.
+   SEO-optimized.
+2. Auth — Supabase magic-link. Let visitors browse 3 blurred sample targets
+   anonymously; full feed requires signup; >10 unlocked targets requires the
+   paid plan (gate UI real, Stripe wiring stubbed).
+3. Thesis builder (/thesis) — the user describes what they want to buy in
+   plain English ("HVAC services in DFW, $1-3M EBITDA proxy, owner likely
+   near retirement"). /api/chat mode "parse_thesis" converts it to structured
+   filters (vertical, geo, size proxies, signal weights). Show the parsed
+   filters for confirmation — the user can hand-edit every field.
+4. Target feed (/targets) — ranked list of matching companies. Each card:
+   name, location, age, signal chips ("SBA loan 2018 · $1.2M", "14 active
+   job posts", "23 yrs in business"), target score with an expandable "why
+   we flagged this" panel listing every signal WITH its source link. Filter,
+   sort, save to pipeline. Dense data-table aesthetic.
+5. Target detail + AI brief (/targets/:id) — full signal history, map,
+   similar companies. "Generate screening brief" button → /api/chat mode
+   "screen" produces a structured memo: business overview inferred from
+   signals, why-now (owner-transition logic), risks, questions to ask the
+   owner, suggested valuation framing (explicitly labeled as a heuristic
+   range, never presented as advice). Cache briefs in Supabase so repeat
+   views are free. "Draft outreach letter" button → mode "outreach" writes
+   a personalized, non-cringe letter to the owner referencing the public
+   signals.
+6. Pipeline (/pipeline) — kanban of saved targets: Identified → Contacted →
+   In Conversation → LOI. Simple drag or button-based stage moves.
+7. Public teaser (/t/:id) — a shareable, OG-image-friendly anonymized target
+   card ("23-year-old HVAC company, North Dallas, SBA loan maturing, hiring")
+   with a "See the full profile on Stakeout" CTA. This is the growth loop —
+   searchers share finds in communities.
+
+## WHAT /api/chat.ts DOES (the only LLM surface — allowlisted modes)
+- "parse_thesis": plain-English thesis → strict JSON filters. max_tokens ~400.
+- "screen": company row + all its signals → structured screening memo JSON
+  (sections fixed by the server prompt). The LLM reasons over PROVIDED
+  signals only — the server prompt forbids inventing facts; every claim in
+  the memo must cite which signal supports it. max_tokens ~900.
+- "outreach": company + signals + buyer's one-line intro → outreach letter.
+  max_tokens ~400.
+Server builds all system prompts; client can never inject system content.
+Deterministic scoring stays in src/engine/score.ts — the LLM never computes
+the score.
+
+## WHAT TO MOCK VS BUILD REAL
+- BUILD REAL: ingestion scripts + one real ingestion run (real Texas data in
+  the deployed DB), scoring engine with vitest tests, thesis parsing, target
+  feed/detail/pipeline, all three /api/chat modes, Supabase auth + RLS,
+  shareable teaser pages, landing page.
+- MOCK/DEFER: Stripe checkout (build the paywall UI + plan gating, stub the
+  charge), email alerts for new matches (UI toggle only), additional states
+  and verticals (architecture supports them; ship Texas × 3 verticals),
+  CRM integrations (later).
+
+## DESIGN DIRECTION (premium deal-software grade — NO AI SLOP)
+EXPLICITLY FORBIDDEN: purple/indigo gradients, glassmorphism, emoji in UI,
+bubbly rounded cards, pastel "AI startup" look, center-everything marketing
+templates.
+DO THIS INSTEAD:
+- Palette: ink (#0B0C0E) on warm paper (#FAFAF7); single accent: hunter
+  green (#1A5632) or signal amber (#B45309) — pick ONE. Hairline 1px rules,
+  low-opacity borders, printed-prospectus feel.
+- Type: serif display for headlines and big numbers ("Newsreader" or
+  "Source Serif 4") + grotesque/mono for data and UI ("Geist" or "IBM Plex
+  Sans" with "IBM Plex Mono" for figures). tabular-nums everywhere money or
+  counts appear.
+- Layout: dense, gridded, left-aligned, data-room aesthetic. Target cards
+  read like deal sheets, not social cards. Motion: subtle fades only.
+- Bar: a search-fund principal should think "this looks like software my
+  fund would pay for."
+
+## LANDING / SEO COPY
+- One-liner (hero h1): "Find the deals brokers never see."
+- Subhead: "Stakeout scans public signals — SBA loans, hiring, longevity,
+  patents — to surface off-market businesses that match your acquisition
+  thesis, then writes the screening brief in seconds."
+- Primary CTA: "Build your thesis — free"
+- Sections: the problem (great businesses never hit a broker's list), how it
+  works (thesis → signals → brief → outreach), the signals we track (with
+  real source names — provenance sells), pricing ($0 explorer / $99/mo
+  operator), FAQ. Programmatic SEO stubs: an indexable page per
+  vertical × metro ("Off-market HVAC companies in Dallas-Fort Worth")
+  rendered from real aggregate data.
+- Footer disclaimer: informational tool, not investment, legal, or
+  brokerage advice; all data from public sources.
+
+## DONE CRITERIA (verify before claiming done)
+1. `npm run dev` serves on :5200; `npm run build` passes, zero TS errors.
+2. `npm test` passes — score.ts has real unit tests against hand-computed
+   expected scores; thesis-filter validation tested.
+3. The DB contains 2,000+ REAL companies with signals from at least 3 of the
+   5 public sources, each signal carrying a provenance URL.
+4. Full flow works end-to-end: plain-English thesis → parsed filters →
+   ranked real-data feed → target detail → generated screening brief (real
+   /api/chat call) → outreach letter → save to pipeline → shareable teaser
+   URL renders.
+5. Anonymous browsing shows blurred samples; signup unlocks; >10 unlocks
+   hits the (stubbed) paywall; RLS verified — one user cannot read another's
+   pipeline.
+6. /api/chat rejects unknown modes and oversized inputs, never leaks the
+   key, works on localhost via the dev proxy.
+7. Design passes the "fund-grade software" bar — none of the forbidden
+   patterns appear anywhere.
+Build it all, then run the dev server and walk the entire flow yourself —
+including one real ingestion run and one real screening brief — before
+reporting done.

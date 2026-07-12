@@ -1,0 +1,144 @@
+Build "Superday" — a web app that runs a finance student through a realistic
+investment-banking / private-equity "superday" exam and outputs a graded,
+shareable "Deal-Ready Score." Think LeetCode/HackerRank, but for finance
+modeling and deal judgment instead of coding. You know NOTHING about prior
+context; everything you need is here.
+
+## WHO IT'S FOR
+US college + MBA students recruiting for IB/PE/equity-research roles. They are
+anxious, deadline-driven, and already pay $20-49/mo for prep tools and up to
+$5K for Wall Street Prep. The product must FEEL like elite Wall Street software:
+serious, fast, intimidatingly polished — never cute, never generic.
+
+## THE CORE INSIGHT (build around this)
+AI has made BUILDING a model trivial. The scarce, testable skill now is
+DEFENDING and AUDITING a model under pressure. Competing tools are flashcard
+quizzers — they test vocabulary. Superday is different: the user builds/adjusts
+a real model in the browser, then an AI managing director interrogates their
+assumptions and grades the defense. That interrogation loop is the whole moat.
+
+## STACK (match exactly — this is a proven, deployable setup)
+- React 19 + Vite + TypeScript, Tailwind CSS v3.
+- recharts for charts, framer-motion for animation, lucide-react for icons.
+- Supabase for auth (email magic-link) + Postgres. Tables RLS'd to auth.uid().
+- Deploy target: Vercel. Dev server on port 5200.
+- ONE Anthropic-backed serverless endpoint at /api/chat.ts (Vercel function,
+  classic (req, res) handler). It reads ANTHROPIC_API_KEY from a non-VITE env
+  var (server-only). Origin-lock it, rate-limit per IP, validate every input
+  against a strict allowlist (mode must be one of a fixed Set; reject anything
+  else). NEVER expose the key to the client; the client only ever POSTs to
+  /api/chat. Add a Vite dev plugin that proxies /api/* to the function so it
+  works on localhost:5200 without vercel dev.
+
+## DETERMINISTIC FINANCE ENGINE (build real, do NOT mock)
+Write a pure-TypeScript module src/engine/lbo.ts that computes a leveraged
+buyout: given entry EBITDA, entry multiple, debt/equity split, a debt schedule
+(interest rate, mandatory amortization, cash sweep), revenue/margin growth
+assumptions, and exit multiple/year → it returns the full sources & uses, an
+annual debt paydown schedule, exit equity value, MOIC, and IRR. Also write
+src/engine/dcf.ts (unlevered FCF projection → WACC discount → enterprise value,
+implied share price) for the second deal type. These MUST be deterministic and
+unit-tested with vitest (src/engine/lbo.test.ts, dcf.test.ts) — the score's
+credibility depends on the math being provably correct. The LLM never does
+arithmetic; it only judges JUDGMENT.
+
+## PAGES & FLOWS (v1, shippable in days)
+1. Landing page (/) — hero, the pitch, a "Start a Superday" CTA, a live sample
+   scorecard, social proof placeholder, FAQ, footer. SEO-optimized.
+2. Auth — Supabase email magic-link. Gate saving scores behind login, but let a
+   user RUN one full superday anonymously (capture email at the scorecard).
+3. The Superday exam (/superday) — a timed, multi-stage flow:
+   a. BRIEF: AI presents a 1-page mini-CIM for a fictional company (name, sector,
+      financials, a few qualitative notes). For v1, ship 5 hand-authored mini-CIMs
+      as JSON in src/data/scenarios/ (do NOT generate at runtime — authored
+      scenarios are higher quality and free). A countdown timer runs.
+   b. BUILD: an in-browser model workspace. The user inputs the key assumptions
+      (entry multiple, leverage, growth, margins, exit) into clean numeric fields;
+      the deterministic engine computes MOIC/IRR live and renders a debt-paydown
+      chart (recharts) and a returns summary. This is the heart of the product —
+      make it feel like a real model, tight and responsive.
+   c. DEFENSE: an AI managing-director chat. It asks 4-6 adaptive, pointed
+      questions about the user's specific numbers ("You assumed a 6x exit on a 5x
+      entry — defend the multiple expansion." "Your leverage implies a 6.5x debt/
+      EBITDA — is that financeable in this sector?"). It reacts to their actual
+      inputs and their answers. Text-based in v1 (voice is a later upgrade).
+   d. DEBRIEF: a scored scorecard. Overall Deal-Ready Score (0-100) + a
+      percentile, plus per-dimension breakdown (Model Accuracy [deterministic,
+      from engine outputs vs. a reasonable band], Assumption Quality, Defense
+      Under Pressure, Communication). Show specific, brutal-but-fair feedback per
+      dimension with the reasoning. Include a "Share your scorecard" button that
+      generates a clean public image/URL.
+4. Public scorecard (/score/:id) — a shareable, beautiful, OG-image-friendly
+   page showing the score, percentile, and dimension bars. This is the growth
+   loop — it must look screenshot-worthy in a Discord/Twitter feed.
+5. Dashboard (/me) — past attempts, best score, retry CTA, season-pass upsell.
+
+## WHAT /api/chat.ts DOES (the only LLM surface)
+A single endpoint with a small fixed set of modes (allowlisted):
+- mode "interrogate": input = the scenario + the user's model inputs + computed
+  engine outputs + conversation so far → returns the MD's next question (short,
+  pointed, reactive). Bounded max_tokens (~200).
+- mode "grade": input = the full transcript + model inputs + engine outputs →
+  returns STRICT JSON: { overall, percentile, dimensions:[{name,score,feedback}],
+  summary }. Server prompt enforces the rubric and the JSON schema; reject/repair
+  malformed output. Bounded max_tokens (~700).
+The server builds the system prompt from the validated scenario+screen; the
+client may NOT inject arbitrary system prompts. Deterministic engine outputs are
+passed IN so the model grades judgment, not arithmetic.
+
+## WHAT TO MOCK VS BUILD REAL
+- BUILD REAL: the LBO + DCF engines (with tests), the timed exam flow, the model
+  workspace + live charts, the /api/chat endpoint with both modes, Supabase auth,
+  saving + retrieving scores, the public shareable scorecard, the landing page.
+- MOCK / DEFER: voice interviewer (text only in v1); percentile is computed from
+  a seeded baseline distribution in code until real attempt data accrues (label
+  it honestly); employer/club B2B dashboard (later); payments (build the upsell UI
+  and gate, but Stripe wiring can be a stub for v1).
+
+## DESIGN DIRECTION (premium finance-grade — NO AI SLOP)
+EXPLICITLY FORBIDDEN: purple/indigo gradients, glassmorphism, emoji in UI,
+rounded-everything bubbly cards, generic "AI startup" pastel look, Inter-on-white
+blandness, center-everything marketing-template layouts.
+DO THIS INSTEAD:
+- Palette: near-black ink (#0A0B0D) on warm off-white (#FAFAF7), with a single
+  restrained accent — deep finance green (#0B6E4F) OR oxblood (#7A1F2B). One
+  accent only. Generous use of hairline rules (1px, low-opacity borders) like a
+  Bloomberg terminal or a printed pitchbook.
+- Type: a serif display for headlines and big numbers (e.g. "Fraunces" or
+  "Newsreader" or "Source Serif 4") paired with a precise grotesque/mono for
+  data and UI (e.g. "Geist", "IBM Plex Sans" + "IBM Plex Mono" for figures).
+  Tabular-nums on every financial figure. Numbers should feel typeset, not typed.
+- Layout: dense, gridded, data-room aesthetic. Left-aligned. Tables with real
+  rules. Tight vertical rhythm. The scorecard should look like a graded exam from
+  a top bank, not a SaaS dashboard. Subtle framer-motion transitions only — no
+  bouncy springs.
+- The whole thing should make a 21-year-old recruiting for Goldman think "this is
+  the real thing."
+
+## LANDING / SEO COPY
+- One-liner (hero h1): "Pass your superday before it happens."
+- Subhead: "Superday runs you through a real IB/PE deal exam — a timed mini-CIM,
+  an in-browser model build, and an MD grilling you on every assumption — then
+  scores how deal-ready you actually are."
+- Primary CTA: "Run your first superday — free"
+- Sections: the problem (recruiting is a black box; quizzes don't test modeling),
+  how it works (3 steps with the exam stages), the Deal-Ready Score (what it
+  measures + sample scorecard), who it's for (IB/PE/ER recruits, finance clubs),
+  FAQ. Target SEO terms: "investment banking superday practice", "LBO modeling
+  test practice", "PE interview model test", "finance recruiting prep".
+
+## DONE CRITERIA (verify before claiming done)
+1. `npm run dev` serves on :5200; `npm run build` passes with zero TS errors.
+2. `npm test` passes — LBO and DCF engines have real unit tests that verify MOIC/
+   IRR/EV against hand-computed expected values.
+3. A user can complete one full superday end-to-end: brief → timed build with
+   live MOIC/IRR + chart → adaptive MD chat (real /api/chat calls) → scored
+   debrief with per-dimension feedback → shareable public scorecard URL.
+4. Anonymous run works; email capture at scorecard; logged-in users see /me with
+   saved attempts (Supabase, RLS verified).
+5. /api/chat rejects unknown modes and unvalidated input, never leaks the API key,
+   and works on localhost via the dev proxy.
+6. The design passes the "looks like real Wall Street software" bar — none of the
+   forbidden AI-slop patterns appear anywhere.
+Build it all, then run the dev server and walk the full flow yourself to confirm
+it works before reporting done.
