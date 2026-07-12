@@ -4,10 +4,10 @@ import { useDECA } from "../DECAFinanceSuite";
 import type { BusinessOverview } from "../types/decaTypes";
 
 const inputStyle: React.CSSProperties = {
-  background: "#111827",
-  border: "1px solid #374151",
+  background: "#141519",
+  border: "1px solid #2b2d34",
   borderRadius: "0.5rem",
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontSize: "0.9rem",
   padding: "0.625rem 0.875rem",
   width: "100%",
@@ -20,7 +20,7 @@ const labelStyle: React.CSSProperties = {
   display: "block",
   fontSize: "0.78rem",
   fontWeight: 600,
-  color: "#9ca3af",
+  color: "#a6a8b0",
   marginBottom: "0.375rem",
   textTransform: "uppercase",
   letterSpacing: "0.06em",
@@ -52,7 +52,7 @@ export function Step1_BusinessOverview() {
 
   const getInputStyle = (field: string): React.CSSProperties => ({
     ...inputStyle,
-    borderColor: focusedField === field ? "#2563eb" : "#374151",
+    borderColor: focusedField === field ? "#3e6dc4" : "#2b2d34",
     boxShadow:
       focusedField === field ? "0 0 0 3px rgba(37,99,235,0.15)" : "none",
   });
@@ -70,13 +70,13 @@ export function Step1_BusinessOverview() {
           style={{
             fontSize: "1.5rem",
             fontWeight: 700,
-            color: "#f9fafb",
+            color: "#ece9e2",
             margin: "0 0 0.375rem",
           }}
         >
           Business Overview
         </h2>
-        <p style={{ color: "#6b7280", fontSize: "0.875rem", margin: 0 }}>
+        <p style={{ color: "#7d808a", fontSize: "0.875rem", margin: 0 }}>
           Describe your business concept. This information anchors all financial
           projections.
         </p>
@@ -89,11 +89,11 @@ export function Step1_BusinessOverview() {
         transition={{ delay: 0.07 }}
         style={{
           marginBottom: "1.5rem",
-          background: "#111827",
+          background: "#141519",
           border:
             focusedField === "businessName"
-              ? "1px solid #2563eb"
-              : "1px solid #1f2937",
+              ? "1px solid #3e6dc4"
+              : "1px solid #1b1d22",
           borderRadius: "0.75rem",
           padding: "1.25rem 1.5rem",
           boxShadow:
@@ -108,7 +108,7 @@ export function Step1_BusinessOverview() {
             display: "block",
             fontSize: "0.72rem",
             fontWeight: 600,
-            color: "#60a5fa",
+            color: "#7fa8de",
             textTransform: "uppercase",
             letterSpacing: "0.08em",
             marginBottom: "0.5rem",
@@ -127,7 +127,7 @@ export function Step1_BusinessOverview() {
             background: "transparent",
             border: "none",
             outline: "none",
-            color: "#f9fafb",
+            color: "#ece9e2",
             fontSize: "1.5rem",
             fontWeight: 700,
             width: "100%",
@@ -344,10 +344,10 @@ export function Step1_BusinessOverview() {
             gap: "0.625rem",
           }}
         >
-          <span style={{ color: "#34d399", fontSize: "1rem" }}>✓</span>
+          <span style={{ color: "#4bcb98", fontSize: "1rem" }}>✓</span>
           <span style={{ color: "#93c5fd", fontSize: "0.82rem" }}>
             Core overview complete —{" "}
-            <strong style={{ color: "#f9fafb" }}>{ov.businessName}</strong> (
+            <strong style={{ color: "#ece9e2" }}>{ov.businessName}</strong> (
             {ov.industry} · {ov.businessType})
           </span>
         </motion.div>

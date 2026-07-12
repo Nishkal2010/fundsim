@@ -14,7 +14,7 @@ import { PerformanceTab } from "./Performance/PerformanceTab";
 interface ComparePanelProps {
   model: FundModel;
   label: "Fund A" | "Fund B";
-  accentColor: string; // e.g. '#6366F1' for A, '#10B981' for B
+  accentColor: string; // e.g. '#c6a14b' for A, '#1fa971' for B
   activeTab: PETabId;
   onTabChange: (tab: PETabId) => void;
 }
@@ -47,8 +47,8 @@ export function ComparePanel({
         <div
           className="flex flex-col min-h-0"
           style={{
-            background: "#111827",
-            border: "1px solid #1F2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             borderRadius: "12px",
             overflow: "hidden",
           }}
@@ -58,7 +58,7 @@ export function ComparePanel({
             className="flex items-center gap-2 px-4 py-3"
             style={{
               borderBottom: `2px solid ${accentColor}`,
-              background: "#0A0F1C",
+              background: "#0c0d10",
             }}
           >
             <div
@@ -71,14 +71,14 @@ export function ComparePanel({
               }}
             />
             <span
-              style={{ color: "#F9FAFB", fontWeight: 600, fontSize: "15px" }}
+              style={{ color: "#ece9e2", fontWeight: 600, fontSize: "15px" }}
             >
               {label}
             </span>
           </div>
 
           {/* Collapsible settings */}
-          <div style={{ borderBottom: "1px solid #1F2937" }}>
+          <div style={{ borderBottom: "1px solid #1b1d22" }}>
             <button
               onClick={() => setSettingsOpen((o) => !o)}
               className="flex items-center gap-2 w-full px-4 py-2 text-left"
@@ -86,7 +86,7 @@ export function ComparePanel({
                 background: "transparent",
                 border: "none",
                 cursor: "pointer",
-                color: "#9CA3AF",
+                color: "#a6a8b0",
                 fontSize: "13px",
                 fontWeight: 500,
               }}

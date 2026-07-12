@@ -26,17 +26,17 @@ import {
 // ─── Colour tokens ─────────────────────────────────────────────────────────────
 
 const C = {
-  bg: "#0A0F1C",
-  card: "#111827",
-  cardAlt: "#0D1220",
-  border: "#1F2937",
-  accent: "#818CF8",
-  green: "#34D399",
-  muted: "#6B7280",
-  textPrimary: "#F9FAFB",
-  textSecondary: "#9CA3AF",
-  yellow: "#FBBF24",
-  red: "#F87171",
+  bg: "#0c0d10",
+  card: "#141519",
+  cardAlt: "#0e1014",
+  border: "#1b1d22",
+  accent: "#d9be7a",
+  green: "#4bcb98",
+  muted: "#7d808a",
+  textPrimary: "#ece9e2",
+  textSecondary: "#a6a8b0",
+  yellow: "#e6b84e",
+  red: "#ec7e7b",
 };
 
 // ─── Tab pill ──────────────────────────────────────────────────────────────────

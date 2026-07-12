@@ -65,10 +65,10 @@ function InputsTable({ inputs }: { inputs: Record<string, number> }) {
         display: "grid",
         gridTemplateColumns: "1fr 1fr",
         gap: "2px",
-        background: "#1E293B",
+        background: "#1b1d22",
         borderRadius: 8,
         overflow: "hidden",
-        border: "1px solid #1E293B",
+        border: "1px solid #1b1d22",
       }}
     >
       {Object.entries(inputs).map(([key, val]) => (
@@ -78,12 +78,12 @@ function InputsTable({ inputs }: { inputs: Record<string, number> }) {
             display: "flex",
             justifyContent: "space-between",
             padding: "7px 12px",
-            background: "#0F172A",
+            background: "#101216",
             margin: "1px",
             borderRadius: 4,
           }}
         >
-          <span style={{ color: "#9CA3AF", fontSize: 12 }}>
+          <span style={{ color: "#a6a8b0", fontSize: 12 }}>
             {labels[key] ?? key}
           </span>
           <span
@@ -119,7 +119,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
           style={{
             fontSize: 11,
             fontWeight: 700,
-            color: "#6366F1",
+            color: "#c6a14b",
             textTransform: "uppercase",
             letterSpacing: "0.08em",
             marginBottom: 6,
@@ -129,7 +129,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
         </div>
         <h2
           style={{
-            color: "#F9FAFB",
+            color: "#ece9e2",
             fontWeight: 700,
             fontSize: 18,
             margin: 0,
@@ -141,7 +141,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
       </div>
 
       <p
-        style={{ color: "#94A3B8", fontSize: 13, margin: 0, lineHeight: 1.65 }}
+        style={{ color: "#8b8e98", fontSize: 13, margin: 0, lineHeight: 1.65 }}
       >
         An <strong style={{ color: "#E2E8F0" }}>LBO (Leveraged Buyout)</strong>{" "}
         is how a PE firm buys a company: they use mostly borrowed money (debt)
@@ -152,8 +152,8 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
       {/* Walkthrough of the chain */}
       <div
         style={{
-          background: "#0F172A",
-          border: "1px solid #1E293B",
+          background: "#101216",
+          border: "1px solid #1b1d22",
           borderRadius: 10,
           padding: "16px 18px",
           display: "flex",
@@ -163,7 +163,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
       >
         <div
           style={{
-            color: "#818CF8",
+            color: "#d9be7a",
             fontSize: 12,
             fontWeight: 700,
             textTransform: "uppercase",
@@ -179,7 +179,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
             label: "Entry Price (Enterprise Value)",
             formula: "EBITDA × entry multiple",
             example: "e.g. $45M × 8x = $360M",
-            color: "#818CF8",
+            color: "#d9be7a",
             note: "EBITDA = annual profit before interest, taxes, and non-cash charges. The multiple is what the market pays per dollar of that profit.",
           },
           {
@@ -187,7 +187,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
             label: "Equity Check",
             formula: "Entry EV − debt borrowed",
             example: "e.g. $360M − $247.5M = $112.5M",
-            color: "#34D399",
+            color: "#4bcb98",
             note: "The PE firm only writes a check for the part that isn't covered by debt. Smaller equity check = bigger potential return.",
           },
           {
@@ -195,7 +195,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
             label: "Exit Value",
             formula: "Exit EBITDA × exit multiple",
             example: "e.g. $66M × 7.5x = $495M",
-            color: "#F59E0B",
+            color: "#e8913a",
             note: "EBITDA grows during the hold. Multiply that larger number by the exit multiple to get what you sell the company for.",
           },
           {
@@ -203,7 +203,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
             label: "MOIC (Return)",
             formula: "(Exit EV − remaining debt) ÷ equity check",
             example: "e.g. ($495M − $247M) ÷ $112M ≈ 2.2x",
-            color: "#F87171",
+            color: "#ec7e7b",
             note: "MOIC = Multiple on Invested Capital. 2x means you doubled your money. 3x+ is a strong return.",
           },
         ].map((item) => (
@@ -236,7 +236,7 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
               {item.step}
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ color: "#F1F5F9", fontSize: 13, fontWeight: 600 }}>
+              <div style={{ color: "#ece9e2", fontSize: 13, fontWeight: 600 }}>
                 {item.label}
               </div>
               <div
@@ -249,12 +249,12 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
               >
                 {item.formula}
               </div>
-              <div style={{ color: "#6B7280", fontSize: 11, marginTop: 1 }}>
+              <div style={{ color: "#7d808a", fontSize: 11, marginTop: 1 }}>
                 {item.example}
               </div>
               <div
                 style={{
-                  color: "#94A3B8",
+                  color: "#8b8e98",
                   fontSize: 11,
                   marginTop: 4,
                   lineHeight: 1.5,
@@ -269,16 +269,16 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
 
       <div
         style={{
-          background: "rgba(99,102,241,0.07)",
-          border: "1px solid rgba(99,102,241,0.18)",
+          background: "rgba(198, 161, 75,0.07)",
+          border: "1px solid rgba(198, 161, 75,0.18)",
           borderRadius: 8,
           padding: "10px 14px",
-          color: "#94A3B8",
+          color: "#8b8e98",
           fontSize: 12,
           lineHeight: 1.6,
         }}
       >
-        <strong style={{ color: "#818CF8" }}>
+        <strong style={{ color: "#d9be7a" }}>
           What to watch when you drag a number:
         </strong>{" "}
         higher debt multiple = smaller equity check = bigger MOIC if it works
@@ -291,8 +291,8 @@ function OnboardingScreen({ onContinue }: { onContinue: () => void }) {
         style={{
           padding: "12px 24px",
           borderRadius: 8,
-          background: "rgba(99,102,241,0.8)",
-          border: "1px solid rgba(99,102,241,0.5)",
+          background: "rgba(198, 161, 75,0.8)",
+          border: "1px solid rgba(198, 161, 75,0.5)",
           color: "#fff",
           fontSize: 15,
           fontWeight: 600,
@@ -316,8 +316,8 @@ function EliminatedAnswerReveal({
     <div
       style={{
         width: "100%",
-        background: "rgba(239,68,68,0.07)",
-        border: "1px solid rgba(239,68,68,0.2)",
+        background: "rgba(224, 82, 79,0.07)",
+        border: "1px solid rgba(224, 82, 79,0.2)",
         borderRadius: 10,
         padding: "16px 18px",
         textAlign: "left",
@@ -327,7 +327,7 @@ function EliminatedAnswerReveal({
         style={{
           fontSize: 11,
           fontWeight: 700,
-          color: "#EF4444",
+          color: "#e0524f",
           textTransform: "uppercase",
           letterSpacing: "0.07em",
           marginBottom: 6,
@@ -337,7 +337,7 @@ function EliminatedAnswerReveal({
       </div>
       <p
         style={{
-          color: "#F1F5F9",
+          color: "#ece9e2",
           fontSize: 13,
           margin: "0 0 8px",
           fontWeight: 500,
@@ -353,10 +353,10 @@ function EliminatedAnswerReveal({
           marginBottom: 6,
         }}
       >
-        <span style={{ color: "#6B7280", fontSize: 12 }}>Correct answer:</span>
+        <span style={{ color: "#7d808a", fontSize: 12 }}>Correct answer:</span>
         <span
           style={{
-            color: "#34D399",
+            color: "#4bcb98",
             fontSize: 14,
             fontWeight: 700,
             fontFamily: "monospace",
@@ -367,7 +367,7 @@ function EliminatedAnswerReveal({
       </div>
       <p
         style={{
-          color: "#94A3B8",
+          color: "#8b8e98",
           fontSize: 12,
           margin: "0 0 4px",
           lineHeight: 1.55,
@@ -377,7 +377,7 @@ function EliminatedAnswerReveal({
       </p>
       <p
         style={{
-          color: "#818CF8",
+          color: "#d9be7a",
           fontSize: 12,
           margin: 0,
           fontStyle: "italic",
@@ -626,8 +626,8 @@ export function DealChallengeModal({
     >
       <div
         style={{
-          background: "#0F172A",
-          border: "1px solid #1E293B",
+          background: "#101216",
+          border: "1px solid #1b1d22",
           borderRadius: 12,
           width: "100%",
           maxWidth: 560,
@@ -644,12 +644,12 @@ export function DealChallengeModal({
             alignItems: "center",
             justifyContent: "space-between",
             padding: "16px 20px",
-            borderBottom: "1px solid #1E293B",
+            borderBottom: "1px solid #1b1d22",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Target size={18} color="#6366F1" />
-            <span style={{ color: "#F9FAFB", fontWeight: 600, fontSize: 16 }}>
+            <Target size={18} color="#c6a14b" />
+            <span style={{ color: "#ece9e2", fontWeight: 600, fontSize: 16 }}>
               Deal Challenge
             </span>
             <span
@@ -658,9 +658,9 @@ export function DealChallengeModal({
                 fontWeight: 700,
                 padding: "2px 6px",
                 borderRadius: 4,
-                background: "rgba(99,102,241,0.15)",
-                color: "#818CF8",
-                border: "1px solid rgba(99,102,241,0.3)",
+                background: "rgba(198, 161, 75,0.15)",
+                color: "#d9be7a",
+                border: "1px solid rgba(198, 161, 75,0.3)",
                 fontFamily: "monospace",
               }}
             >
@@ -674,7 +674,7 @@ export function DealChallengeModal({
                   padding: "2px 6px",
                   borderRadius: 4,
                   background: "rgba(52,211,153,0.12)",
-                  color: "#34D399",
+                  color: "#4bcb98",
                   border: "1px solid rgba(52,211,153,0.25)",
                   fontFamily: "monospace",
                 }}
@@ -690,7 +690,7 @@ export function DealChallengeModal({
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#6B7280",
+              color: "#7d808a",
               padding: 4,
               borderRadius: 6,
             }}
@@ -724,7 +724,7 @@ export function DealChallengeModal({
               <div>
                 <h2
                   style={{
-                    color: "#F9FAFB",
+                    color: "#ece9e2",
                     fontWeight: 700,
                     fontSize: 20,
                     margin: 0,
@@ -734,7 +734,7 @@ export function DealChallengeModal({
                 </h2>
                 <p
                   style={{
-                    color: "#94A3B8",
+                    color: "#8b8e98",
                     fontSize: 14,
                     marginTop: 8,
                     lineHeight: 1.6,
@@ -745,7 +745,7 @@ export function DealChallengeModal({
                 {scenario.teachingPoint && (
                   <p
                     style={{
-                      color: "#818CF8",
+                      color: "#d9be7a",
                       fontSize: 13,
                       marginTop: 6,
                       fontStyle: "italic",
@@ -760,16 +760,16 @@ export function DealChallengeModal({
 
               <div
                 style={{
-                  background: "rgba(99,102,241,0.08)",
-                  border: "1px solid rgba(99,102,241,0.2)",
+                  background: "rgba(198, 161, 75,0.08)",
+                  border: "1px solid rgba(198, 161, 75,0.2)",
                   borderRadius: 8,
                   padding: "12px 16px",
-                  color: "#94A3B8",
+                  color: "#8b8e98",
                   fontSize: 13,
                   lineHeight: 1.6,
                 }}
               >
-                <strong style={{ color: "#818CF8" }}>Rules:</strong> 5
+                <strong style={{ color: "#d9be7a" }}>Rules:</strong> 5
                 questions, 10 minutes, 3 strikes. Wrong answers cost a heart.
                 Run out of hearts or time and you&apos;re eliminated. Get all 5
                 right to win.
@@ -780,8 +780,8 @@ export function DealChallengeModal({
                 style={{
                   padding: "12px 24px",
                   borderRadius: 8,
-                  background: "rgba(99,102,241,0.8)",
-                  border: "1px solid rgba(99,102,241,0.5)",
+                  background: "rgba(198, 161, 75,0.8)",
+                  border: "1px solid rgba(198, 161, 75,0.5)",
                   color: "#fff",
                   fontSize: 15,
                   fontWeight: 600,
@@ -816,7 +816,7 @@ export function DealChallengeModal({
                     fontFamily: "monospace",
                     fontSize: 22,
                     fontWeight: 700,
-                    color: timeLeft < 120 ? "#EF4444" : "#F9FAFB",
+                    color: timeLeft < 120 ? "#e0524f" : "#ece9e2",
                   }}
                 >
                   {formatTime(timeLeft)}
@@ -826,8 +826,8 @@ export function DealChallengeModal({
                     <Heart
                       key={i}
                       size={20}
-                      color={i < MAX_STRIKES - strikes ? "#EF4444" : "#374151"}
-                      fill={i < MAX_STRIKES - strikes ? "#EF4444" : "none"}
+                      color={i < MAX_STRIKES - strikes ? "#e0524f" : "#2b2d34"}
+                      fill={i < MAX_STRIKES - strikes ? "#e0524f" : "none"}
                     />
                   ))}
                 </div>
@@ -844,10 +844,10 @@ export function DealChallengeModal({
                       borderRadius: 2,
                       background:
                         i < score
-                          ? "#10B981"
+                          ? "#1fa971"
                           : i === qIndex
-                            ? "#6366F1"
-                            : "#1E293B",
+                            ? "#c6a14b"
+                            : "#1b1d22",
                     }}
                   />
                 ))}
@@ -858,15 +858,15 @@ export function DealChallengeModal({
                 style={{
                   background:
                     flash === "correct"
-                      ? "rgba(16,185,129,0.12)"
+                      ? "rgba(31, 169, 113,0.12)"
                       : flash === "wrong"
-                        ? "rgba(239,68,68,0.12)"
-                        : "#1E293B",
+                        ? "rgba(224, 82, 79,0.12)"
+                        : "#1b1d22",
                   border: `1px solid ${
                     flash === "correct"
-                      ? "rgba(16,185,129,0.4)"
+                      ? "rgba(31, 169, 113,0.4)"
                       : flash === "wrong"
-                        ? "rgba(239,68,68,0.4)"
+                        ? "rgba(224, 82, 79,0.4)"
                         : "#334155"
                   }`,
                   borderRadius: 10,
@@ -876,7 +876,7 @@ export function DealChallengeModal({
               >
                 <div
                   style={{
-                    color: "#94A3B8",
+                    color: "#8b8e98",
                     fontSize: 11,
                     fontWeight: 600,
                     marginBottom: 8,
@@ -888,7 +888,7 @@ export function DealChallengeModal({
                 </div>
                 <p
                   style={{
-                    color: "#F1F5F9",
+                    color: "#ece9e2",
                     fontSize: 16,
                     fontWeight: 500,
                     margin: 0,
@@ -914,7 +914,7 @@ export function DealChallengeModal({
                 {hintVisible && (
                   <p
                     style={{
-                      color: "#818CF8",
+                      color: "#d9be7a",
                       fontSize: 13,
                       marginTop: 10,
                       marginBottom: 0,
@@ -940,10 +940,10 @@ export function DealChallengeModal({
                     style={{
                       width: "100%",
                       padding: "10px 14px",
-                      background: "#1E293B",
+                      background: "#1b1d22",
                       border: "1px solid #334155",
                       borderRadius: 8,
-                      color: "#F1F5F9",
+                      color: "#ece9e2",
                       fontSize: 15,
                       fontFamily: "monospace",
                       outline: "none",
@@ -957,8 +957,8 @@ export function DealChallengeModal({
                   style={{
                     padding: "10px 20px",
                     borderRadius: 8,
-                    background: "rgba(99,102,241,0.8)",
-                    border: "1px solid rgba(99,102,241,0.5)",
+                    background: "rgba(198, 161, 75,0.8)",
+                    border: "1px solid rgba(198, 161, 75,0.5)",
                     color: "#fff",
                     fontSize: 14,
                     fontWeight: 600,
@@ -976,7 +976,7 @@ export function DealChallengeModal({
                   style={{
                     background: "none",
                     border: "none",
-                    color: "#6366F1",
+                    color: "#c6a14b",
                     fontSize: 13,
                     cursor: "pointer",
                     textAlign: "left",
@@ -1004,7 +1004,7 @@ export function DealChallengeModal({
               <div style={{ fontSize: 48 }}>💀</div>
               <h2
                 style={{
-                  color: "#EF4444",
+                  color: "#e0524f",
                   fontWeight: 700,
                   fontSize: 22,
                   margin: 0,
@@ -1012,9 +1012,9 @@ export function DealChallengeModal({
               >
                 Eliminated
               </h2>
-              <p style={{ color: "#94A3B8", fontSize: 14, margin: 0 }}>
+              <p style={{ color: "#8b8e98", fontSize: 14, margin: 0 }}>
                 You answered{" "}
-                <strong style={{ color: "#F9FAFB" }}>{score}</strong> of{" "}
+                <strong style={{ color: "#ece9e2" }}>{score}</strong> of{" "}
                 {scenario.questions.length} correctly.
               </p>
 
@@ -1033,9 +1033,9 @@ export function DealChallengeModal({
                   marginTop: 8,
                   padding: "10px 24px",
                   borderRadius: 8,
-                  background: "#1E293B",
+                  background: "#1b1d22",
                   border: "1px solid #334155",
-                  color: "#94A3B8",
+                  color: "#8b8e98",
                   fontSize: 14,
                   cursor: "pointer",
                 }}
@@ -1060,7 +1060,7 @@ export function DealChallengeModal({
               <div style={{ fontSize: 52 }}>🎉</div>
               <h2
                 style={{
-                  color: "#10B981",
+                  color: "#1fa971",
                   fontWeight: 700,
                   fontSize: 22,
                   margin: 0,
@@ -1072,7 +1072,7 @@ export function DealChallengeModal({
                 <div>
                   <div
                     style={{
-                      color: "#F9FAFB",
+                      color: "#ece9e2",
                       fontWeight: 700,
                       fontSize: 28,
                       fontFamily: "monospace",
@@ -1080,12 +1080,12 @@ export function DealChallengeModal({
                   >
                     {score}/{scenario.questions.length}
                   </div>
-                  <div style={{ color: "#6B7280", fontSize: 12 }}>Score</div>
+                  <div style={{ color: "#7d808a", fontSize: 12 }}>Score</div>
                 </div>
                 <div>
                   <div
                     style={{
-                      color: "#10B981",
+                      color: "#1fa971",
                       fontWeight: 700,
                       fontSize: 28,
                       fontFamily: "monospace",
@@ -1093,7 +1093,7 @@ export function DealChallengeModal({
                   >
                     {formatTime(timeLeft)}
                   </div>
-                  <div style={{ color: "#6B7280", fontSize: 12 }}>
+                  <div style={{ color: "#7d808a", fontSize: 12 }}>
                     Time Left
                   </div>
                 </div>
@@ -1102,7 +1102,7 @@ export function DealChallengeModal({
               <div style={{ width: "100%", textAlign: "left" }}>
                 <div
                   style={{
-                    color: "#94A3B8",
+                    color: "#8b8e98",
                     fontSize: 12,
                     marginBottom: 10,
                   }}
@@ -1164,7 +1164,7 @@ export function DealChallengeModal({
                       borderRadius: 8,
                       background: "rgba(10,102,194,0.12)",
                       border: "1px solid rgba(10,102,194,0.3)",
-                      color: "#60A5FA",
+                      color: "#7fa8de",
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: shareLoading ? "wait" : "pointer",
@@ -1198,12 +1198,12 @@ export function DealChallengeModal({
                       padding: "10px 14px",
                       borderRadius: 8,
                       background: copied
-                        ? "rgba(16,185,129,0.12)"
-                        : "rgba(99,102,241,0.12)",
+                        ? "rgba(31, 169, 113,0.12)"
+                        : "rgba(198, 161, 75,0.12)",
                       border: copied
-                        ? "1px solid rgba(16,185,129,0.3)"
-                        : "1px solid rgba(99,102,241,0.3)",
-                      color: copied ? "#10B981" : "#818CF8",
+                        ? "1px solid rgba(31, 169, 113,0.3)"
+                        : "1px solid rgba(198, 161, 75,0.3)",
+                      color: copied ? "#1fa971" : "#d9be7a",
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: shareLoading ? "wait" : "pointer",
@@ -1224,7 +1224,7 @@ export function DealChallengeModal({
               <div style={{ width: "100%", textAlign: "left" }}>
                 <div
                   style={{
-                    color: "#94A3B8",
+                    color: "#8b8e98",
                     fontSize: 12,
                     marginBottom: 10,
                   }}
@@ -1239,7 +1239,7 @@ export function DealChallengeModal({
                     onFocus={(e) => e.currentTarget.select()}
                     style={{
                       flex: 1,
-                      background: "#1E293B",
+                      background: "#1b1d22",
                       border: "1px solid #334155",
                       borderRadius: 8,
                       color: "#E2E8F0",
@@ -1271,12 +1271,12 @@ export function DealChallengeModal({
                       padding: "10px 16px",
                       borderRadius: 8,
                       background: inviteCopied
-                        ? "rgba(16,185,129,0.15)"
-                        : "rgba(99,102,241,0.15)",
+                        ? "rgba(31, 169, 113,0.15)"
+                        : "rgba(198, 161, 75,0.15)",
                       border: inviteCopied
-                        ? "1px solid rgba(16,185,129,0.35)"
-                        : "1px solid rgba(99,102,241,0.35)",
-                      color: inviteCopied ? "#10B981" : "#818CF8",
+                        ? "1px solid rgba(31, 169, 113,0.35)"
+                        : "1px solid rgba(198, 161, 75,0.35)",
+                      color: inviteCopied ? "#1fa971" : "#d9be7a",
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: "pointer",
@@ -1302,7 +1302,7 @@ export function DealChallengeModal({
                     borderRadius: 8,
                     background: "rgba(245,158,11,0.15)",
                     border: "1px solid rgba(245,158,11,0.35)",
-                    color: "#F59E0B",
+                    color: "#e8913a",
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: "pointer",
@@ -1315,9 +1315,9 @@ export function DealChallengeModal({
                   style={{
                     padding: "10px 20px",
                     borderRadius: 8,
-                    background: "#1E293B",
+                    background: "#1b1d22",
                     border: "1px solid #334155",
-                    color: "#94A3B8",
+                    color: "#8b8e98",
                     fontSize: 13,
                     cursor: "pointer",
                   }}

@@ -15,10 +15,10 @@ export function FundSimLogo({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect width="32" height="32" rx="7" fill="#0D1220" />
-      <rect x="7" y="19" width="4" height="7" rx="1" fill="#6366F1" />
-      <rect x="14" y="13" width="4" height="13" rx="1" fill="#818CF8" />
-      <rect x="21" y="7" width="4" height="19" rx="1" fill="#A5B4FC" />
+      <rect width="32" height="32" rx="7" fill="#0e1014" />
+      <rect x="7" y="19" width="4" height="7" rx="1" fill="#c6a14b" />
+      <rect x="14" y="13" width="4" height="13" rx="1" fill="#d9be7a" />
+      <rect x="21" y="7" width="4" height="19" rx="1" fill="#e4ce97" />
     </svg>
   );
 }

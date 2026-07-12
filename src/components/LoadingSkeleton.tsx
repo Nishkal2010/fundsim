@@ -1,7 +1,7 @@
 import React from "react";
 
 const shimmerStyle: React.CSSProperties = {
-  background: "linear-gradient(90deg, #1F2937 25%, #2A3441 50%, #1F2937 75%)",
+  background: "linear-gradient(90deg, #1b1d22 25%, #2A3441 50%, #1b1d22 75%)",
   backgroundSize: "800px 100%",
   animation: "skeleton-shimmer 1.4s ease-in-out infinite",
 };
@@ -29,7 +29,7 @@ export default function LoadingSkeleton() {
       aria-live="polite"
       aria-label="Loading"
       style={{
-        background: "#0D1220",
+        background: "#0e1014",
         minHeight: "60vh",
         padding: "24px 20px",
         display: "flex",
@@ -49,7 +49,7 @@ export default function LoadingSkeleton() {
               flex: 1,
               height: 96,
               borderRadius: 8,
-              background: "#111827",
+              background: "#141519",
               padding: "14px 16px",
               display: "flex",
               flexDirection: "column",
@@ -68,7 +68,7 @@ export default function LoadingSkeleton() {
         style={{
           height: 180,
           borderRadius: 8,
-          background: "#111827",
+          background: "#141519",
           padding: "16px",
           display: "flex",
           flexDirection: "column",

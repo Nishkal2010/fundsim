@@ -112,7 +112,7 @@ export function Header({
             }}
             style={{
               color: "var(--accent-indigo-light)",
-              borderColor: "rgba(99,102,241,0.3)",
+              borderColor: "rgba(198, 161, 75,0.3)",
             }}
             title="Weekly Deal Challenge"
           >
@@ -130,7 +130,7 @@ export function Header({
               onAssignment();
             }}
             style={{
-              color: "#F59E0B",
+              color: "#e8913a",
               borderColor: "rgba(245,158,11,0.3)",
             }}
             title="Create Assignment"

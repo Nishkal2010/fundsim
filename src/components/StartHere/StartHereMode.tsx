@@ -35,8 +35,8 @@ const CARD: React.CSSProperties = {
   width: "100%",
   maxWidth: 420,
   borderRadius: 14,
-  background: "#111827",
-  border: "1px solid #1F2937",
+  background: "#141519",
+  border: "1px solid #1b1d22",
   padding: "28px",
   position: "relative",
 };
@@ -45,7 +45,7 @@ const PILL_BASE: React.CSSProperties = {
   width: "100%",
   padding: "12px 18px",
   borderRadius: 10,
-  border: "1px solid #1F2937",
+  border: "1px solid #1b1d22",
   background: "transparent",
   color: "#E5E7EB",
   fontSize: 14,
@@ -56,8 +56,8 @@ const PILL_BASE: React.CSSProperties = {
 };
 
 const PILL_HOVER: React.CSSProperties = {
-  background: "rgba(129,140,248,0.10)",
-  borderColor: "rgba(129,140,248,0.35)",
+  background: "rgba(217, 190, 122,0.10)",
+  borderColor: "rgba(217, 190, 122,0.35)",
 };
 
 function Pill({
@@ -83,7 +83,7 @@ function Pill({
           style={{
             display: "block",
             fontSize: 12,
-            color: "#6B7280",
+            color: "#7d808a",
             marginTop: 3,
             fontWeight: 400,
           }}
@@ -242,7 +242,7 @@ export function StartHereMode({ onClose, onComplete }: StartHereModeProps) {
               right: 16,
               background: "transparent",
               border: "none",
-              color: "#6B7280",
+              color: "#7d808a",
               fontSize: 18,
               cursor: "pointer",
               lineHeight: 1,
@@ -262,7 +262,7 @@ export function StartHereMode({ onClose, onComplete }: StartHereModeProps) {
                   height: 3,
                   flex: 1,
                   borderRadius: 2,
-                  background: i <= step ? "#818CF8" : "#1F2937",
+                  background: i <= step ? "#d9be7a" : "#1b1d22",
                   transition: "background 0.2s",
                 }}
               />
@@ -276,12 +276,12 @@ export function StartHereMode({ onClose, onComplete }: StartHereModeProps) {
                   margin: "0 0 6px",
                   fontSize: 17,
                   fontWeight: 700,
-                  color: "#F9FAFB",
+                  color: "#ece9e2",
                 }}
               >
                 Welcome to FundSim — where do you start?
               </h2>
-              <p style={{ margin: "0 0 18px", fontSize: 13, color: "#9CA3AF" }}>
+              <p style={{ margin: "0 0 18px", fontSize: 13, color: "#a6a8b0" }}>
                 Pick the closest match. Takes 10 seconds.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -325,12 +325,12 @@ export function StartHereMode({ onClose, onComplete }: StartHereModeProps) {
                   margin: "0 0 6px",
                   fontSize: 17,
                   fontWeight: 700,
-                  color: "#F9FAFB",
+                  color: "#ece9e2",
                 }}
               >
                 What do you want to do?
               </h2>
-              <p style={{ margin: "0 0 18px", fontSize: 13, color: "#9CA3AF" }}>
+              <p style={{ margin: "0 0 18px", fontSize: 13, color: "#a6a8b0" }}>
                 FinFox will walk you through it once you land.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>

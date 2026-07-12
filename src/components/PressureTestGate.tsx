@@ -38,8 +38,8 @@ export function PressureTestGate({
     >
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1F2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 16,
           padding: 24,
           maxWidth: 420,
@@ -57,7 +57,7 @@ export function PressureTestGate({
             background: "none",
             border: "none",
             cursor: "pointer",
-            color: "#6B7280",
+            color: "#7d808a",
             display: "flex",
             alignItems: "center",
           }}
@@ -77,7 +77,7 @@ export function PressureTestGate({
         </p>
         <p
           style={{
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             fontSize: 13,
             marginBottom: 20,
             lineHeight: 1.4,
@@ -110,13 +110,13 @@ export function PressureTestGate({
                 checked={checked[i]}
                 onChange={() => toggle(i)}
                 style={{
-                  accentColor: "#6366F1",
+                  accentColor: "#c6a14b",
                   width: 16,
                   height: 16,
                   cursor: "pointer",
                 }}
               />
-              <span style={{ color: "#D1D5DB", fontSize: 14 }}>{label}</span>
+              <span style={{ color: "#cfd1d6", fontSize: 14 }}>{label}</span>
             </label>
           ))}
         </div>
@@ -130,8 +130,8 @@ export function PressureTestGate({
             borderRadius: 8,
             border: "none",
             background: allChecked
-              ? "linear-gradient(135deg,#6366F1,#8B5CF6)"
-              : "#374151",
+              ? "linear-gradient(135deg,#c6a14b,#c6a14b)"
+              : "#2b2d34",
             color: "#fff",
             fontWeight: 600,
             fontSize: 14,
@@ -151,12 +151,12 @@ export function PressureTestGate({
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#6B7280",
+              color: "#7d808a",
               fontSize: 12,
               textDecoration: "underline",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#D1D5DB")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#6B7280")}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#cfd1d6")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#7d808a")}
           >
             Cancel
           </button>

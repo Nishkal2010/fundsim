@@ -31,14 +31,14 @@ export function ComparePage() {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#0A0F1C" }}
+      style={{ background: "#0c0d10" }}
     >
       {/* Page header */}
       <div
         className="flex items-center gap-4 px-6 py-4"
         style={{
-          background: "#111827",
-          borderBottom: "1px solid #374151",
+          background: "#141519",
+          borderBottom: "1px solid #2b2d34",
           position: "sticky",
           top: 0,
           zIndex: 100,
@@ -53,26 +53,26 @@ export function ComparePage() {
             background: "transparent",
             border: "none",
             cursor: "pointer",
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             fontSize: "14px",
             padding: "6px 10px",
             borderRadius: "8px",
             transition: "color 0.18s",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.color = "#F9FAFB";
+            (e.currentTarget as HTMLButtonElement).style.color = "#ece9e2";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.color = "#9CA3AF";
+            (e.currentTarget as HTMLButtonElement).style.color = "#a6a8b0";
           }}
         >
           <ArrowLeft size={16} />
           Back to Simulator
         </button>
 
-        <span style={{ color: "#6B7280", fontSize: "14px" }}>|</span>
+        <span style={{ color: "#7d808a", fontSize: "14px" }}>|</span>
 
-        <span style={{ color: "#F9FAFB", fontWeight: 600, fontSize: "16px" }}>
+        <span style={{ color: "#ece9e2", fontWeight: 600, fontSize: "16px" }}>
           Compare Mode
         </span>
       </div>
@@ -88,14 +88,14 @@ export function ComparePage() {
         <ComparePanel
           model={modelA}
           label="Fund A"
-          accentColor="#6366F1"
+          accentColor="#c6a14b"
           activeTab={activeTab}
           onTabChange={setActiveTab}
         />
         <ComparePanel
           model={modelB}
           label="Fund B"
-          accentColor="#10B981"
+          accentColor="#1fa971"
           activeTab={activeTab}
           onTabChange={setActiveTab}
         />

@@ -11,32 +11,32 @@ const TOUR_KEY = "fundsim_tour_done";
 
 const DARK_POPOVER_STYLE = `
   .driver-popover.fundsim-tour {
-    background: #111827 !important;
-    border: 1px solid rgba(129,140,248,0.3) !important;
+    background: #141519 !important;
+    border: 1px solid rgba(217, 190, 122,0.3) !important;
     border-radius: 12px !important;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(129,140,248,0.1) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(217, 190, 122,0.1) !important;
     padding: 20px 22px !important;
     max-width: 320px !important;
   }
   .driver-popover.fundsim-tour .driver-popover-title {
-    color: #F9FAFB !important;
+    color: #ece9e2 !important;
     font-size: 15px !important;
     font-weight: 600 !important;
     margin-bottom: 6px !important;
     font-family: inherit !important;
   }
   .driver-popover.fundsim-tour .driver-popover-description {
-    color: #9CA3AF !important;
+    color: #a6a8b0 !important;
     font-size: 13px !important;
     line-height: 1.55 !important;
   }
   .driver-popover.fundsim-tour .driver-popover-progress-text {
-    color: #818CF8 !important;
+    color: #d9be7a !important;
     font-size: 12px !important;
     font-weight: 500 !important;
   }
   .driver-popover.fundsim-tour .driver-popover-navigation-btns button {
-    background: #818CF8 !important;
+    background: #d9be7a !important;
     color: #fff !important;
     border: none !important;
     border-radius: 7px !important;
@@ -47,28 +47,28 @@ const DARK_POPOVER_STYLE = `
     text-shadow: none !important;
   }
   .driver-popover.fundsim-tour .driver-popover-navigation-btns button.driver-popover-prev-btn {
-    background: #1F2937 !important;
-    border: 1px solid #374151 !important;
-    color: #9CA3AF !important;
+    background: #1b1d22 !important;
+    border: 1px solid #2b2d34 !important;
+    color: #a6a8b0 !important;
   }
   .driver-popover.fundsim-tour .driver-popover-close-btn {
-    color: #6B7280 !important;
+    color: #7d808a !important;
     font-size: 18px !important;
   }
   .driver-popover.fundsim-tour .driver-popover-close-btn:hover {
-    color: #F9FAFB !important;
+    color: #ece9e2 !important;
   }
   .driver-popover.fundsim-tour .driver-popover-arrow-side-left.driver-popover-arrow {
-    border-right-color: #111827 !important;
+    border-right-color: #141519 !important;
   }
   .driver-popover.fundsim-tour .driver-popover-arrow-side-right.driver-popover-arrow {
-    border-left-color: #111827 !important;
+    border-left-color: #141519 !important;
   }
   .driver-popover.fundsim-tour .driver-popover-arrow-side-top.driver-popover-arrow {
-    border-bottom-color: #111827 !important;
+    border-bottom-color: #141519 !important;
   }
   .driver-popover.fundsim-tour .driver-popover-arrow-side-bottom.driver-popover-arrow {
-    border-top-color: #111827 !important;
+    border-top-color: #141519 !important;
   }
   .driver-overlay {
     background: rgba(0,0,0,0.7) !important;

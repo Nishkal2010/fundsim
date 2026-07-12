@@ -13,10 +13,10 @@ import { formatCurrency } from "../utils/decaUtils";
 import type { CapitalSource } from "../types/decaTypes";
 
 const inputStyle: React.CSSProperties = {
-  background: "#1f2937",
-  border: "1px solid #374151",
+  background: "#1b1d22",
+  border: "1px solid #2b2d34",
   borderRadius: 6,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontFamily: "monospace",
   fontSize: 13,
   padding: "6px 10px",
@@ -24,13 +24,13 @@ const inputStyle: React.CSSProperties = {
 };
 
 const PIE_COLORS = [
-  "#2563eb",
-  "#d4af37",
-  "#10b981",
-  "#f59e0b",
-  "#60a5fa",
-  "#a78bfa",
-  "#9ca3af",
+  "#3e6dc4",
+  "#c6a14b",
+  "#1fa971",
+  "#e8913a",
+  "#7fa8de",
+  "#d9be7a",
+  "#a6a8b0",
 ];
 
 const USE_FIELDS: {
@@ -56,10 +56,10 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
       style={{
         fontSize: 14,
         fontWeight: 700,
-        color: "#f9fafb",
+        color: "#ece9e2",
         marginBottom: 14,
         paddingBottom: 8,
-        borderBottom: "1px solid #1f2937",
+        borderBottom: "1px solid #1b1d22",
       }}
     >
       {children}
@@ -140,16 +140,16 @@ export function Step8_CapitalNeeds() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      style={{ padding: "24px 0", color: "#f9fafb" }}
+      style={{ padding: "24px 0", color: "#ece9e2" }}
     >
       {/* Header */}
       <div style={{ marginBottom: 20 }}>
         <h2
-          style={{ fontSize: 22, fontWeight: 700, color: "#f9fafb", margin: 0 }}
+          style={{ fontSize: 22, fontWeight: 700, color: "#ece9e2", margin: 0 }}
         >
           Capital Needs Plan
         </h2>
-        <p style={{ color: "#6b7280", fontSize: 13, marginTop: 4 }}>
+        <p style={{ color: "#7d808a", fontSize: 13, marginTop: 4 }}>
           Define funding sources, use of funds, and repayment strategy
         </p>
       </div>
@@ -157,8 +157,8 @@ export function Step8_CapitalNeeds() {
       {/* Section 1: Funding Sources */}
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1f2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 10,
           padding: "20px 22px",
           marginBottom: 20,
@@ -174,15 +174,15 @@ export function Step8_CapitalNeeds() {
             gap: 8,
             background:
               Math.abs(gap) < 1
-                ? "rgba(16,185,129,0.12)"
-                : "rgba(239,68,68,0.12)",
-            border: `1px solid ${Math.abs(gap) < 1 ? "#10b981" : "#ef4444"}`,
+                ? "rgba(31, 169, 113,0.12)"
+                : "rgba(224, 82, 79,0.12)",
+            border: `1px solid ${Math.abs(gap) < 1 ? "#1fa971" : "#e0524f"}`,
             borderRadius: 6,
             padding: "6px 14px",
             fontSize: 12,
             fontWeight: 600,
             marginBottom: 16,
-            color: Math.abs(gap) < 1 ? "#10b981" : "#ef4444",
+            color: Math.abs(gap) < 1 ? "#1fa971" : "#e0524f",
           }}
         >
           {Math.abs(gap) < 1 ? (
@@ -201,7 +201,7 @@ export function Step8_CapitalNeeds() {
             style={{ width: "100%", borderCollapse: "collapse", minWidth: 560 }}
           >
             <thead>
-              <tr style={{ borderBottom: "1px solid #374151" }}>
+              <tr style={{ borderBottom: "1px solid #2b2d34" }}>
                 {["Source", "Type", "Amount", "% of Total", ""].map((h) => (
                   <th
                     key={h}
@@ -210,7 +210,7 @@ export function Step8_CapitalNeeds() {
                       textAlign:
                         h === "Amount" || h === "% of Total" ? "right" : "left",
                       fontSize: 11,
-                      color: "#6b7280",
+                      color: "#7d808a",
                       fontWeight: 600,
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
@@ -223,7 +223,7 @@ export function Step8_CapitalNeeds() {
             </thead>
             <tbody>
               {capitalNeeds.sources.map((src) => (
-                <tr key={src.id} style={{ borderBottom: "1px solid #1f2937" }}>
+                <tr key={src.id} style={{ borderBottom: "1px solid #1b1d22" }}>
                   <td style={{ padding: "6px 10px" }}>
                     <input
                       value={src.source}
@@ -270,7 +270,7 @@ export function Step8_CapitalNeeds() {
                       textAlign: "right",
                       fontFamily: "monospace",
                       fontSize: 13,
-                      color: "#9ca3af",
+                      color: "#a6a8b0",
                     }}
                   >
                     {totalRaised > 0
@@ -282,10 +282,10 @@ export function Step8_CapitalNeeds() {
                     <button
                       onClick={() => deleteSource(src.id)}
                       style={{
-                        background: "rgba(239,68,68,0.12)",
-                        border: "1px solid #ef4444",
+                        background: "rgba(224, 82, 79,0.12)",
+                        border: "1px solid #e0524f",
                         borderRadius: 4,
-                        color: "#ef4444",
+                        color: "#e0524f",
                         cursor: "pointer",
                         fontSize: 12,
                         padding: "3px 10px",
@@ -298,8 +298,8 @@ export function Step8_CapitalNeeds() {
               ))}
               <tr
                 style={{
-                  background: "#0d1526",
-                  borderTop: "2px solid #374151",
+                  background: "#0e1014",
+                  borderTop: "2px solid #2b2d34",
                 }}
               >
                 <td
@@ -307,7 +307,7 @@ export function Step8_CapitalNeeds() {
                   style={{
                     padding: "8px 10px",
                     fontWeight: 700,
-                    color: "#f9fafb",
+                    color: "#ece9e2",
                     fontSize: 13,
                   }}
                 >
@@ -319,7 +319,7 @@ export function Step8_CapitalNeeds() {
                     textAlign: "right",
                     fontFamily: "monospace",
                     fontWeight: 700,
-                    color: "#f9fafb",
+                    color: "#ece9e2",
                     fontSize: 13,
                   }}
                 >
@@ -330,7 +330,7 @@ export function Step8_CapitalNeeds() {
                     padding: "8px 10px",
                     textAlign: "right",
                     fontFamily: "monospace",
-                    color: "#9ca3af",
+                    color: "#a6a8b0",
                     fontSize: 13,
                   }}
                 >
@@ -346,9 +346,9 @@ export function Step8_CapitalNeeds() {
           style={{
             marginTop: 12,
             background: "transparent",
-            border: "1px dashed #2563eb",
+            border: "1px dashed #3e6dc4",
             borderRadius: 6,
-            color: "#60a5fa",
+            color: "#7fa8de",
             cursor: "pointer",
             fontSize: 13,
             padding: "6px 16px",
@@ -361,8 +361,8 @@ export function Step8_CapitalNeeds() {
       {/* Section 2: Use of Funds */}
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1f2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 10,
           padding: "20px 22px",
           marginBottom: 20,
@@ -396,7 +396,7 @@ export function Step8_CapitalNeeds() {
                 <label
                   style={{
                     fontSize: 13,
-                    color: "#9ca3af",
+                    color: "#a6a8b0",
                     width: 140,
                     flexShrink: 0,
                   }}
@@ -415,7 +415,7 @@ export function Step8_CapitalNeeds() {
                   style={{
                     fontFamily: "monospace",
                     fontSize: 12,
-                    color: "#6b7280",
+                    color: "#7d808a",
                     width: 50,
                     textAlign: "right",
                   }}
@@ -434,15 +434,15 @@ export function Step8_CapitalNeeds() {
               style={{
                 marginTop: 10,
                 paddingTop: 10,
-                borderTop: "1px solid #374151",
+                borderTop: "1px solid #2b2d34",
                 display: "flex",
                 justifyContent: "space-between",
                 fontSize: 13,
                 fontWeight: 700,
               }}
             >
-              <span style={{ color: "#9ca3af" }}>Total</span>
-              <span style={{ fontFamily: "monospace", color: "#f9fafb" }}>
+              <span style={{ color: "#a6a8b0" }}>Total</span>
+              <span style={{ fontFamily: "monospace", color: "#ece9e2" }}>
                 {formatCurrency(totalUseOfFunds)}
               </span>
             </div>
@@ -477,13 +477,13 @@ export function Step8_CapitalNeeds() {
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      background: "#111827",
-                      border: "1px solid #374151",
+                      background: "#141519",
+                      border: "1px solid #2b2d34",
                       borderRadius: 6,
                     }}
                     formatter={(val: unknown) => [formatCurrency(Number(val))]}
                   />
-                  <Legend wrapperStyle={{ fontSize: 11, color: "#9ca3af" }} />
+                  <Legend wrapperStyle={{ fontSize: 11, color: "#a6a8b0" }} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
@@ -493,7 +493,7 @@ export function Step8_CapitalNeeds() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#6b7280",
+                  color: "#7d808a",
                   fontSize: 13,
                 }}
               >
@@ -508,8 +508,8 @@ export function Step8_CapitalNeeds() {
       {hasDebt && amortRows.length > 0 && (
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #1f2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             borderRadius: 10,
             padding: "20px 22px",
             marginBottom: 20,
@@ -519,7 +519,7 @@ export function Step8_CapitalNeeds() {
           <div
             style={{
               fontSize: 12,
-              color: "#10b981",
+              color: "#1fa971",
               fontFamily: "monospace",
               marginBottom: 12,
               fontWeight: 600,
@@ -532,7 +532,7 @@ export function Step8_CapitalNeeds() {
               maxHeight: 300,
               overflowY: "auto",
               borderRadius: 6,
-              border: "1px solid #1f2937",
+              border: "1px solid #1b1d22",
             }}
           >
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
@@ -540,11 +540,11 @@ export function Step8_CapitalNeeds() {
                 style={{
                   position: "sticky",
                   top: 0,
-                  background: "#0d1526",
+                  background: "#0e1014",
                   zIndex: 1,
                 }}
               >
-                <tr style={{ borderBottom: "1px solid #374151" }}>
+                <tr style={{ borderBottom: "1px solid #2b2d34" }}>
                   {[
                     "Month",
                     "Beginning Balance",
@@ -558,7 +558,7 @@ export function Step8_CapitalNeeds() {
                         padding: "7px 12px",
                         textAlign: h === "Month" ? "center" : "right",
                         fontSize: 11,
-                        color: "#6b7280",
+                        color: "#7d808a",
                         fontWeight: 600,
                         letterSpacing: "0.06em",
                         textTransform: "uppercase",
@@ -573,7 +573,7 @@ export function Step8_CapitalNeeds() {
                 {amortRows.map((row) => (
                   <tr
                     key={row.month}
-                    style={{ borderBottom: "1px solid #1f2937" }}
+                    style={{ borderBottom: "1px solid #1b1d22" }}
                   >
                     <td
                       style={{
@@ -581,7 +581,7 @@ export function Step8_CapitalNeeds() {
                         textAlign: "center",
                         fontFamily: "monospace",
                         fontSize: 13,
-                        color: "#6b7280",
+                        color: "#7d808a",
                       }}
                     >
                       {row.month}
@@ -601,8 +601,8 @@ export function Step8_CapitalNeeds() {
                           fontSize: 13,
                           color:
                             i === 3 && row.endingBalance <= 0.01
-                              ? "#10b981"
-                              : "#9ca3af",
+                              ? "#1fa971"
+                              : "#a6a8b0",
                         }}
                       >
                         {formatCurrency(v)}
@@ -619,8 +619,8 @@ export function Step8_CapitalNeeds() {
       {/* Section 4: Repayment Narrative */}
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1f2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 10,
           padding: "20px 22px",
         }}
@@ -629,7 +629,7 @@ export function Step8_CapitalNeeds() {
         <label
           style={{
             fontSize: 12,
-            color: "#9ca3af",
+            color: "#a6a8b0",
             marginBottom: 6,
             display: "block",
           }}

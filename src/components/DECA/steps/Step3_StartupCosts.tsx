@@ -33,7 +33,7 @@ const cellInputStyle: React.CSSProperties = {
   background: "transparent",
   border: "none",
   outline: "none",
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontSize: "0.82rem",
   width: "100%",
   padding: "0.375rem 0.5rem",
@@ -46,10 +46,10 @@ const thStyle: React.CSSProperties = {
   textAlign: "left",
   fontSize: "0.7rem",
   fontWeight: 700,
-  color: "#6b7280",
+  color: "#7d808a",
   textTransform: "uppercase",
   letterSpacing: "0.07em",
-  borderBottom: "1px solid #1f2937",
+  borderBottom: "1px solid #1b1d22",
   whiteSpace: "nowrap",
 };
 
@@ -166,7 +166,7 @@ export function Step3_StartupCosts() {
 
   const getCellStyle = (key: string): React.CSSProperties => ({
     ...cellInputStyle,
-    border: focusedCell === key ? "1px solid #2563eb" : "1px solid transparent",
+    border: focusedCell === key ? "1px solid #3e6dc4" : "1px solid transparent",
     boxShadow: focusedCell === key ? "0 0 0 2px rgba(37,99,235,0.15)" : "none",
   });
 
@@ -193,13 +193,13 @@ export function Step3_StartupCosts() {
             style={{
               fontSize: "1.5rem",
               fontWeight: 700,
-              color: "#f9fafb",
+              color: "#ece9e2",
               margin: "0 0 0.375rem",
             }}
           >
             Startup Costs
           </h2>
-          <p style={{ color: "#6b7280", fontSize: "0.875rem", margin: 0 }}>
+          <p style={{ color: "#7d808a", fontSize: "0.875rem", margin: 0 }}>
             Itemize every pre-launch expense. Judges verify totals match your
             capital plan.
           </p>
@@ -209,9 +209,9 @@ export function Step3_StartupCosts() {
             onClick={exportCSV}
             style={{
               background: "transparent",
-              border: "1px solid #374151",
+              border: "1px solid #2b2d34",
               borderRadius: "0.45rem",
-              color: "#9ca3af",
+              color: "#a6a8b0",
               fontSize: "0.8rem",
               padding: "0.5rem 0.875rem",
               cursor: "pointer",
@@ -222,13 +222,13 @@ export function Step3_StartupCosts() {
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLButtonElement).style.borderColor =
-                "#6b7280";
-              (e.currentTarget as HTMLButtonElement).style.color = "#f9fafb";
+                "#7d808a";
+              (e.currentTarget as HTMLButtonElement).style.color = "#ece9e2";
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLButtonElement).style.borderColor =
-                "#374151";
-              (e.currentTarget as HTMLButtonElement).style.color = "#9ca3af";
+                "#2b2d34";
+              (e.currentTarget as HTMLButtonElement).style.color = "#a6a8b0";
             }}
           >
             <svg
@@ -246,7 +246,7 @@ export function Step3_StartupCosts() {
           <button
             onClick={addRow}
             style={{
-              background: "#2563eb",
+              background: "#3e6dc4",
               border: "none",
               borderRadius: "0.45rem",
               color: "#fff",
@@ -262,11 +262,11 @@ export function Step3_StartupCosts() {
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLButtonElement).style.background =
-                "#1d4ed8";
+                "#2f57a8";
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLButtonElement).style.background =
-                "#2563eb";
+                "#3e6dc4";
             }}
           >
             <svg
@@ -332,7 +332,7 @@ export function Step3_StartupCosts() {
               alignItems: "center",
               gap: "0.5rem",
               fontSize: "0.82rem",
-              color: "#6ee7b7",
+              color: "#9be0c2",
             }}
           >
             <span>✓</span>
@@ -351,7 +351,7 @@ export function Step3_StartupCosts() {
         style={{
           overflowX: "auto",
           borderRadius: "0.75rem",
-          border: "1px solid #1f2937",
+          border: "1px solid #1b1d22",
         }}
       >
         <table
@@ -363,7 +363,7 @@ export function Step3_StartupCosts() {
           }}
         >
           <thead>
-            <tr style={{ background: "#0a0f1e" }}>
+            <tr style={{ background: "#0c0d10" }}>
               <th style={{ ...thStyle, width: "18%" }}>Category</th>
               <th style={{ ...thStyle, width: "28%" }}>Item</th>
               <th style={{ ...thStyle, width: "14%", textAlign: "right" }}>
@@ -378,7 +378,7 @@ export function Step3_StartupCosts() {
           <tbody>
             <AnimatePresence initial={false}>
               {items.map((item, idx) => {
-                const rowBg = idx % 2 === 0 ? "#111827" : "#0f1629";
+                const rowBg = idx % 2 === 0 ? "#141519" : "#0f1629";
                 return (
                   <motion.tr
                     key={item.id}
@@ -392,7 +392,7 @@ export function Step3_StartupCosts() {
                     <td
                       style={{
                         padding: "0.25rem 0.375rem",
-                        borderBottom: "1px solid #1f2937",
+                        borderBottom: "1px solid #1b1d22",
                       }}
                     >
                       <select
@@ -419,7 +419,7 @@ export function Step3_StartupCosts() {
                     <td
                       style={{
                         padding: "0.25rem 0.375rem",
-                        borderBottom: "1px solid #1f2937",
+                        borderBottom: "1px solid #1b1d22",
                       }}
                     >
                       <input
@@ -438,7 +438,7 @@ export function Step3_StartupCosts() {
                     <td
                       style={{
                         padding: "0.25rem 0.375rem",
-                        borderBottom: "1px solid #1f2937",
+                        borderBottom: "1px solid #1b1d22",
                       }}
                     >
                       <input
@@ -463,7 +463,7 @@ export function Step3_StartupCosts() {
                     <td
                       style={{
                         padding: "0.25rem 0.375rem",
-                        borderBottom: "1px solid #1f2937",
+                        borderBottom: "1px solid #1b1d22",
                       }}
                     >
                       <input
@@ -482,7 +482,7 @@ export function Step3_StartupCosts() {
                     <td
                       style={{
                         padding: "0.25rem 0.375rem",
-                        borderBottom: "1px solid #1f2937",
+                        borderBottom: "1px solid #1b1d22",
                         textAlign: "center",
                       }}
                     >
@@ -493,7 +493,7 @@ export function Step3_StartupCosts() {
                           background: "transparent",
                           border: "none",
                           cursor: "pointer",
-                          color: "#6b7280",
+                          color: "#7d808a",
                           padding: "0.25rem",
                           borderRadius: "0.3rem",
                           display: "inline-flex",
@@ -502,11 +502,11 @@ export function Step3_StartupCosts() {
                         }}
                         onMouseEnter={(e) => {
                           (e.currentTarget as HTMLButtonElement).style.color =
-                            "#f87171";
+                            "#ec7e7b";
                         }}
                         onMouseLeave={(e) => {
                           (e.currentTarget as HTMLButtonElement).style.color =
-                            "#6b7280";
+                            "#7d808a";
                         }}
                       >
                         <svg
@@ -534,7 +534,7 @@ export function Step3_StartupCosts() {
                   style={{
                     padding: "2rem",
                     textAlign: "center",
-                    color: "#6b7280",
+                    color: "#7d808a",
                     fontSize: "0.82rem",
                   }}
                 >
@@ -547,13 +547,13 @@ export function Step3_StartupCosts() {
           {/* Totals footer */}
           <tfoot>
             <tr
-              style={{ background: "#0a0f1e", borderTop: "2px solid #374151" }}
+              style={{ background: "#0c0d10", borderTop: "2px solid #2b2d34" }}
             >
               <td
                 colSpan={2}
                 style={{
                   padding: "0.625rem 0.75rem",
-                  color: "#9ca3af",
+                  color: "#a6a8b0",
                   fontSize: "0.78rem",
                   fontWeight: 600,
                 }}
@@ -564,7 +564,7 @@ export function Step3_StartupCosts() {
                 style={{
                   padding: "0.625rem 0.75rem",
                   textAlign: "right",
-                  color: "#f9fafb",
+                  color: "#ece9e2",
                   fontWeight: 700,
                 }}
               >
@@ -572,12 +572,12 @@ export function Step3_StartupCosts() {
               </td>
               <td colSpan={2} />
             </tr>
-            <tr style={{ background: "#0a0f1e" }}>
+            <tr style={{ background: "#0c0d10" }}>
               <td
                 colSpan={2}
                 style={{
                   padding: "0.625rem 0.75rem",
-                  color: "#9ca3af",
+                  color: "#a6a8b0",
                   fontSize: "0.78rem",
                   fontWeight: 600,
                 }}
@@ -585,7 +585,7 @@ export function Step3_StartupCosts() {
                 WORKING CAPITAL RESERVE{" "}
                 <span
                   style={{
-                    color: "#6b7280",
+                    color: "#7d808a",
                     fontWeight: 400,
                     fontSize: "0.7rem",
                   }}
@@ -597,7 +597,7 @@ export function Step3_StartupCosts() {
                 style={{
                   padding: "0.625rem 0.75rem",
                   textAlign: "right",
-                  color: "#60a5fa",
+                  color: "#7fa8de",
                   fontWeight: 700,
                 }}
               >
@@ -607,15 +607,15 @@ export function Step3_StartupCosts() {
             </tr>
             <tr
               style={{
-                background: "#0a0f1e",
-                borderTop: "1px solid #374151",
+                background: "#0c0d10",
+                borderTop: "1px solid #2b2d34",
               }}
             >
               <td
                 colSpan={2}
                 style={{
                   padding: "0.75rem 0.75rem",
-                  color: "#f9fafb",
+                  color: "#ece9e2",
                   fontSize: "0.88rem",
                   fontWeight: 800,
                   letterSpacing: "0.03em",
@@ -629,7 +629,7 @@ export function Step3_StartupCosts() {
                   textAlign: "right",
                   fontSize: "1rem",
                   fontWeight: 800,
-                  color: isOverBudget ? "#f87171" : "#34d399",
+                  color: isOverBudget ? "#ec7e7b" : "#4bcb98",
                 }}
               >
                 {formatCurrency(grandTotal)}
@@ -638,7 +638,7 @@ export function Step3_StartupCosts() {
                 <span
                   style={{
                     fontSize: "0.72rem",
-                    color: "#6b7280",
+                    color: "#7d808a",
                     paddingLeft: "0.5rem",
                   }}
                 >
@@ -658,8 +658,8 @@ export function Step3_StartupCosts() {
           transition={{ delay: 0.2 }}
           style={{
             marginTop: "1.5rem",
-            background: "#111827",
-            border: "1px solid #1f2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             borderRadius: "0.75rem",
             padding: "1.25rem",
           }}
@@ -668,7 +668,7 @@ export function Step3_StartupCosts() {
             style={{
               fontSize: "0.72rem",
               fontWeight: 700,
-              color: "#6b7280",
+              color: "#7d808a",
               textTransform: "uppercase",
               letterSpacing: "0.07em",
               marginBottom: "0.875rem",
@@ -688,8 +688,8 @@ export function Step3_StartupCosts() {
                 <div
                   key={cat}
                   style={{
-                    background: "#0a0f1e",
-                    border: "1px solid #1f2937",
+                    background: "#0c0d10",
+                    border: "1px solid #1b1d22",
                     borderRadius: "0.4rem",
                     padding: "0.375rem 0.75rem",
                     display: "flex",
@@ -698,7 +698,7 @@ export function Step3_StartupCosts() {
                     minWidth: "130px",
                   }}
                 >
-                  <span style={{ fontSize: "0.68rem", color: "#6b7280" }}>
+                  <span style={{ fontSize: "0.68rem", color: "#7d808a" }}>
                     {cat}
                   </span>
                   <span
@@ -706,12 +706,12 @@ export function Step3_StartupCosts() {
                       fontFamily: "monospace",
                       fontSize: "0.85rem",
                       fontWeight: 700,
-                      color: "#f9fafb",
+                      color: "#ece9e2",
                     }}
                   >
                     {formatCurrency(catTotal)}
                   </span>
-                  <span style={{ fontSize: "0.65rem", color: "#9ca3af" }}>
+                  <span style={{ fontSize: "0.65rem", color: "#a6a8b0" }}>
                     {pct}% of items
                   </span>
                 </div>

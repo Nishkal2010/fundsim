@@ -18,23 +18,23 @@ import {
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
-  bg: "#0A0F1C",
-  card: "#111827",
-  cardAlt: "#0D1220",
+  bg: "#0c0d10",
+  card: "#141519",
+  cardAlt: "#0e1014",
   border: "rgba(52,211,153,0.18)",
-  accent: "#34D399",
-  accentLight: "#6EE7B7",
+  accent: "#4bcb98",
+  accentLight: "#9be0c2",
   accentDim: "rgba(52,211,153,0.08)",
   accentBorder: "rgba(52,211,153,0.25)",
-  text: "#F9FAFB",
-  muted: "#9CA3AF",
-  dim: "#6B7280",
-  red: "#F87171",
-  yellow: "#FCD34D",
-  blue: "#60A5FA",
-  purple: "#A78BFA",
-  inputBg: "#1F2937",
-  inputBorder: "#374151",
+  text: "#ece9e2",
+  muted: "#a6a8b0",
+  dim: "#7d808a",
+  red: "#ec7e7b",
+  yellow: "#eec96a",
+  blue: "#7fa8de",
+  purple: "#d9be7a",
+  inputBg: "#1b1d22",
+  inputBorder: "#2b2d34",
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -123,10 +123,10 @@ function NumberInput({
 
 // Viability badge color map
 const viabilityColor: Record<MarketSizingResult["vcViability"], string> = {
-  Excellent: "#34D399",
-  Good: "#60A5FA",
-  Marginal: "#FCD34D",
-  "Too Small": "#F87171",
+  Excellent: "#4bcb98",
+  Good: "#7fa8de",
+  Marginal: "#eec96a",
+  "Too Small": "#ec7e7b",
 };
 
 // ─── Circular gauge ───────────────────────────────────────────────────────────
@@ -428,7 +428,7 @@ function ApproachTab({
       className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
       style={{
         background: active ? C.accent : "transparent",
-        color: active ? "#0A0F1C" : C.muted,
+        color: active ? "#0c0d10" : C.muted,
         border: `1px solid ${active ? C.accent : C.inputBorder}`,
       }}
     >

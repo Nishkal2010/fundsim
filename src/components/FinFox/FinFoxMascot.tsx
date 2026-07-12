@@ -88,7 +88,7 @@ export function FoxSvg({
             : undefined
         }
       >
-        <rect x="34.5" y="62" width="5" height="14" rx="2.5" fill="#10B981" />
+        <rect x="34.5" y="62" width="5" height="14" rx="2.5" fill="#1fa971" />
       </g>
       <g
         style={
@@ -100,20 +100,20 @@ export function FoxSvg({
             : undefined
         }
       >
-        <rect x="44.5" y="62" width="5" height="14" rx="2.5" fill="#10B981" />
+        <rect x="44.5" y="62" width="5" height="14" rx="2.5" fill="#1fa971" />
       </g>
 
       {/* Body */}
-      <ellipse cx="40" cy="56" rx="18" ry="13" fill="#10B981" />
+      <ellipse cx="40" cy="56" rx="18" ry="13" fill="#1fa971" />
 
       {/* Ears */}
-      <polygon points="20,30 14,6 30,24" fill="#10B981" />
-      <polygon points="21,29 16,11 28,24" fill="#6EE7B7" />
-      <polygon points="60,30 66,6 50,24" fill="#10B981" />
-      <polygon points="59,29 64,11 52,24" fill="#6EE7B7" />
+      <polygon points="20,30 14,6 30,24" fill="#1fa971" />
+      <polygon points="21,29 16,11 28,24" fill="#9be0c2" />
+      <polygon points="60,30 66,6 50,24" fill="#1fa971" />
+      <polygon points="59,29 64,11 52,24" fill="#9be0c2" />
 
       {/* Head */}
-      <rect x="18" y="18" width="44" height="40" rx="22" fill="#10B981" />
+      <rect x="18" y="18" width="44" height="40" rx="22" fill="#1fa971" />
 
       {/* Chest patch */}
       <ellipse cx="40" cy="56" rx="10" ry="7" fill="#ECFDF5" />
@@ -122,21 +122,21 @@ export function FoxSvg({
       <rect x="27" y="40" width="26" height="14" rx="10" fill="#ECFDF5" />
 
       {/* Nose */}
-      <rect x="36" y="41" width="8" height="5" rx="2.5" fill="#065F46" />
+      <rect x="36" y="41" width="8" height="5" rx="2.5" fill="#0b4d3a" />
 
       {/* Eyes */}
       {expression === "thinking" ? (
         <>
           <path
             d="M27 34 Q31 31 35 34"
-            stroke="#065F46"
+            stroke="#0b4d3a"
             strokeWidth="2.5"
             fill="none"
             strokeLinecap="round"
           />
           <path
             d="M45 34 Q49 31 53 34"
-            stroke="#065F46"
+            stroke="#0b4d3a"
             strokeWidth="2.5"
             fill="none"
             strokeLinecap="round"
@@ -146,14 +146,14 @@ export function FoxSvg({
         <>
           <path
             d="M26 35 Q31 29 36 35"
-            stroke="#065F46"
+            stroke="#0b4d3a"
             strokeWidth="2.5"
             fill="none"
             strokeLinecap="round"
           />
           <path
             d="M44 35 Q49 29 54 35"
-            stroke="#065F46"
+            stroke="#0b4d3a"
             strokeWidth="2.5"
             fill="none"
             strokeLinecap="round"
@@ -161,8 +161,8 @@ export function FoxSvg({
         </>
       ) : (
         <>
-          <circle cx="31" cy="33" r="5" fill="#065F46" />
-          <circle cx="49" cy="33" r="5" fill="#065F46" />
+          <circle cx="31" cy="33" r="5" fill="#0b4d3a" />
+          <circle cx="49" cy="33" r="5" fill="#0b4d3a" />
           <circle cx="33" cy="31" r="1.8" fill="white" />
           <circle cx="51" cy="31" r="1.8" fill="white" />
         </>
@@ -172,7 +172,7 @@ export function FoxSvg({
       {expression === "approving" ? (
         <path
           d="M34 48 Q40 53 46 48"
-          stroke="#065F46"
+          stroke="#0b4d3a"
           strokeWidth="2"
           fill="none"
           strokeLinecap="round"
@@ -180,7 +180,7 @@ export function FoxSvg({
       ) : (
         <path
           d="M35 48 Q40 51 45 48"
-          stroke="#6EE7B7"
+          stroke="#9be0c2"
           strokeWidth="1.5"
           fill="none"
           strokeLinecap="round"
@@ -203,8 +203,8 @@ export function FinFoxMascot() {
           50% { transform: translateY(-3px); }
         }
         @keyframes finfox-idle-glow {
-          0%, 100% { filter: drop-shadow(0 2px 6px rgba(16,185,129,0.22)); }
-          50% { filter: drop-shadow(0 4px 12px rgba(16,185,129,0.45)); }
+          0%, 100% { filter: drop-shadow(0 2px 6px rgba(31, 169, 113,0.22)); }
+          50% { filter: drop-shadow(0 4px 12px rgba(31, 169, 113,0.45)); }
         }
         @keyframes finfox-hint-pulse {
           0%, 100% { opacity: 0; transform: scale(0.85); }
@@ -230,7 +230,7 @@ export function FinFoxMascot() {
               width: 16,
               height: 16,
               borderRadius: "50%",
-              background: "#10B981",
+              background: "#1fa971",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

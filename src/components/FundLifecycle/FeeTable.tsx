@@ -11,18 +11,18 @@ export function FeeTable() {
   return (
     <div
       className="rounded-xl overflow-hidden"
-      style={{ border: '1px solid #374151' }}
+      style={{ border: '1px solid #2b2d34' }}
     >
       <button
         onClick={() => setOpen(o => !o)}
         className="w-full flex items-center justify-between px-5 py-3 text-left transition-colors"
-        style={{ background: '#111827' }}
+        style={{ background: '#141519' }}
       >
-        <span className="text-sm font-semibold text-[#F9FAFB]">Year-by-Year Detail Table</span>
+        <span className="text-sm font-semibold text-[#ece9e2]">Year-by-Year Detail Table</span>
         {open ? (
-          <ChevronUp size={16} style={{ color: '#6B7280' }} />
+          <ChevronUp size={16} style={{ color: '#7d808a' }} />
         ) : (
-          <ChevronDown size={16} style={{ color: '#6B7280' }} />
+          <ChevronDown size={16} style={{ color: '#7d808a' }} />
         )}
       </button>
       <AnimatePresence>
@@ -34,16 +34,16 @@ export function FeeTable() {
             transition={{ duration: 0.25 }}
             style={{ overflow: 'hidden' }}
           >
-            <div style={{ background: '#111827', borderTop: '1px solid #374151' }}>
+            <div style={{ background: '#141519', borderTop: '1px solid #2b2d34' }}>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr style={{ background: '#1F2937' }}>
+                    <tr style={{ background: '#1b1d22' }}>
                       {['Year', 'Capital Called', 'Mgmt Fee', 'Capital Deployed', 'Cumulative Deployed', 'Remaining Commitment'].map(h => (
                         <th
                           key={h}
                           className="px-4 py-2 text-left font-semibold uppercase tracking-wider"
-                          style={{ color: '#6B7280', fontSize: '10px' }}
+                          style={{ color: '#7d808a', fontSize: '10px' }}
                         >
                           {h}
                         </th>
@@ -55,27 +55,27 @@ export function FeeTable() {
                       <tr
                         key={y.year}
                         style={{
-                          background: i % 2 === 0 ? '#111827' : '#0D1420',
-                          borderBottom: '1px solid #1F2937',
+                          background: i % 2 === 0 ? '#141519' : '#0e1014',
+                          borderBottom: '1px solid #1b1d22',
                         }}
                       >
-                        <td className="px-4 py-2 font-medium text-[#9CA3AF]">Year {y.year}</td>
-                        <td className="px-4 py-2 tabular-nums text-[#F9FAFB]">{formatMillions(y.capitalCalled)}</td>
-                        <td className="px-4 py-2 tabular-nums" style={{ color: '#EF4444' }}>{formatMillions(y.mgmtFee)}</td>
-                        <td className="px-4 py-2 tabular-nums text-[#818CF8]">{formatMillions(y.capitalDeployed)}</td>
-                        <td className="px-4 py-2 tabular-nums text-[#F9FAFB]">{formatMillions(y.cumulativeDeployed)}</td>
-                        <td className="px-4 py-2 tabular-nums text-[#6B7280]">{formatMillions(y.remainingCommitment)}</td>
+                        <td className="px-4 py-2 font-medium text-[#a6a8b0]">Year {y.year}</td>
+                        <td className="px-4 py-2 tabular-nums text-[#ece9e2]">{formatMillions(y.capitalCalled)}</td>
+                        <td className="px-4 py-2 tabular-nums" style={{ color: '#e0524f' }}>{formatMillions(y.mgmtFee)}</td>
+                        <td className="px-4 py-2 tabular-nums text-[#d9be7a]">{formatMillions(y.capitalDeployed)}</td>
+                        <td className="px-4 py-2 tabular-nums text-[#ece9e2]">{formatMillions(y.cumulativeDeployed)}</td>
+                        <td className="px-4 py-2 tabular-nums text-[#7d808a]">{formatMillions(y.remainingCommitment)}</td>
                       </tr>
                     ))}
-                    <tr style={{ background: '#1F2937', borderTop: '2px solid #374151' }}>
-                      <td className="px-4 py-2 font-bold text-[#F9FAFB]">Total</td>
-                      <td className="px-4 py-2 tabular-nums font-bold text-[#F9FAFB]">
+                    <tr style={{ background: '#1b1d22', borderTop: '2px solid #2b2d34' }}>
+                      <td className="px-4 py-2 font-bold text-[#ece9e2]">Total</td>
+                      <td className="px-4 py-2 tabular-nums font-bold text-[#ece9e2]">
                         {formatMillions(lifecycle.years.reduce((s, y) => s + y.capitalCalled, 0))}
                       </td>
-                      <td className="px-4 py-2 tabular-nums font-bold" style={{ color: '#EF4444' }}>
+                      <td className="px-4 py-2 tabular-nums font-bold" style={{ color: '#e0524f' }}>
                         {formatMillions(lifecycle.totalMgmtFees)}
                       </td>
-                      <td className="px-4 py-2 tabular-nums font-bold text-[#818CF8]">
+                      <td className="px-4 py-2 tabular-nums font-bold text-[#d9be7a]">
                         {formatMillions(lifecycle.netInvestableCapital)}
                       </td>
                       <td className="px-4 py-2" />

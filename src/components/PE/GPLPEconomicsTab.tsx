@@ -118,17 +118,17 @@ export function GPLPEconomicsTab() {
       <div
         className="flex gap-3 p-4 rounded-xl"
         style={{
-          background: "rgba(99,102,241,0.08)",
-          border: "1px solid rgba(99,102,241,0.2)",
+          background: "rgba(198, 161, 75,0.08)",
+          border: "1px solid rgba(198, 161, 75,0.2)",
         }}
       >
         <Info
           size={16}
           className="flex-shrink-0 mt-0.5"
-          style={{ color: "#818CF8" }}
+          style={{ color: "#d9be7a" }}
         />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
-          <strong style={{ color: "#818CF8" }}>GP/LP Economics</strong> — The{" "}
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
+          <strong style={{ color: "#d9be7a" }}>GP/LP Economics</strong> — The{" "}
           <Tooltip
             term="2 and 20"
             definition="The standard PE/VC fee structure: 2% annual management fee on committed capital + 20% carried interest on profits above the hurdle rate"
@@ -173,9 +173,9 @@ export function GPLPEconomicsTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
             Fund Parameters
           </h3>
           <div className="grid grid-cols-2 gap-5">
@@ -220,9 +220,9 @@ export function GPLPEconomicsTab() {
 
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
             Fee Structure
           </h3>
           <div className="grid grid-cols-2 gap-5">
@@ -254,7 +254,7 @@ export function GPLPEconomicsTab() {
               onChange={setHurdleRate}
             />
             <div className="flex flex-col gap-2">
-              <label className="text-xs text-[#9CA3AF] font-medium uppercase tracking-wide">
+              <label className="text-xs text-[#a6a8b0] font-medium uppercase tracking-wide">
                 Waterfall Type
               </label>
               <button
@@ -262,10 +262,10 @@ export function GPLPEconomicsTab() {
                 className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold"
                 style={{
                   background: european
-                    ? "rgba(99,102,241,0.15)"
+                    ? "rgba(198, 161, 75,0.15)"
                     : "rgba(245,158,11,0.15)",
-                  color: european ? "#818CF8" : "#F59E0B",
-                  border: `1px solid ${european ? "rgba(99,102,241,0.4)" : "rgba(245,158,11,0.4)"}`,
+                  color: european ? "#d9be7a" : "#e8913a",
+                  border: `1px solid ${european ? "rgba(198, 161, 75,0.4)" : "rgba(245,158,11,0.4)"}`,
                   cursor: "pointer",
                 }}
               >
@@ -325,12 +325,12 @@ export function GPLPEconomicsTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
             GP Economics
           </h3>
-          <p className="text-xs text-[#6B7280] mb-4">
+          <p className="text-xs text-[#7d808a] mb-4">
             How the GP makes money on a {formatMillions(fundSize)} fund
           </p>
           <div className="space-y-3">
@@ -338,19 +338,19 @@ export function GPLPEconomicsTab() {
               {
                 label: "Management Fees (total)",
                 value: result.gpMgmtFees,
-                color: "#F59E0B",
+                color: "#e8913a",
                 note: `${mgmtFee}% × ${formatMillions(fundSize)} × ${holdYears} yrs (with step-down)`,
               },
               {
                 label: "Carried Interest",
                 value: result.gpCarry,
-                color: "#34D399",
+                color: "#4bcb98",
                 note: `${carryPct}% of profits above ${hurdleRate}% hurdle (${european ? "European" : "American"})`,
               },
               {
                 label: "GP Co-invest Returns",
                 value: gpCommitDollar * grossMoic - gpCommitDollar,
-                color: "#818CF8",
+                color: "#d9be7a",
                 note: `${formatMillions(gpCommitDollar)} commit at ${grossMoic.toFixed(1)}x gross`,
               },
             ].map((item) => (
@@ -360,7 +360,7 @@ export function GPLPEconomicsTab() {
                     <span style={{ color: item.color, fontWeight: 600 }}>
                       {item.label}
                     </span>
-                    <div style={{ color: "#4B5563", marginTop: 1 }}>
+                    <div style={{ color: "#3a3d45", marginTop: 1 }}>
                       {item.note}
                     </div>
                   </div>
@@ -370,7 +370,7 @@ export function GPLPEconomicsTab() {
                 </div>
                 <div
                   className="w-full rounded-full h-1.5"
-                  style={{ background: "#1F2937" }}
+                  style={{ background: "#1b1d22" }}
                 >
                   <div
                     className="h-1.5 rounded-full"
@@ -382,17 +382,17 @@ export function GPLPEconomicsTab() {
                 </div>
               </div>
             ))}
-            <div className="pt-3 border-t border-[#374151] flex justify-between text-sm font-bold">
-              <span style={{ color: "#F9FAFB" }}>Total GP Income</span>
-              <span style={{ color: "#34D399" }}>
+            <div className="pt-3 border-t border-[#2b2d34] flex justify-between text-sm font-bold">
+              <span style={{ color: "#ece9e2" }}>Total GP Income</span>
+              <span style={{ color: "#4bcb98" }}>
                 {formatMillions(gpTotalIncome)}
               </span>
             </div>
             <div className="flex justify-between text-xs">
-              <span style={{ color: "#6B7280" }}>
+              <span style={{ color: "#7d808a" }}>
                 GP ROI on {formatMillions(gpCommitDollar)} commit
               </span>
-              <span style={{ color: "#818CF8" }}>
+              <span style={{ color: "#d9be7a" }}>
                 {gpMgmtFeeROI.toFixed(1)}x
               </span>
             </div>
@@ -401,12 +401,12 @@ export function GPLPEconomicsTab() {
 
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
             LP Distribution Waterfall
           </h3>
-          <p className="text-xs text-[#6B7280] mb-4">
+          <p className="text-xs text-[#7d808a] mb-4">
             {european ? "European (whole-fund)" : "American (deal-by-deal)"}{" "}
             waterfall
           </p>
@@ -417,7 +417,7 @@ export function GPLPEconomicsTab() {
               step: "1",
               label: "Return of Capital",
               amount: fundSize,
-              color: "#374151",
+              color: "#2b2d34",
               note: "LPs get committed capital back first",
               cumulative: fundSize,
             },
@@ -429,7 +429,7 @@ export function GPLPEconomicsTab() {
                 hurdleRate / 100,
                 holdYears,
               ),
-              color: "#818CF8",
+              color: "#d9be7a",
               note: `${hurdleRate}% × ${holdYears} yrs compounded on ${formatMillions(fundSize)}`,
               cumulative: 0,
             },
@@ -437,7 +437,7 @@ export function GPLPEconomicsTab() {
               step: "3",
               label: "GP Catch-Up (20% of profits)",
               amount: result.gpCarry * 0.25,
-              color: "#F59E0B",
+              color: "#e8913a",
               note: "GP receives ~20% of total profits via catch-up",
               cumulative: 0,
             },
@@ -445,7 +445,7 @@ export function GPLPEconomicsTab() {
               step: "4",
               label: `Residual Split (80% LP / ${carryPct}% GP)`,
               amount: result.gpCarry * 0.75,
-              color: "#34D399",
+              color: "#4bcb98",
               note: "Remaining profits split per carry agreement",
               cumulative: 0,
             },
@@ -453,22 +453,22 @@ export function GPLPEconomicsTab() {
             <div
               key={w.step}
               className="flex items-start gap-3 py-2.5"
-              style={{ borderBottom: "1px solid #1F2937" }}
+              style={{ borderBottom: "1px solid #1b1d22" }}
             >
               <div
                 className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5"
-                style={{ background: w.color, color: "#0A0F1C" }}
+                style={{ background: w.color, color: "#0c0d10" }}
               >
                 {w.step}
               </div>
               <div className="flex-1">
                 <div
                   className="text-xs font-semibold"
-                  style={{ color: "#F9FAFB" }}
+                  style={{ color: "#ece9e2" }}
                 >
                   {w.label}
                 </div>
-                <div className="text-xs mt-0.5" style={{ color: "#4B5563" }}>
+                <div className="text-xs mt-0.5" style={{ color: "#3a3d45" }}>
                   {w.note}
                 </div>
               </div>
@@ -481,25 +481,25 @@ export function GPLPEconomicsTab() {
           <div
             className="mt-4 p-3 rounded-lg text-xs space-y-1"
             style={{
-              background: "rgba(16,185,129,0.06)",
-              border: "1px solid rgba(16,185,129,0.15)",
+              background: "rgba(31, 169, 113,0.06)",
+              border: "1px solid rgba(31, 169, 113,0.15)",
             }}
           >
             <div className="flex justify-between">
-              <span style={{ color: "#6B7280" }}>LP Net Proceeds</span>
-              <span style={{ color: "#34D399", fontWeight: 700 }}>
+              <span style={{ color: "#7d808a" }}>LP Net Proceeds</span>
+              <span style={{ color: "#4bcb98", fontWeight: 700 }}>
                 {formatMillions(result.lpNet)}
               </span>
             </div>
             <div className="flex justify-between">
-              <span style={{ color: "#6B7280" }}>LP Net MOIC</span>
-              <span style={{ color: "#818CF8", fontWeight: 700 }}>
+              <span style={{ color: "#7d808a" }}>LP Net MOIC</span>
+              <span style={{ color: "#d9be7a", fontWeight: 700 }}>
                 {result.netMoic.toFixed(2)}x
               </span>
             </div>
             <div className="flex justify-between">
-              <span style={{ color: "#6B7280" }}>LP Net IRR</span>
-              <span style={{ color: "#818CF8", fontWeight: 700 }}>
+              <span style={{ color: "#7d808a" }}>LP Net IRR</span>
+              <span style={{ color: "#d9be7a", fontWeight: 700 }}>
                 {formatIRR(result.netIRR)}
               </span>
             </div>
@@ -510,12 +510,12 @@ export function GPLPEconomicsTab() {
       {/* Carry Sensitivity */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Carry vs Fund Return — Sensitivity
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           How GP carry and LP net returns change across exit scenarios —{" "}
           {european ? "European waterfall" : "American waterfall"},{" "}
           {formatMillions(fundSize)} fund
@@ -523,7 +523,7 @@ export function GPLPEconomicsTab() {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #374151" }}>
+              <tr style={{ borderBottom: "1px solid #2b2d34" }}>
                 {[
                   "Gross MOIC",
                   "Gross Proceeds",
@@ -537,7 +537,7 @@ export function GPLPEconomicsTab() {
                     key={h}
                     className="pb-2 text-right first:text-left"
                     style={{
-                      color: "#6B7280",
+                      color: "#7d808a",
                       fontWeight: 600,
                       paddingRight: 12,
                       whiteSpace: "nowrap",
@@ -560,16 +560,16 @@ export function GPLPEconomicsTab() {
                   <tr
                     key={row.moic}
                     style={{
-                      borderBottom: "1px solid #1F2937",
+                      borderBottom: "1px solid #1b1d22",
                       background: isTarget
-                        ? "rgba(99,102,241,0.06)"
+                        ? "rgba(198, 161, 75,0.06)"
                         : "transparent",
                     }}
                   >
                     <td
                       className="py-2 text-left font-semibold"
                       style={{
-                        color: row.moic >= 2.5 ? "#34D399" : "#D1D5DB",
+                        color: row.moic >= 2.5 ? "#4bcb98" : "#cfd1d6",
                         paddingRight: 12,
                       }}
                     >
@@ -577,25 +577,25 @@ export function GPLPEconomicsTab() {
                     </td>
                     <td
                       className="py-2 text-right"
-                      style={{ color: "#9CA3AF", paddingRight: 12 }}
+                      style={{ color: "#a6a8b0", paddingRight: 12 }}
                     >
                       {formatMillions(grossProceeds)}
                     </td>
                     <td
                       className="py-2 text-right"
-                      style={{ color: "#F87171", paddingRight: 12 }}
+                      style={{ color: "#ec7e7b", paddingRight: 12 }}
                     >
                       {formatMillions(result.gpMgmtFees)}
                     </td>
                     <td
                       className="py-2 text-right"
-                      style={{ color: "#F59E0B", paddingRight: 12 }}
+                      style={{ color: "#e8913a", paddingRight: 12 }}
                     >
                       {formatMillions(row.carry)}
                     </td>
                     <td
                       className="py-2 text-right"
-                      style={{ color: "#34D399", paddingRight: 12 }}
+                      style={{ color: "#4bcb98", paddingRight: 12 }}
                     >
                       {formatMillions(row.lpNet)}
                     </td>
@@ -604,10 +604,10 @@ export function GPLPEconomicsTab() {
                       style={{
                         color:
                           row.netMoic >= 2
-                            ? "#34D399"
+                            ? "#4bcb98"
                             : row.netMoic >= 1.5
-                              ? "#818CF8"
-                              : "#F87171",
+                              ? "#d9be7a"
+                              : "#ec7e7b",
                         paddingRight: 12,
                       }}
                     >
@@ -618,10 +618,10 @@ export function GPLPEconomicsTab() {
                       style={{
                         color:
                           netIRR > 0.15
-                            ? "#34D399"
+                            ? "#4bcb98"
                             : netIRR > 0.1
-                              ? "#818CF8"
-                              : "#F87171",
+                              ? "#d9be7a"
+                              : "#ec7e7b",
                         paddingRight: 12,
                       }}
                     >
@@ -636,12 +636,12 @@ export function GPLPEconomicsTab() {
         <div
           className="mt-3 p-3 rounded-lg text-xs"
           style={{
-            background: "rgba(99,102,241,0.06)",
-            border: "1px solid rgba(99,102,241,0.15)",
+            background: "rgba(198, 161, 75,0.06)",
+            border: "1px solid rgba(198, 161, 75,0.15)",
           }}
         >
-          <strong style={{ color: "#818CF8" }}>Industry benchmark:</strong>
-          <span style={{ color: "#6B7280" }}>
+          <strong style={{ color: "#d9be7a" }}>Industry benchmark:</strong>
+          <span style={{ color: "#7d808a" }}>
             {" "}
             Top-quartile PE funds target 2.5–3.5x gross MOIC / 20–25% gross IRR.
             After fees, LPs in top-quartile funds historically earn ~15–18% net
@@ -654,12 +654,12 @@ export function GPLPEconomicsTab() {
       {/* Clawback Section */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Clawback Provision
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Relevant primarily for American waterfall — the GP's obligation to
           return overpaid carry
         </p>
@@ -668,24 +668,24 @@ export function GPLPEconomicsTab() {
             {
               label: "What triggers it?",
               text: "When early investments exit profitably, the GP earns carry. If later investments in the same fund fail, the GP may have been overpaid carry on the whole-fund basis.",
-              color: "#F59E0B",
+              color: "#e8913a",
             },
             {
               label: "How is it calculated?",
               text: "At fund liquidation: compare total carry paid vs what the GP would have earned on a whole-fund European waterfall basis. The difference is the clawback amount.",
-              color: "#818CF8",
+              color: "#d9be7a",
             },
             {
               label: "How do LPs protect themselves?",
               text: "Many LPAs require GPs to escrow 20–30% of carry payments in a segregated account. Others require personal guarantees from GP principals. European waterfall eliminates the issue entirely.",
-              color: "#34D399",
+              color: "#4bcb98",
             },
           ].map((item) => (
             <div
               key={item.label}
               className="p-4 rounded-lg"
               style={{
-                background: "#0A0F1C",
+                background: "#0c0d10",
                 border: `1px solid ${item.color}20`,
               }}
             >
@@ -697,7 +697,7 @@ export function GPLPEconomicsTab() {
               </div>
               <p
                 className="text-xs leading-relaxed"
-                style={{ color: "#9CA3AF" }}
+                style={{ color: "#a6a8b0" }}
               >
                 {item.text}
               </p>

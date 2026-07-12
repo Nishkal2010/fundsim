@@ -23,12 +23,12 @@ export function ScenarioComparison({
   return (
     <div
       className="rounded-xl p-4"
-      style={{ background: '#111827', border: '1px solid #374151' }}
+      style={{ background: '#141519', border: '1px solid #2b2d34' }}
     >
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-semibold text-[#F9FAFB]">Scenario Comparison</h3>
-          <p className="text-xs text-[#6B7280]">Save current parameters as Scenario A to compare</p>
+          <h3 className="text-sm font-semibold text-[#ece9e2]">Scenario Comparison</h3>
+          <p className="text-xs text-[#7d808a]">Save current parameters as Scenario A to compare</p>
         </div>
         <div className="flex gap-2">
           {savedData ? (
@@ -36,9 +36,9 @@ export function ScenarioComparison({
               onClick={onClear}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors"
               style={{
-                background: 'rgba(239,68,68,0.1)',
-                color: '#EF4444',
-                border: '1px solid rgba(239,68,68,0.3)',
+                background: 'rgba(224, 82, 79,0.1)',
+                color: '#e0524f',
+                border: '1px solid rgba(224, 82, 79,0.3)',
               }}
             >
               <RotateCcw size={12} />
@@ -49,9 +49,9 @@ export function ScenarioComparison({
               onClick={onSave}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors"
               style={{
-                background: 'rgba(99,102,241,0.1)',
-                color: '#818CF8',
-                border: '1px solid rgba(99,102,241,0.3)',
+                background: 'rgba(198, 161, 75,0.1)',
+                color: '#d9be7a',
+                border: '1px solid rgba(198, 161, 75,0.3)',
               }}
             >
               <Bookmark size={12} />
@@ -65,15 +65,15 @@ export function ScenarioComparison({
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: '1px solid #374151' }}>
-                <th className="pb-2 text-left text-[#6B7280] font-medium">Metric</th>
-                <th className="pb-2 text-right text-[#818CF8] font-medium">
+              <tr style={{ borderBottom: '1px solid #2b2d34' }}>
+                <th className="pb-2 text-left text-[#7d808a] font-medium">Metric</th>
+                <th className="pb-2 text-right text-[#d9be7a] font-medium">
                   Scenario A (saved)
                 </th>
-                <th className="pb-2 text-right text-[#F59E0B] font-medium">
+                <th className="pb-2 text-right text-[#e8913a] font-medium">
                   Scenario B (current)
                 </th>
-                <th className="pb-2 text-right text-[#6B7280] font-medium">Delta</th>
+                <th className="pb-2 text-right text-[#7d808a] font-medium">Delta</th>
               </tr>
             </thead>
             <tbody className="space-y-1">
@@ -125,13 +125,13 @@ export function ScenarioComparison({
                   positive: currentInputs.avgExitMultiple >= savedInputs.avgExitMultiple,
                 },
               ].map(row => (
-                <tr key={row.label} style={{ borderBottom: '1px solid #1F2937' }}>
-                  <td className="py-2 text-[#9CA3AF]">{row.label}</td>
-                  <td className="py-2 text-right tabular-nums text-[#818CF8]">{row.a}</td>
-                  <td className="py-2 text-right tabular-nums text-[#F59E0B]">{row.b}</td>
+                <tr key={row.label} style={{ borderBottom: '1px solid #1b1d22' }}>
+                  <td className="py-2 text-[#a6a8b0]">{row.label}</td>
+                  <td className="py-2 text-right tabular-nums text-[#d9be7a]">{row.a}</td>
+                  <td className="py-2 text-right tabular-nums text-[#e8913a]">{row.b}</td>
                   <td
                     className="py-2 text-right tabular-nums font-medium"
-                    style={{ color: row.positive ? '#10B981' : '#EF4444' }}
+                    style={{ color: row.positive ? '#1fa971' : '#e0524f' }}
                   >
                     {row.delta}
                   </td>
@@ -143,9 +143,9 @@ export function ScenarioComparison({
       ) : (
         <div
           className="text-center py-8 rounded-lg"
-          style={{ background: '#1F2937', border: '1px dashed #374151' }}
+          style={{ background: '#1b1d22', border: '1px dashed #2b2d34' }}
         >
-          <p className="text-sm text-[#6B7280]">
+          <p className="text-sm text-[#7d808a]">
             Adjust parameters and save to compare two scenarios side-by-side
           </p>
         </div>

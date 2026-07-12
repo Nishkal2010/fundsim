@@ -66,10 +66,10 @@ export function ShareButton({
 
   const bg =
     status === "done"
-      ? "#10B981"
+      ? "#1fa971"
       : status === "error"
-        ? "#EF4444"
-        : "linear-gradient(135deg,#6366F1,#8B5CF6)";
+        ? "#e0524f"
+        : "linear-gradient(135deg,#c6a14b,#c6a14b)";
 
   const isBusy = status === "saving" || status === "confirming";
 

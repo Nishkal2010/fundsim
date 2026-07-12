@@ -100,9 +100,9 @@ function EditableCell({
           }}
           style={{
             background: "transparent",
-            border: "1px solid #2563eb",
+            border: "1px solid #3e6dc4",
             borderRadius: "0.25rem",
-            color: "#f9fafb",
+            color: "#ece9e2",
             fontFamily: "monospace",
             fontSize: "0.78rem",
             width: "100%",
@@ -128,7 +128,7 @@ function EditableCell({
         fontFamily: "monospace",
         fontSize: "0.78rem",
         fontWeight: bold ? 700 : 400,
-        color: color ?? "#f9fafb",
+        color: color ?? "#ece9e2",
         cursor: "text",
         background: highlight ? "rgba(212,175,55,0.12)" : undefined,
         minWidth: 90,
@@ -183,7 +183,7 @@ function ReadonlyCell({
         fontFamily: "monospace",
         fontSize: "0.78rem",
         fontWeight: bold ? 700 : 400,
-        color: color ?? "#9ca3af",
+        color: color ?? "#a6a8b0",
         background: highlight ? "rgba(212,175,55,0.12)" : undefined,
         minWidth: 90,
         whiteSpace: "nowrap",
@@ -211,16 +211,16 @@ function RowLabel({ label, indent, bold, section, color }: RowLabelProps) {
         padding: section ? "0.875rem 0.75rem 0.375rem" : "0.3rem 0.75rem",
         fontSize: section ? "0.68rem" : "0.8rem",
         fontWeight: section ? 700 : bold ? 700 : 400,
-        color: section ? "#6b7280" : (color ?? "#9ca3af"),
+        color: section ? "#7d808a" : (color ?? "#a6a8b0"),
         textTransform: section ? "uppercase" : "none",
         letterSpacing: section ? "0.07em" : "normal",
         paddingLeft: indent ? "1.5rem" : "0.75rem",
         whiteSpace: "nowrap",
         position: "sticky",
         left: 0,
-        background: "#111827",
+        background: "#141519",
         zIndex: 2,
-        borderRight: "1px solid #1f2937",
+        borderRight: "1px solid #1b1d22",
       }}
     >
       {label}
@@ -239,10 +239,10 @@ function SectionRow({ label, colCount }: { label: string; colCount: number }) {
           padding: "0.875rem 0.75rem 0.25rem",
           fontSize: "0.68rem",
           fontWeight: 700,
-          color: "#6b7280",
+          color: "#7d808a",
           textTransform: "uppercase",
           letterSpacing: "0.08em",
-          background: "#0a0f1e",
+          background: "#0c0d10",
           position: "sticky",
           left: 0,
         }}
@@ -272,16 +272,16 @@ function CustomTooltip({ active, payload, label }: CustomTooltipProps) {
   return (
     <div
       style={{
-        background: "#111827",
-        border: "1px solid #374151",
+        background: "#141519",
+        border: "1px solid #2b2d34",
         borderRadius: "0.5rem",
         padding: "0.5rem 0.875rem",
         fontFamily: "monospace",
         fontSize: "0.78rem",
       }}
     >
-      <div style={{ color: "#9ca3af", marginBottom: "0.2rem" }}>{label}</div>
-      <div style={{ color: val >= 0 ? "#34d399" : "#f87171", fontWeight: 700 }}>
+      <div style={{ color: "#a6a8b0", marginBottom: "0.2rem" }}>{label}</div>
+      <div style={{ color: val >= 0 ? "#4bcb98" : "#ec7e7b", fontWeight: 700 }}>
         {formatCurrency(val)}
       </div>
     </div>
@@ -478,13 +478,13 @@ export function Step4_IncomeStatement() {
             style={{
               fontSize: "1.5rem",
               fontWeight: 700,
-              color: "#f9fafb",
+              color: "#ece9e2",
               margin: "0 0 0.375rem",
             }}
           >
             Income Statement
           </h2>
-          <p style={{ color: "#6b7280", fontSize: "0.875rem", margin: 0 }}>
+          <p style={{ color: "#7d808a", fontSize: "0.875rem", margin: 0 }}>
             12-month pro forma. Click any revenue or expense cell to override.
             Gold = break-even month.
           </p>
@@ -495,12 +495,12 @@ export function Step4_IncomeStatement() {
           <button
             onClick={exportIncomeCSV}
             style={{
-              background: "#1f2937",
-              border: "1px solid #374151",
+              background: "#1b1d22",
+              border: "1px solid #2b2d34",
               borderRadius: "0.45rem",
               padding: "0.4rem 0.875rem",
               fontSize: "0.78rem",
-              color: "#9ca3af",
+              color: "#a6a8b0",
               fontWeight: 600,
               cursor: "pointer",
             }}
@@ -515,7 +515,7 @@ export function Step4_IncomeStatement() {
                 borderRadius: "0.45rem",
                 padding: "0.4rem 0.875rem",
                 fontSize: "0.78rem",
-                color: "#d4af37",
+                color: "#c6a14b",
                 fontWeight: 600,
               }}
             >
@@ -532,7 +532,7 @@ export function Step4_IncomeStatement() {
               borderRadius: "0.45rem",
               padding: "0.4rem 0.875rem",
               fontSize: "0.78rem",
-              color: growthPct >= 0 ? "#34d399" : "#f87171",
+              color: growthPct >= 0 ? "#4bcb98" : "#ec7e7b",
               fontWeight: 600,
               fontFamily: "monospace",
             }}
@@ -555,7 +555,7 @@ export function Step4_IncomeStatement() {
             padding: "0.625rem 1rem",
             marginBottom: "1rem",
             fontSize: "0.82rem",
-            color: "#fcd34d",
+            color: "#eec96a",
           }}
         >
           ⚠️ Month 1 shows positive net income ({formatCurrency(m1NetIncome)}).
@@ -567,7 +567,7 @@ export function Step4_IncomeStatement() {
       <div
         style={{
           overflowX: "auto",
-          border: "1px solid #1f2937",
+          border: "1px solid #1b1d22",
           borderRadius: "0.75rem",
         }}
       >
@@ -592,24 +592,24 @@ export function Step4_IncomeStatement() {
           <thead>
             <tr
               style={{
-                background: "#0a0f1e",
-                borderBottom: "1px solid #1f2937",
+                background: "#0c0d10",
+                borderBottom: "1px solid #1b1d22",
               }}
             >
               <th
                 style={{
                   position: "sticky",
                   left: 0,
-                  background: "#0a0f1e",
+                  background: "#0c0d10",
                   zIndex: 3,
                   padding: "0.625rem 0.75rem",
                   textAlign: "left",
                   fontSize: "0.7rem",
                   fontWeight: 700,
-                  color: "#6b7280",
+                  color: "#7d808a",
                   textTransform: "uppercase",
                   letterSpacing: "0.07em",
-                  borderRight: "1px solid #1f2937",
+                  borderRight: "1px solid #1b1d22",
                 }}
               >
                 Line Item
@@ -622,7 +622,7 @@ export function Step4_IncomeStatement() {
                     textAlign: "right",
                     fontSize: "0.7rem",
                     fontWeight: 700,
-                    color: breakEvenMonth === i + 1 ? "#d4af37" : "#6b7280",
+                    color: breakEvenMonth === i + 1 ? "#c6a14b" : "#7d808a",
                     background:
                       breakEvenMonth === i + 1
                         ? "rgba(212,175,55,0.08)"
@@ -639,7 +639,7 @@ export function Step4_IncomeStatement() {
                   textAlign: "right",
                   fontSize: "0.7rem",
                   fontWeight: 700,
-                  color: "#60a5fa",
+                  color: "#7fa8de",
                   letterSpacing: "0.04em",
                 }}
               >
@@ -653,7 +653,7 @@ export function Step4_IncomeStatement() {
             <SectionRow label="Revenue" colCount={totalCols} />
 
             {/* Revenue Stream 1 */}
-            <tr style={{ background: "#111827" }}>
+            <tr style={{ background: "#141519" }}>
               <RowLabel label="Revenue Stream 1" indent />
               {incomeMonths.map((m, i) => {
                 const base = getBase(i);
@@ -666,7 +666,7 @@ export function Step4_IncomeStatement() {
                   />
                 );
               })}
-              <ReadonlyCell value={annualRevenue1} bold color="#f9fafb" />
+              <ReadonlyCell value={annualRevenue1} bold color="#ece9e2" />
             </tr>
 
             {/* Revenue Stream 2 */}
@@ -683,11 +683,11 @@ export function Step4_IncomeStatement() {
                   />
                 );
               })}
-              <ReadonlyCell value={annualRevenue2} color="#6b7280" />
+              <ReadonlyCell value={annualRevenue2} color="#7d808a" />
             </tr>
 
             {/* Revenue Stream 3 */}
-            <tr style={{ background: "#111827" }}>
+            <tr style={{ background: "#141519" }}>
               <RowLabel label="Revenue Stream 3" indent />
               {incomeMonths.map((m, i) => {
                 const base = getBase(i);
@@ -700,77 +700,77 @@ export function Step4_IncomeStatement() {
                   />
                 );
               })}
-              <ReadonlyCell value={annualRevenue3} color="#6b7280" />
+              <ReadonlyCell value={annualRevenue3} color="#7d808a" />
             </tr>
 
             {/* Total Revenue */}
             <tr
-              style={{ background: "#0a0f1e", borderTop: "1px solid #374151" }}
+              style={{ background: "#0c0d10", borderTop: "1px solid #2b2d34" }}
             >
-              <RowLabel label="Total Revenue" bold color="#f9fafb" />
+              <RowLabel label="Total Revenue" bold color="#ece9e2" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.totalRevenue}
                   bold
-                  color="#f9fafb"
+                  color="#ece9e2"
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
-              <ReadonlyCell value={annual.totalRevenue} bold color="#60a5fa" />
+              <ReadonlyCell value={annual.totalRevenue} bold color="#7fa8de" />
             </tr>
 
             {/* ── COGS ── */}
             <SectionRow label="Cost of Goods Sold" colCount={totalCols} />
 
-            <tr style={{ background: "#111827" }}>
+            <tr style={{ background: "#141519" }}>
               <RowLabel label="COGS" indent />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.cogs}
-                  color="#f87171"
+                  color="#ec7e7b"
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
-              <ReadonlyCell value={annual.cogs} color="#f87171" />
+              <ReadonlyCell value={annual.cogs} color="#ec7e7b" />
             </tr>
 
             <tr
-              style={{ background: "#0a0f1e", borderTop: "1px solid #374151" }}
+              style={{ background: "#0c0d10", borderTop: "1px solid #2b2d34" }}
             >
-              <RowLabel label="Gross Profit" bold color="#f9fafb" />
+              <RowLabel label="Gross Profit" bold color="#ece9e2" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.grossProfit}
                   bold
-                  color={m.grossProfit >= 0 ? "#34d399" : "#f87171"}
+                  color={m.grossProfit >= 0 ? "#4bcb98" : "#ec7e7b"}
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
               <ReadonlyCell
                 value={annual.grossProfit}
                 bold
-                color={annual.grossProfit >= 0 ? "#34d399" : "#f87171"}
+                color={annual.grossProfit >= 0 ? "#4bcb98" : "#ec7e7b"}
               />
             </tr>
 
-            <tr style={{ background: "#111827" }}>
-              <RowLabel label="Gross Margin %" indent color="#6b7280" />
+            <tr style={{ background: "#141519" }}>
+              <RowLabel label="Gross Margin %" indent color="#7d808a" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.grossMarginPct}
                   isPercent
-                  color="#9ca3af"
+                  color="#a6a8b0"
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
               <ReadonlyCell
                 value={annual.grossMarginPct}
                 isPercent
-                color="#9ca3af"
+                color="#a6a8b0"
               />
             </tr>
 
@@ -792,7 +792,7 @@ export function Step4_IncomeStatement() {
             ].map(({ key, label }, rowIdx) => (
               <tr
                 key={key}
-                style={{ background: rowIdx % 2 === 0 ? "#111827" : "#0f1629" }}
+                style={{ background: rowIdx % 2 === 0 ? "#141519" : "#0f1629" }}
               >
                 <RowLabel label={label} indent />
                 {incomeMonths.map((m, i) => {
@@ -811,11 +811,11 @@ export function Step4_IncomeStatement() {
             ))}
 
             {/* Computed opex rows */}
-            <tr style={{ background: "#111827" }}>
+            <tr style={{ background: "#141519" }}>
               <RowLabel
                 label="Payroll Taxes & Benefits"
                 indent
-                color="#6b7280"
+                color="#7d808a"
               />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
@@ -828,7 +828,7 @@ export function Step4_IncomeStatement() {
             </tr>
 
             <tr style={{ background: "#0f1629" }}>
-              <RowLabel label="Depreciation" indent color="#6b7280" />
+              <RowLabel label="Depreciation" indent color="#7d808a" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
@@ -839,8 +839,8 @@ export function Step4_IncomeStatement() {
               <ReadonlyCell value={annual.depreciation} />
             </tr>
 
-            <tr style={{ background: "#111827" }}>
-              <RowLabel label="Misc (5% of OpEx)" indent color="#6b7280" />
+            <tr style={{ background: "#141519" }}>
+              <RowLabel label="Misc (5% of OpEx)" indent color="#7d808a" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
@@ -853,104 +853,104 @@ export function Step4_IncomeStatement() {
 
             {/* Total OpEx */}
             <tr
-              style={{ background: "#0a0f1e", borderTop: "1px solid #374151" }}
+              style={{ background: "#0c0d10", borderTop: "1px solid #2b2d34" }}
             >
-              <RowLabel label="Total Operating Expenses" bold color="#f9fafb" />
+              <RowLabel label="Total Operating Expenses" bold color="#ece9e2" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.totalOpEx}
                   bold
-                  color="#fbbf24"
+                  color="#e6b84e"
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
-              <ReadonlyCell value={annual.totalOpEx} bold color="#fbbf24" />
+              <ReadonlyCell value={annual.totalOpEx} bold color="#e6b84e" />
             </tr>
 
             {/* ── INCOME ── */}
             <SectionRow label="Income" colCount={totalCols} />
 
-            <tr style={{ background: "#111827" }}>
-              <RowLabel label="Operating Income" bold color="#f9fafb" />
+            <tr style={{ background: "#141519" }}>
+              <RowLabel label="Operating Income" bold color="#ece9e2" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.operatingIncome}
                   bold
-                  color={m.operatingIncome >= 0 ? "#34d399" : "#f87171"}
+                  color={m.operatingIncome >= 0 ? "#4bcb98" : "#ec7e7b"}
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
               <ReadonlyCell
                 value={annual.operatingIncome}
                 bold
-                color={annual.operatingIncome >= 0 ? "#34d399" : "#f87171"}
+                color={annual.operatingIncome >= 0 ? "#4bcb98" : "#ec7e7b"}
               />
             </tr>
 
             <tr style={{ background: "#0f1629" }}>
-              <RowLabel label="Interest Expense" indent color="#6b7280" />
+              <RowLabel label="Interest Expense" indent color="#7d808a" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.interestExpense}
-                  color="#9ca3af"
+                  color="#a6a8b0"
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
-              <ReadonlyCell value={annual.interestExpense} color="#9ca3af" />
+              <ReadonlyCell value={annual.interestExpense} color="#a6a8b0" />
             </tr>
 
-            <tr style={{ background: "#111827" }}>
-              <RowLabel label="Pre-Tax Income" bold color="#f9fafb" />
+            <tr style={{ background: "#141519" }}>
+              <RowLabel label="Pre-Tax Income" bold color="#ece9e2" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.preTaxIncome}
                   bold
-                  color={m.preTaxIncome >= 0 ? "#f9fafb" : "#f87171"}
+                  color={m.preTaxIncome >= 0 ? "#ece9e2" : "#ec7e7b"}
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
               <ReadonlyCell
                 value={annual.preTaxIncome}
                 bold
-                color={annual.preTaxIncome >= 0 ? "#f9fafb" : "#f87171"}
+                color={annual.preTaxIncome >= 0 ? "#ece9e2" : "#ec7e7b"}
               />
             </tr>
 
             <tr style={{ background: "#0f1629" }}>
-              <RowLabel label="Income Tax" indent color="#6b7280" />
+              <RowLabel label="Income Tax" indent color="#7d808a" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.taxes}
-                  color="#9ca3af"
+                  color="#a6a8b0"
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
-              <ReadonlyCell value={annual.taxes} color="#9ca3af" />
+              <ReadonlyCell value={annual.taxes} color="#a6a8b0" />
             </tr>
 
             {/* Net Income */}
             <tr
-              style={{ background: "#0a0f1e", borderTop: "2px solid #374151" }}
+              style={{ background: "#0c0d10", borderTop: "2px solid #2b2d34" }}
             >
-              <RowLabel label="NET INCOME" bold color="#f9fafb" />
+              <RowLabel label="NET INCOME" bold color="#ece9e2" />
               {incomeMonths.map((m, i) => (
                 <ReadonlyCell
                   key={i}
                   value={m.netIncome}
                   bold
-                  color={m.netIncome >= 0 ? "#34d399" : "#f87171"}
+                  color={m.netIncome >= 0 ? "#4bcb98" : "#ec7e7b"}
                   highlight={breakEvenMonth === i + 1}
                 />
               ))}
               <ReadonlyCell
                 value={annual.netIncome}
                 bold
-                color={annual.netIncome >= 0 ? "#34d399" : "#f87171"}
+                color={annual.netIncome >= 0 ? "#4bcb98" : "#ec7e7b"}
               />
             </tr>
           </tbody>
@@ -973,24 +973,24 @@ export function Step4_IncomeStatement() {
           {
             label: "Annual Revenue",
             value: annual.totalRevenue,
-            color: "#60a5fa",
+            color: "#7fa8de",
           },
           {
             label: "Gross Profit",
             value: annual.grossProfit,
-            color: annual.grossProfit >= 0 ? "#34d399" : "#f87171",
+            color: annual.grossProfit >= 0 ? "#4bcb98" : "#ec7e7b",
           },
           {
             label: "Gross Margin",
             value: annual.grossMarginPct,
-            color: "#9ca3af",
+            color: "#a6a8b0",
             isPercent: true,
           },
-          { label: "Total OpEx", value: annual.totalOpEx, color: "#fbbf24" },
+          { label: "Total OpEx", value: annual.totalOpEx, color: "#e6b84e" },
           {
             label: "Net Income",
             value: annual.netIncome,
-            color: annual.netIncome >= 0 ? "#34d399" : "#f87171",
+            color: annual.netIncome >= 0 ? "#4bcb98" : "#ec7e7b",
           },
           {
             label: "Net Margin",
@@ -998,15 +998,15 @@ export function Step4_IncomeStatement() {
               annual.totalRevenue > 0
                 ? (annual.netIncome / annual.totalRevenue) * 100
                 : 0,
-            color: "#9ca3af",
+            color: "#a6a8b0",
             isPercent: true,
           },
         ].map((card) => (
           <div
             key={card.label}
             style={{
-              background: "#111827",
-              border: "1px solid #1f2937",
+              background: "#141519",
+              border: "1px solid #1b1d22",
               borderRadius: "0.625rem",
               padding: "0.875rem 1rem",
             }}
@@ -1014,7 +1014,7 @@ export function Step4_IncomeStatement() {
             <div
               style={{
                 fontSize: "0.68rem",
-                color: "#6b7280",
+                color: "#7d808a",
                 textTransform: "uppercase",
                 letterSpacing: "0.07em",
                 marginBottom: "0.35rem",
@@ -1045,8 +1045,8 @@ export function Step4_IncomeStatement() {
         transition={{ delay: 0.28 }}
         style={{
           marginTop: "1.5rem",
-          background: "#111827",
-          border: "1px solid #1f2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: "0.75rem",
           padding: "1.25rem",
         }}
@@ -1055,7 +1055,7 @@ export function Step4_IncomeStatement() {
           style={{
             fontSize: "0.72rem",
             fontWeight: 700,
-            color: "#6b7280",
+            color: "#7d808a",
             textTransform: "uppercase",
             letterSpacing: "0.07em",
             marginBottom: "1rem",
@@ -1070,13 +1070,13 @@ export function Step4_IncomeStatement() {
           >
             <XAxis
               dataKey="name"
-              tick={{ fill: "#6b7280", fontSize: 11 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: "#7d808a", fontSize: 11 }}
+              axisLine={{ stroke: "#2b2d34" }}
               tickLine={false}
             />
             <YAxis
               tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}K`}
-              tick={{ fill: "#6b7280", fontSize: 11 }}
+              tick={{ fill: "#7d808a", fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               width={55}
@@ -1085,7 +1085,7 @@ export function Step4_IncomeStatement() {
               content={<CustomTooltip />}
               cursor={{ fill: "rgba(255,255,255,0.03)" }}
             />
-            <ReferenceLine y={0} stroke="#374151" strokeDasharray="3 3" />
+            <ReferenceLine y={0} stroke="#2b2d34" strokeDasharray="3 3" />
             <Bar dataKey="netIncome" radius={[3, 3, 0, 0]}>
               {chartData.map((entry, index) => (
                 <Cell

@@ -16,10 +16,10 @@ export function PerformanceTab() {
       {/* Educational callout */}
       <div
         className="flex gap-3 p-4 rounded-xl"
-        style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' }}
+        style={{ background: 'rgba(198, 161, 75,0.08)', border: '1px solid rgba(198, 161, 75,0.2)' }}
       >
-        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#818CF8' }} />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
+        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#d9be7a' }} />
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
           Performance metrics give LPs a complete picture:{' '}
           <Tooltip term="DPI" definition="Distributions to Paid-In — cash actually returned to LPs divided by cash called">DPI</Tooltip> measures realized returns,{' '}
           <Tooltip term="TVPI" definition="Total Value to Paid-In — total value (cash + unrealized) divided by cash called">TVPI</Tooltip> includes unrealized value,{' '}
@@ -31,9 +31,9 @@ export function PerformanceTab() {
       {/* S&P benchmark slider */}
       <div
         className="rounded-xl p-5"
-        style={{ background: '#111827', border: '1px solid #374151' }}
+        style={{ background: '#141519', border: '1px solid #2b2d34' }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">Benchmark Parameters</h3>
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">Benchmark Parameters</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Slider
             label="S&P 500 Benchmark Return"

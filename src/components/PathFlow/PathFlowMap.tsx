@@ -80,7 +80,7 @@ export default function PathFlowMap({
   return (
     <section
       style={{
-        background: "#0A0F1C",
+        background: "#0c0d10",
         padding: "40px 24px 60px",
       }}
     >
@@ -90,7 +90,7 @@ export default function PathFlowMap({
             style={{
               margin: 0,
               fontSize: 18,
-              color: "#F9FAFB",
+              color: "#ece9e2",
               fontWeight: 600,
             }}
           >
@@ -124,7 +124,7 @@ export default function PathFlowMap({
                   background: active ? hexToRgba(t.color, 0.15) : "transparent",
                   border: active
                     ? `1px solid ${hexToRgba(t.color, 0.5)}`
-                    : "1px solid #374151",
+                    : "1px solid #2b2d34",
                   color: active ? t.color : "rgba(255,255,255,0.5)",
                 }}
               >
@@ -160,9 +160,9 @@ export default function PathFlowMap({
                     position: "relative",
                     minWidth: 140,
                     padding: "14px 16px",
-                    background: "#111827",
+                    background: "#141519",
                     border: `1px solid ${
-                      hovered ? hexToRgba(track.color, 0.4) : "#1F2937"
+                      hovered ? hexToRgba(track.color, 0.4) : "#1b1d22"
                     }`,
                     borderRadius: 10,
                     cursor: "pointer",
@@ -176,7 +176,7 @@ export default function PathFlowMap({
                   <div
                     style={{
                       fontSize: 13,
-                      color: "#F9FAFB",
+                      color: "#ece9e2",
                       fontWeight: 600,
                     }}
                   >
@@ -199,7 +199,7 @@ export default function PathFlowMap({
                         width: 18,
                         height: 18,
                         borderRadius: "50%",
-                        background: "#10B981",
+                        background: "#1fa971",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -218,7 +218,7 @@ export default function PathFlowMap({
                       alignItems: "center",
                     }}
                   >
-                    <ChevronRight size={16} color="#374151" />
+                    <ChevronRight size={16} color="#2b2d34" />
                   </div>
                 ) : null}
               </div>

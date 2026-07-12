@@ -1,24 +1,24 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0a0f1c;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1f2937;
-  --border: #374151;
-  --border-active: #6366f1;
-  --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-  --accent-indigo: #6366f1;
-  --accent-indigo-light: #818cf8;
-  --accent-emerald: #10b981;
-  --accent-red: #ef4444;
-  --accent-amber: #f59e0b;
-  --accent-blue: #3b82f6;
+  --bg-primary: #0c0d10;
+  --bg-secondary: #141519;
+  --bg-tertiary: #1b1d22;
+  --border: #2b2d34;
+  --border-active: #c6a14b;
+  --text-primary: #ece9e2;
+  --text-secondary: #a6a8b0;
+  --text-muted: #7d808a;
+  --accent-indigo: #c6a14b;
+  --accent-indigo-light: #d9be7a;
+  --accent-emerald: #1fa971;
+  --accent-red: #e0524f;
+  --accent-amber: #e8913a;
+  --accent-blue: #4e83d6;
   --thumb-size: 18px;
 }
 
@@ -29,8 +29,48 @@
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: "DM Sans", sans-serif;
+  font-family:
+    "Hanken Grotesk",
+    -apple-system,
+    sans-serif;
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.011em;
   margin: 0;
+  /* Atmospheric depth — a faint champagne aurora at the top, deep charcoal below.
+     Subtle enough to read as "crafted", never overwhelming. */
+  background-image:
+    radial-gradient(
+      120% 65% at 50% -10%,
+      rgba(198, 161, 75, 0.06) 0%,
+      rgba(198, 161, 75, 0) 55%
+    ),
+    radial-gradient(
+      80% 50% at 100% 0%,
+      rgba(78, 131, 214, 0.04) 0%,
+      rgba(78, 131, 214, 0) 50%
+    );
+  background-attachment: fixed;
+}
+
+/* Display face — used for hero numbers, section headers, brand moments. */
+h1,
+h2,
+h3,
+.display {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* All numerals render as terminal-grade tabular mono — the finance signature. */
+.font-mono,
+.tabular-nums,
+[class*="tabular"] {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 #root {
@@ -51,7 +91,7 @@ body {
 }
 
 .font-serif {
-  font-family: "Instrument Serif", serif;
+  font-family: "Fraunces", Georgia, serif;
 }
 
 /* Shared nav button used in Header — hover and focus-visible require a class, not inline style */
@@ -154,10 +194,10 @@ input[type="range"]::-webkit-slider-thumb {
   height: var(--thumb-size);
   border-radius: 50%;
   background: var(--accent-indigo);
-  border: 2.5px solid #0a0f1c;
+  border: 2.5px solid #0c0d10;
   box-shadow:
     0 0 0 2px var(--accent-indigo),
-    0 2px 8px rgba(99, 102, 241, 0.4);
+    0 2px 8px rgba(198, 161, 75, 0.4);
   cursor: grab;
   transition:
     transform 0.15s ease,
@@ -168,13 +208,13 @@ input[type="range"]::-webkit-slider-thumb {
 input[type="range"]::-webkit-slider-thumb:hover {
   transform: scale(1.15);
   box-shadow:
-    0 0 0 4px rgba(99, 102, 241, 0.25),
-    0 2px 12px rgba(99, 102, 241, 0.5);
+    0 0 0 4px rgba(198, 161, 75, 0.25),
+    0 2px 12px rgba(198, 161, 75, 0.5);
 }
 input[type="range"]::-webkit-slider-thumb:active {
   cursor: grabbing;
   transform: scale(1.05);
-  box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 6px rgba(198, 161, 75, 0.2);
 }
 
 input[type="range"]::-moz-range-thumb {
@@ -182,7 +222,7 @@ input[type="range"]::-moz-range-thumb {
   height: var(--thumb-size);
   border-radius: 50%;
   background: var(--accent-indigo);
-  border: 2.5px solid #0a0f1c;
+  border: 2.5px solid #0c0d10;
   box-shadow: 0 0 0 2px var(--accent-indigo);
   cursor: grab;
   transition: transform 0.15s ease;
@@ -216,7 +256,7 @@ input[type="range"]:focus-visible {
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4b5563;
+  background: #3a3d45;
 }
 
 @media print {
@@ -261,11 +301,11 @@ input[type="range"]:focus-visible {
 }
 
 :root {
-  --bg-app: #0a0f1c;
-  --bg-header: #111827;
-  --bg-card: #1f2937;
-  --border: #374151;
-  --text-primary: #f9fafb;
+  --bg-app: #0c0d10;
+  --bg-header: #141519;
+  --bg-card: #1b1d22;
+  --border: #2b2d34;
+  --text-primary: #ece9e2;
   --text-secondary: rgba(255, 255, 255, 0.6);
   --text-muted: rgba(255, 255, 255, 0.35);
 }
@@ -273,15 +313,15 @@ input[type="range"]:focus-visible {
 html.light {
   --bg-app: #f8fafc;
   --bg-header: #ffffff;
-  --bg-card: #f1f5f9;
+  --bg-card: #ece9e2;
   --border: #e2e8f0;
-  --text-primary: #0f172a;
+  --text-primary: #101216;
   --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --text-muted: #8b8e98;
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #f1f5f9;
-  --border-active: #6366f1;
+  --bg-tertiary: #ece9e2;
+  --border-active: #c6a14b;
 }
 
 html.light body {

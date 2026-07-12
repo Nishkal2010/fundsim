@@ -10,25 +10,25 @@ interface MetricCardProps {
 
 const statusColors = {
   positive: {
-    value: "#10B981",
-    bg: "rgba(16,185,129,0.08)",
-    bgHover: "rgba(16,185,129,0.13)",
-    border: "rgba(16,185,129,0.2)",
-    borderHover: "rgba(16,185,129,0.4)",
+    value: "#1fa971",
+    bg: "rgba(31, 169, 113,0.08)",
+    bgHover: "rgba(31, 169, 113,0.13)",
+    border: "rgba(31, 169, 113,0.2)",
+    borderHover: "rgba(31, 169, 113,0.4)",
   },
   negative: {
-    value: "#EF4444",
-    bg: "rgba(239,68,68,0.08)",
-    bgHover: "rgba(239,68,68,0.13)",
-    border: "rgba(239,68,68,0.2)",
-    borderHover: "rgba(239,68,68,0.4)",
+    value: "#e0524f",
+    bg: "rgba(224, 82, 79,0.08)",
+    bgHover: "rgba(224, 82, 79,0.13)",
+    border: "rgba(224, 82, 79,0.2)",
+    borderHover: "rgba(224, 82, 79,0.4)",
   },
   neutral: {
-    value: "#818CF8",
-    bg: "rgba(99,102,241,0.08)",
-    bgHover: "rgba(99,102,241,0.13)",
-    border: "rgba(99,102,241,0.2)",
-    borderHover: "rgba(99,102,241,0.4)",
+    value: "#d9be7a",
+    bg: "rgba(198, 161, 75,0.08)",
+    bgHover: "rgba(198, 161, 75,0.13)",
+    border: "rgba(198, 161, 75,0.2)",
+    borderHover: "rgba(198, 161, 75,0.4)",
   },
 };
 
@@ -58,7 +58,7 @@ export function MetricCard({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="text-[10px] font-semibold uppercase tracking-widest text-[#9CA3AF]">
+      <div className="text-[10px] font-semibold uppercase tracking-widest text-[#a6a8b0]">
         {label}
       </div>
       <div
@@ -69,9 +69,9 @@ export function MetricCard({
       >
         {value}
       </div>
-      {subtitle && <div className="text-xs text-[#6B7280]">{subtitle}</div>}
+      {subtitle && <div className="text-xs text-[#7d808a]">{subtitle}</div>}
       {description && (
-        <div className="text-xs text-[#9CA3AF] mt-1">{description}</div>
+        <div className="text-xs text-[#a6a8b0] mt-1">{description}</div>
       )}
     </div>
   );

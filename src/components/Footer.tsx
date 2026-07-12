@@ -4,19 +4,19 @@ export function Footer() {
   return (
     <footer
       className="w-full mt-auto"
-      style={{ background: "#111827", borderTop: "1px solid #374151" }}
+      style={{ background: "#141519", borderTop: "1px solid #2b2d34" }}
     >
       <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-          <div className="font-serif text-xl text-[#F9FAFB] mb-2">FundSim</div>
-          <p className="text-xs text-[#6B7280] leading-relaxed">
+          <div className="font-serif text-xl text-[#ece9e2] mb-2">FundSim</div>
+          <p className="text-xs text-[#7d808a] leading-relaxed">
             A free, open-source PE/VC fund economics simulator. Explore fund
             structures, fee drag, J-curves, and waterfall distributions
             interactively.
           </p>
         </div>
         <div>
-          <div className="text-xs font-semibold text-[#9CA3AF] uppercase tracking-wider mb-3">
+          <div className="text-xs font-semibold text-[#a6a8b0] uppercase tracking-wider mb-3">
             Learn More
           </div>
           <ul className="space-y-1.5">
@@ -27,7 +27,7 @@ export function Footer() {
               "LP Due Diligence",
             ].map((item) => (
               <li key={item}>
-                <span className="text-xs text-[#6B7280] cursor-default hover:text-[#9CA3AF] transition-colors">
+                <span className="text-xs text-[#7d808a] cursor-default hover:text-[#a6a8b0] transition-colors">
                   {item}
                 </span>
               </li>
@@ -35,10 +35,10 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <div className="text-xs font-semibold text-[#9CA3AF] uppercase tracking-wider mb-3">
+          <div className="text-xs font-semibold text-[#a6a8b0] uppercase tracking-wider mb-3">
             Disclaimer
           </div>
-          <p className="text-xs text-[#6B7280] leading-relaxed">
+          <p className="text-xs text-[#7d808a] leading-relaxed">
             FundSim is an educational tool for illustrative purposes only. All
             calculations are simplified models and should not be used for actual
             investment decisions. Past performance is not indicative of future
@@ -47,14 +47,14 @@ export function Footer() {
           {/* Status link — prominent enough for a professor to paste in a syllabus */}
           <a
             href="/#status"
-            className="inline-flex items-center gap-1.5 mt-4 text-xs text-[#818CF8] hover:text-[#A5B4FC] transition-colors font-medium"
+            className="inline-flex items-center gap-1.5 mt-4 text-xs text-[#d9be7a] hover:text-[#e4ce97] transition-colors font-medium"
           >
             <span
               style={{
                 width: 7,
                 height: 7,
                 borderRadius: "50%",
-                background: "#34D399",
+                background: "#4bcb98",
                 display: "inline-block",
                 flexShrink: 0,
               }}
@@ -65,12 +65,12 @@ export function Footer() {
       </div>
       <div
         className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between"
-        style={{ borderTop: "1px solid #1F2937" }}
+        style={{ borderTop: "1px solid #1b1d22" }}
       >
-        <span className="text-[10px] text-[#4B5563]">
+        <span className="text-[10px] text-[#3a3d45]">
           FundSim — Educational purposes only. Not financial advice.
         </span>
-        <span className="text-[10px] text-[#4B5563]">
+        <span className="text-[10px] text-[#3a3d45]">
           Built with React + TypeScript + Recharts
         </span>
         <a

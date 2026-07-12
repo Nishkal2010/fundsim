@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { A } from "./theme";
 
 export function TabLoadingFallback() {
-  return <div style={{ color: "#6B7280", padding: "2rem" }}>Loading...</div>;
+  return <div style={{ color: "#7d808a", padding: "2rem" }}>Loading...</div>;
 }
 
 export function Card({
@@ -16,7 +16,7 @@ export function Card({
   return (
     <div
       className="p-5 rounded-xl"
-      style={{ background: "#111827", border: "1px solid #1F2937", ...style }}
+      style={{ background: "#141519", border: "1px solid #1b1d22", ...style }}
     >
       {children}
     </div>
@@ -27,7 +27,7 @@ export function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
     <h2
       className="font-serif mb-1"
-      style={{ fontSize: "22px", color: "#F9FAFB" }}
+      style={{ fontSize: "22px", color: "#ece9e2" }}
     >
       {children}
     </h2>
@@ -36,7 +36,7 @@ export function SectionHeader({ children }: { children: React.ReactNode }) {
 
 export function Sub({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-sm mb-6" style={{ color: "#6B7280" }}>
+    <p className="text-sm mb-6" style={{ color: "#7d808a" }}>
       {children}
     </p>
   );
@@ -57,7 +57,7 @@ export function Stat({
     <div>
       <div
         className="text-xs mb-1 font-medium"
-        style={{ color: "#6B7280", letterSpacing: "0.05em" }}
+        style={{ color: "#7d808a", letterSpacing: "0.05em" }}
       >
         {label}
       </div>
@@ -68,7 +68,7 @@ export function Stat({
         {value}
       </div>
       {sub && (
-        <div className="text-xs mt-0.5" style={{ color: "#4B5563" }}>
+        <div className="text-xs mt-0.5" style={{ color: "#3a3d45" }}>
           {sub}
         </div>
       )}
@@ -96,7 +96,7 @@ export function SliderRow({
   return (
     <div className="mb-4">
       <div className="flex justify-between mb-1">
-        <label className="text-sm" style={{ color: "#9CA3AF" }}>
+        <label className="text-sm" style={{ color: "#a6a8b0" }}>
           {label}
         </label>
         <span className="text-sm font-bold" style={{ color: A.light }}>
@@ -133,14 +133,14 @@ export function ScoreBar({
   return (
     <div className="mb-4">
       <div className="flex justify-between mb-1.5">
-        <span className="text-sm" style={{ color: "#D1D5DB" }}>
+        <span className="text-sm" style={{ color: "#cfd1d6" }}>
           {label}
         </span>
         <span className="text-sm font-bold" style={{ color }}>
           {Math.round(score)} / {max} pts
         </span>
       </div>
-      <div className="h-2 rounded-full" style={{ background: "#1F2937" }}>
+      <div className="h-2 rounded-full" style={{ background: "#1b1d22" }}>
         <motion.div
           className="h-2 rounded-full"
           initial={{ width: 0 }}

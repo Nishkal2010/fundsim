@@ -122,8 +122,8 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
     return (
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1F2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 12,
           padding: 20,
           marginBottom: 24,
@@ -131,7 +131,7 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
       >
         <p
           style={{
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             fontSize: 11,
             fontWeight: 600,
             textTransform: "uppercase",
@@ -143,7 +143,7 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
         </p>
         <p
           style={{
-            color: "#D1D5DB",
+            color: "#cfd1d6",
             fontSize: 14,
             lineHeight: 1.6,
             marginBottom: 16,
@@ -159,9 +159,9 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
             gap: 6,
             padding: "7px 14px",
             borderRadius: 8,
-            background: "#1F2937",
-            border: "1px solid #374151",
-            color: "#9CA3AF",
+            background: "#1b1d22",
+            border: "1px solid #2b2d34",
+            color: "#a6a8b0",
             fontWeight: 600,
             fontSize: 12,
             textDecoration: "none",
@@ -198,7 +198,7 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
       >
         <p
           style={{
-            color: "#F59E0B",
+            color: "#e8913a",
             fontSize: 11,
             fontWeight: 700,
             textTransform: "uppercase",
@@ -210,7 +210,7 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
         </p>
         <p
           style={{
-            color: "#D1D5DB",
+            color: "#cfd1d6",
             fontSize: 14,
             lineHeight: 1.6,
             marginBottom: 16,
@@ -223,7 +223,7 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
           <div style={{ marginBottom: 16 }}>
             <p
               style={{
-                color: "#9CA3AF",
+                color: "#a6a8b0",
                 fontSize: 12,
                 marginBottom: 8,
                 display: "flex",
@@ -244,7 +244,7 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
                     borderRadius: 6,
                     padding: "2px 10px",
                     fontSize: 12,
-                    color: "#F59E0B",
+                    color: "#e8913a",
                   }}
                 >
                   {fieldLabel(key)}
@@ -263,7 +263,7 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
               gap: 6,
               padding: "8px 16px",
               borderRadius: 8,
-              background: "linear-gradient(135deg,#6366F1,#8B5CF6)",
+              background: "linear-gradient(135deg,#c6a14b,#c6a14b)",
               color: "#fff",
               fontWeight: 600,
               fontSize: 13,
@@ -276,16 +276,16 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
 
           {submitStatus === "done" && submissionUrl ? (
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ color: "#34D399", fontSize: 13, fontWeight: 600 }}>
+              <span style={{ color: "#4bcb98", fontSize: 13, fontWeight: 600 }}>
                 Submission link copied!
               </span>
               <button
                 onClick={() => navigator.clipboard.writeText(submissionUrl)}
                 style={{
                   background: "none",
-                  border: "1px solid #374151",
+                  border: "1px solid #2b2d34",
                   borderRadius: 6,
-                  color: "#9CA3AF",
+                  color: "#a6a8b0",
                   fontSize: 12,
                   padding: "4px 10px",
                   cursor: "pointer",
@@ -304,9 +304,9 @@ export function AssignmentView({ deal }: AssignmentViewProps) {
                 gap: 6,
                 padding: "8px 16px",
                 borderRadius: 8,
-                background: "#1F2937",
-                border: "1px solid #374151",
-                color: "#D1D5DB",
+                background: "#1b1d22",
+                border: "1px solid #2b2d34",
+                color: "#cfd1d6",
                 fontWeight: 600,
                 fontSize: 13,
                 cursor: submitStatus === "saving" ? "not-allowed" : "pointer",

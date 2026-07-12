@@ -18,10 +18,10 @@ export function WaterfallTab() {
       {/* Educational callout */}
       <div
         className="flex gap-3 p-4 rounded-xl"
-        style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' }}
+        style={{ background: 'rgba(198, 161, 75,0.08)', border: '1px solid rgba(198, 161, 75,0.2)' }}
       >
-        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#818CF8' }} />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
+        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#d9be7a' }} />
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
           The{' '}
           <Tooltip term="Distribution Waterfall" definition="The rules governing how profits are split between LPs and GPs">
             distribution waterfall
@@ -53,9 +53,9 @@ export function WaterfallTab() {
       {/* Module inputs */}
       <div
         className="rounded-xl p-5"
-        style={{ background: '#111827', border: '1px solid #374151' }}
+        style={{ background: '#141519', border: '1px solid #2b2d34' }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">Waterfall Parameters</h3>
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">Waterfall Parameters</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <Slider
             label="Total Proceeds"
@@ -76,7 +76,7 @@ export function WaterfallTab() {
             onChange={v => setInput('catchUpRate', v / 100)}
           />
           <div className="flex flex-col gap-2">
-            <label className="text-xs text-[#9CA3AF] font-medium uppercase tracking-wide">Waterfall Type</label>
+            <label className="text-xs text-[#a6a8b0] font-medium uppercase tracking-wide">Waterfall Type</label>
             <div className="flex gap-2">
               {(['european', 'american'] as const).map(type => (
                 <button
@@ -84,9 +84,9 @@ export function WaterfallTab() {
                   onClick={() => setInput('waterfallType', type)}
                   className="flex-1 py-2 rounded-lg text-xs font-semibold transition-colors capitalize"
                   style={{
-                    background: inputs.waterfallType === type ? 'rgba(99,102,241,0.2)' : '#1F2937',
-                    color: inputs.waterfallType === type ? '#818CF8' : '#6B7280',
-                    border: `1px solid ${inputs.waterfallType === type ? 'rgba(99,102,241,0.4)' : '#374151'}`,
+                    background: inputs.waterfallType === type ? 'rgba(198, 161, 75,0.2)' : '#1b1d22',
+                    color: inputs.waterfallType === type ? '#d9be7a' : '#7d808a',
+                    border: `1px solid ${inputs.waterfallType === type ? 'rgba(198, 161, 75,0.4)' : '#2b2d34'}`,
                   }}
                 >
                   {type}
@@ -95,14 +95,14 @@ export function WaterfallTab() {
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <label className="text-xs text-[#9CA3AF] font-medium uppercase tracking-wide">Clawback</label>
+            <label className="text-xs text-[#a6a8b0] font-medium uppercase tracking-wide">Clawback</label>
             <button
               onClick={() => setInput('clawback', !inputs.clawback)}
               className="py-2 rounded-lg text-xs font-semibold transition-colors"
               style={{
-                background: inputs.clawback ? 'rgba(16,185,129,0.15)' : '#1F2937',
-                color: inputs.clawback ? '#10B981' : '#6B7280',
-                border: `1px solid ${inputs.clawback ? 'rgba(16,185,129,0.3)' : '#374151'}`,
+                background: inputs.clawback ? 'rgba(31, 169, 113,0.15)' : '#1b1d22',
+                color: inputs.clawback ? '#1fa971' : '#7d808a',
+                border: `1px solid ${inputs.clawback ? 'rgba(31, 169, 113,0.3)' : '#2b2d34'}`,
               }}
             >
               {inputs.clawback ? 'Clawback: ON' : 'Clawback: OFF'}

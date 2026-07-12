@@ -1,19 +1,19 @@
 import React, { useState, useMemo } from "react";
 
 const C = {
-  bg: "#0D1220",
-  card: "#111827",
+  bg: "#0e1014",
+  card: "#141519",
   border: "rgba(52,211,153,0.18)",
-  accent: "#34D399",
+  accent: "#4bcb98",
   accentDim: "rgba(52,211,153,0.08)",
   accentBorder: "rgba(52,211,153,0.25)",
-  text: "#F9FAFB",
-  muted: "#9CA3AF",
-  dim: "#6B7280",
-  red: "#F87171",
-  yellow: "#FCD34D",
-  blue: "#60A5FA",
-  purple: "#A78BFA",
+  text: "#ece9e2",
+  muted: "#a6a8b0",
+  dim: "#7d808a",
+  red: "#ec7e7b",
+  yellow: "#eec96a",
+  blue: "#7fa8de",
+  purple: "#d9be7a",
 };
 
 function Slider({

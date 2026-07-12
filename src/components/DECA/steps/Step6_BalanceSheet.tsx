@@ -24,26 +24,26 @@ const monoStyle: React.CSSProperties = {
 
 const labelStyle: React.CSSProperties = {
   fontSize: 13,
-  color: "#9ca3af",
+  color: "#a6a8b0",
   padding: "5px 0",
 };
 
 const boldLabelStyle: React.CSSProperties = {
   ...labelStyle,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontWeight: 700,
 };
 
 const totalLabelStyle: React.CSSProperties = {
   ...boldLabelStyle,
   fontSize: 15,
-  color: "#60a5fa",
+  color: "#7fa8de",
 };
 
 const sectionHeaderStyle: React.CSSProperties = {
   fontSize: 11,
   fontWeight: 700,
-  color: "#60a5fa",
+  color: "#7fa8de",
   letterSpacing: "0.08em",
   textTransform: "uppercase",
   padding: "12px 0 4px",
@@ -78,7 +78,7 @@ function BSRow({
   const valueSt: React.CSSProperties = {
     ...monoStyle,
     textAlign: "right",
-    color: totalRow ? "#60a5fa" : bold ? "#f9fafb" : "#9ca3af",
+    color: totalRow ? "#7fa8de" : bold ? "#ece9e2" : "#a6a8b0",
     fontWeight: totalRow || bold ? 700 : 400,
     fontSize: totalRow ? 15 : 13,
   };
@@ -94,7 +94,7 @@ function BSRow({
     <tr
       style={{
         borderBottom:
-          bold || totalRow ? "1px solid #374151" : "1px solid #1f2937",
+          bold || totalRow ? "1px solid #2b2d34" : "1px solid #1b1d22",
         background: totalRow ? "rgba(37,99,235,0.06)" : "transparent",
       }}
     >
@@ -108,10 +108,10 @@ function BSRow({
             onChange={(e) => setRaw(e.target.value)}
             onBlur={handleBlur}
             style={{
-              background: "#1f2937",
-              border: "1px solid #2563eb",
+              background: "#1b1d22",
+              border: "1px solid #3e6dc4",
               borderRadius: 4,
-              color: "#f9fafb",
+              color: "#ece9e2",
               fontFamily: "monospace",
               fontSize: 13,
               padding: "2px 6px",
@@ -136,7 +136,7 @@ function BSRow({
                 style={{
                   marginLeft: 6,
                   fontSize: 10,
-                  color: "#2563eb",
+                  color: "#3e6dc4",
                   opacity: 0.7,
                 }}
               >
@@ -306,7 +306,7 @@ export function Step6_BalanceSheet() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      style={{ padding: "24px 0", color: "#f9fafb" }}
+      style={{ padding: "24px 0", color: "#ece9e2" }}
     >
       {/* Header */}
       <div
@@ -322,25 +322,25 @@ export function Step6_BalanceSheet() {
             style={{
               fontSize: 22,
               fontWeight: 700,
-              color: "#f9fafb",
+              color: "#ece9e2",
               margin: 0,
             }}
           >
             Balance Sheet
           </h2>
-          <p style={{ color: "#6b7280", fontSize: 13, marginTop: 4 }}>
+          <p style={{ color: "#7d808a", fontSize: 13, marginTop: 4 }}>
             As of End of Year 1 — Editable fields marked with ✎
           </p>
         </div>
         <button
           onClick={exportBalanceSheetCSV}
           style={{
-            background: "#1f2937",
-            border: "1px solid #374151",
+            background: "#1b1d22",
+            border: "1px solid #2b2d34",
             borderRadius: "0.45rem",
             padding: "0.4rem 0.875rem",
             fontSize: "0.78rem",
-            color: "#9ca3af",
+            color: "#a6a8b0",
             fontWeight: 600,
             cursor: "pointer",
           }}
@@ -353,9 +353,9 @@ export function Step6_BalanceSheet() {
       <div
         style={{
           background: bs.isBalanced
-            ? "rgba(16,185,129,0.1)"
-            : "rgba(239,68,68,0.1)",
-          border: `1px solid ${bs.isBalanced ? "#10b981" : "#ef4444"}`,
+            ? "rgba(31, 169, 113,0.1)"
+            : "rgba(224, 82, 79,0.1)",
+          border: `1px solid ${bs.isBalanced ? "#1fa971" : "#e0524f"}`,
           borderRadius: 8,
           padding: "12px 20px",
           marginBottom: 24,
@@ -367,14 +367,14 @@ export function Step6_BalanceSheet() {
         <span style={{ fontSize: 20 }}>{bs.isBalanced ? "✅" : "❌"}</span>
         <div>
           {bs.isBalanced ? (
-            <span style={{ color: "#10b981", fontWeight: 600 }}>
+            <span style={{ color: "#1fa971", fontWeight: 600 }}>
               Balance Sheet Balanced. Assets = Liabilities + Equity ={" "}
               <span style={{ fontFamily: "monospace" }}>
                 {formatCurrency(bs.totalAssets)}
               </span>
             </span>
           ) : (
-            <span style={{ color: "#ef4444", fontWeight: 600 }}>
+            <span style={{ color: "#e0524f", fontWeight: 600 }}>
               BALANCE SHEET DOES NOT BALANCE. Difference:{" "}
               <span style={{ fontFamily: "monospace" }}>
                 {formatCurrency(Math.abs(bs.difference))}
@@ -390,8 +390,8 @@ export function Step6_BalanceSheet() {
         {/* ASSETS */}
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #1f2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             borderRadius: 10,
             padding: "20px 24px",
           }}
@@ -400,9 +400,9 @@ export function Step6_BalanceSheet() {
             style={{
               fontSize: 14,
               fontWeight: 700,
-              color: "#f9fafb",
+              color: "#ece9e2",
               marginBottom: 8,
-              borderBottom: "2px solid #2563eb",
+              borderBottom: "2px solid #3e6dc4",
               paddingBottom: 8,
             }}
           >
@@ -479,8 +479,8 @@ export function Step6_BalanceSheet() {
         {/* LIABILITIES + EQUITY */}
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #1f2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             borderRadius: 10,
             padding: "20px 24px",
           }}
@@ -489,9 +489,9 @@ export function Step6_BalanceSheet() {
             style={{
               fontSize: 14,
               fontWeight: 700,
-              color: "#f9fafb",
+              color: "#ece9e2",
               marginBottom: 8,
-              borderBottom: "2px solid #d4af37",
+              borderBottom: "2px solid #c6a14b",
               paddingBottom: 8,
             }}
           >
@@ -574,7 +574,7 @@ export function Step6_BalanceSheet() {
       <p
         style={{
           marginTop: 16,
-          color: "#6b7280",
+          color: "#7d808a",
           fontSize: 12,
           textAlign: "center",
         }}

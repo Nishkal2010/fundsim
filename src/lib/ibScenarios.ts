@@ -215,7 +215,7 @@ export const SCENARIOS: ScenarioDef[] = [
     label: "Bull",
     description:
       "Upside case — faster growth, margin expansion, multiple expansion",
-    accent: "#10B981",
+    accent: "#1fa971",
     transform: (b) => ({
       ...b,
       revenueGrowth: b.revenueGrowth * 1.3,
@@ -231,7 +231,7 @@ export const SCENARIOS: ScenarioDef[] = [
     id: "base",
     label: "Base",
     description: "Management plan — assumptions as entered",
-    accent: "#6366F1",
+    accent: "#c6a14b",
     transform: (b) => ({ ...b }),
   },
   {
@@ -239,7 +239,7 @@ export const SCENARIOS: ScenarioDef[] = [
     label: "Bear",
     description:
       "Downside — slower growth, margin compression, multiple contraction",
-    accent: "#F59E0B",
+    accent: "#e8913a",
     transform: (b) => ({
       ...b,
       revenueGrowth: b.revenueGrowth * 0.7,

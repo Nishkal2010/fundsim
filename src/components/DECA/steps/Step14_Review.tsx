@@ -6,15 +6,15 @@ import type { ValidationResult } from "../types/decaTypes";
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
 const PANEL: React.CSSProperties = {
-  background: "#111827",
+  background: "#141519",
   borderRadius: 12,
-  border: "1px solid #1f2937",
+  border: "1px solid #1b1d22",
   padding: "24px",
   marginBottom: 24,
 };
 
 const LABEL: React.CSSProperties = {
-  color: "#9ca3af",
+  color: "#a6a8b0",
   fontSize: 12,
   fontWeight: 600,
   letterSpacing: "0.08em",
@@ -165,7 +165,7 @@ function ValidationGroup({
       {open && (
         <div
           style={{
-            background: "#0a0f1e",
+            background: "#0c0d10",
             border: `1px solid ${color}30`,
             borderTop: "none",
             borderRadius: "0 0 8px 8px",
@@ -178,8 +178,8 @@ function ValidationGroup({
               style={{
                 padding: "8px 14px 8px 36px",
                 borderBottom:
-                  idx < items.length - 1 ? "1px solid #1f2937" : "none",
-                color: "#d1d5db",
+                  idx < items.length - 1 ? "1px solid #1b1d22" : "none",
+                color: "#cfd1d6",
                 fontSize: 13,
                 lineHeight: 1.5,
               }}
@@ -279,10 +279,10 @@ export function Step14_Review() {
 
   const scoreColor =
     scoreEstimate.low >= 8
-      ? "#10b981"
+      ? "#1fa971"
       : scoreEstimate.low >= 6
-        ? "#f59e0b"
-        : "#ef4444";
+        ? "#e8913a"
+        : "#e0524f";
 
   const monthNames = [
     "Jan",
@@ -300,7 +300,7 @@ export function Step14_Review() {
   ];
 
   return (
-    <div style={{ color: "#f9fafb" }}>
+    <div style={{ color: "#ece9e2" }}>
       <PrintStyleInjector />
 
       {/* Header */}
@@ -310,13 +310,13 @@ export function Step14_Review() {
             margin: 0,
             fontSize: 22,
             fontWeight: 800,
-            color: "#f9fafb",
+            color: "#ece9e2",
             marginBottom: 8,
           }}
         >
           Final Review & Score Estimator
         </h2>
-        <p style={{ color: "#6b7280", fontSize: 14, margin: 0 }}>
+        <p style={{ color: "#7d808a", fontSize: 14, margin: 0 }}>
           Validate your financial section, review completeness, and generate
           your printable financial report.
         </p>
@@ -329,8 +329,8 @@ export function Step14_Review() {
         {/* Terminal-style report card */}
         <div
           style={{
-            background: "#0a0f1e",
-            border: "1px solid #374151",
+            background: "#0c0d10",
+            border: "1px solid #2b2d34",
             borderRadius: 10,
             padding: "20px 24px",
             fontFamily: "'Courier New', monospace",
@@ -339,10 +339,10 @@ export function Step14_Review() {
             overflowX: "auto",
           }}
         >
-          <div style={{ color: "#60a5fa", marginBottom: 12, fontWeight: 700 }}>
+          <div style={{ color: "#7fa8de", marginBottom: 12, fontWeight: 700 }}>
             [{eventCode ?? "DECA"}] Financial Section Score Estimate
           </div>
-          <div style={{ color: "#374151", marginBottom: 12 }}>
+          <div style={{ color: "#2b2d34", marginBottom: 12 }}>
             {"━".repeat(48)}
           </div>
 
@@ -358,14 +358,14 @@ export function Step14_Review() {
             >
               <span
                 style={{
-                  color: "#9ca3af",
+                  color: "#a6a8b0",
                   whiteSpace: "nowrap",
                   minWidth: 240,
                 }}
               >
                 {check.label}
               </span>
-              <span style={{ color: "#374151", flex: 1 }}>
+              <span style={{ color: "#2b2d34", flex: 1 }}>
                 {"..........................................................".slice(
                   0,
                   Math.max(4, 48 - check.label.length),
@@ -381,12 +381,12 @@ export function Step14_Review() {
               >
                 <span>{check.done ? "✅" : "❌"}</span>
                 {check.isICDC && (
-                  <span style={{ color: "#d4af37", fontSize: 11 }}>
+                  <span style={{ color: "#c6a14b", fontSize: 11 }}>
                     (ICDC Level)
                   </span>
                 )}
                 {check.note && !check.done && (
-                  <span style={{ color: "#f59e0b", fontSize: 11 }}>
+                  <span style={{ color: "#e8913a", fontSize: 11 }}>
                     {check.note}
                   </span>
                 )}
@@ -394,7 +394,7 @@ export function Step14_Review() {
             </div>
           ))}
 
-          <div style={{ color: "#374151", margin: "12px 0" }}>
+          <div style={{ color: "#2b2d34", margin: "12px 0" }}>
             {"━".repeat(48)}
           </div>
 
@@ -405,7 +405,7 @@ export function Step14_Review() {
               alignItems: "center",
             }}
           >
-            <span style={{ color: "#9ca3af" }}>Estimated Written Score:</span>
+            <span style={{ color: "#a6a8b0" }}>Estimated Written Score:</span>
             <span
               style={{
                 color: scoreColor,
@@ -417,10 +417,10 @@ export function Step14_Review() {
             </span>
           </div>
 
-          <div style={{ color: "#374151", marginTop: 12 }}>
+          <div style={{ color: "#2b2d34", marginTop: 12 }}>
             {"━".repeat(48)}
           </div>
-          <div style={{ color: "#4b5563", fontSize: 11, marginTop: 8 }}>
+          <div style={{ color: "#3a3d45", fontSize: 11, marginTop: 8 }}>
             * Estimate based on completion & validation checks. Actual judge
             scoring may vary.
           </div>
@@ -447,7 +447,7 @@ export function Step14_Review() {
           >
             <div
               style={{
-                color: "#6b7280",
+                color: "#7d808a",
                 fontSize: 11,
                 textTransform: "uppercase",
                 letterSpacing: "0.07em",
@@ -468,7 +468,7 @@ export function Step14_Review() {
             </div>
           </div>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <div style={{ color: "#9ca3af", fontSize: 13, marginBottom: 8 }}>
+            <div style={{ color: "#a6a8b0", fontSize: 13, marginBottom: 8 }}>
               {errors.length === 0 && warnings.length === 0
                 ? "No critical issues found. Your financials look strong!"
                 : errors.length > 0
@@ -479,11 +479,11 @@ export function Step14_Review() {
               {errors.length > 0 && (
                 <span
                   style={{
-                    background: "#ef444420",
-                    border: "1px solid #ef4444",
+                    background: "#e0524f20",
+                    border: "1px solid #e0524f",
                     borderRadius: 6,
                     padding: "3px 10px",
-                    color: "#ef4444",
+                    color: "#e0524f",
                     fontSize: 12,
                     fontWeight: 700,
                   }}
@@ -494,11 +494,11 @@ export function Step14_Review() {
               {warnings.length > 0 && (
                 <span
                   style={{
-                    background: "#f59e0b20",
-                    border: "1px solid #f59e0b",
+                    background: "#e8913a20",
+                    border: "1px solid #e8913a",
                     borderRadius: 6,
                     padding: "3px 10px",
-                    color: "#f59e0b",
+                    color: "#e8913a",
                     fontSize: 12,
                     fontWeight: 700,
                   }}
@@ -509,11 +509,11 @@ export function Step14_Review() {
               {passed.length > 0 && (
                 <span
                   style={{
-                    background: "#10b98120",
-                    border: "1px solid #10b981",
+                    background: "#1fa97120",
+                    border: "1px solid #1fa971",
                     borderRadius: 6,
                     padding: "3px 10px",
-                    color: "#10b981",
+                    color: "#1fa971",
                     fontSize: 12,
                     fontWeight: 700,
                   }}
@@ -533,7 +533,7 @@ export function Step14_Review() {
         {validations.length === 0 ? (
           <div
             style={{
-              color: "#6b7280",
+              color: "#7d808a",
               fontSize: 14,
               textAlign: "center",
               padding: "20px 0",
@@ -546,14 +546,14 @@ export function Step14_Review() {
           <>
             <ValidationGroup
               title="Errors — Must Fix"
-              color="#ef4444"
+              color="#e0524f"
               icon="❌"
               items={errors}
               defaultOpen={true}
             />
             <ValidationGroup
               title="Warnings — Review Recommended"
-              color="#f59e0b"
+              color="#e8913a"
               icon="⚠️"
               items={warnings}
               defaultOpen={true}
@@ -568,8 +568,8 @@ export function Step14_Review() {
                   alignItems: "center",
                   gap: 8,
                   width: "100%",
-                  background: "#10b98112",
-                  border: "1px solid #10b98140",
+                  background: "#1fa97112",
+                  border: "1px solid #1fa97140",
                   borderRadius: passedOpen ? "8px 8px 0 0" : 8,
                   padding: "10px 14px",
                   cursor: "pointer",
@@ -579,7 +579,7 @@ export function Step14_Review() {
                 <span style={{ fontSize: 16 }}>✅</span>
                 <span
                   style={{
-                    color: "#10b981",
+                    color: "#1fa971",
                     fontSize: 13,
                     fontWeight: 700,
                     flex: 1,
@@ -587,15 +587,15 @@ export function Step14_Review() {
                 >
                   Passed Checks ({passed.length})
                 </span>
-                <span style={{ color: "#10b981", fontSize: 12 }}>
+                <span style={{ color: "#1fa971", fontSize: 12 }}>
                   {passedOpen ? "▾" : "▸"}
                 </span>
               </button>
               {passedOpen && (
                 <div
                   style={{
-                    background: "#0a0f1e",
-                    border: "1px solid #10b98130",
+                    background: "#0c0d10",
+                    border: "1px solid #1fa97130",
                     borderTop: "none",
                     borderRadius: "0 0 8px 8px",
                     padding: "4px 0",
@@ -608,9 +608,9 @@ export function Step14_Review() {
                         padding: "8px 14px 8px 36px",
                         borderBottom:
                           idx < passed.length - 1
-                            ? "1px solid #1f2937"
+                            ? "1px solid #1b1d22"
                             : "none",
-                        color: "#6b7280",
+                        color: "#7d808a",
                         fontSize: 13,
                         lineHeight: 1.5,
                       }}
@@ -632,7 +632,7 @@ export function Step14_Review() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 13,
             marginBottom: 20,
             marginTop: 0,
@@ -653,8 +653,8 @@ export function Step14_Review() {
                   alignItems: "flex-start",
                   gap: 12,
                   padding: "12px 16px",
-                  background: isChecked ? "#0d2b14" : "#0a0f1e",
-                  border: `1px solid ${isChecked ? "#10b981" : "#374151"}`,
+                  background: isChecked ? "#0d2b14" : "#0c0d10",
+                  border: `1px solid ${isChecked ? "#1fa971" : "#2b2d34"}`,
                   borderRadius: 8,
                   cursor: "pointer",
                   transition: "all 0.15s ease",
@@ -665,8 +665,8 @@ export function Step14_Review() {
                     width: 20,
                     height: 20,
                     borderRadius: 4,
-                    border: `2px solid ${isChecked ? "#10b981" : "#4b5563"}`,
-                    background: isChecked ? "#10b981" : "transparent",
+                    border: `2px solid ${isChecked ? "#1fa971" : "#3a3d45"}`,
+                    background: isChecked ? "#1fa971" : "transparent",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -701,7 +701,7 @@ export function Step14_Review() {
                 <div>
                   <span
                     style={{
-                      color: "#9ca3af",
+                      color: "#a6a8b0",
                       fontSize: 12,
                       marginRight: 6,
                       fontFamily: "'Courier New', monospace",
@@ -711,7 +711,7 @@ export function Step14_Review() {
                   </span>
                   <span
                     style={{
-                      color: isChecked ? "#d1fae5" : "#d1d5db",
+                      color: isChecked ? "#d1fae5" : "#cfd1d6",
                       fontSize: 13,
                       fontWeight: 500,
                     }}
@@ -731,11 +731,11 @@ export function Step14_Review() {
             justifyContent: "space-between",
             alignItems: "center",
             padding: "12px 16px",
-            background: "#1f2937",
+            background: "#1b1d22",
             borderRadius: 8,
           }}
         >
-          <span style={{ color: "#9ca3af", fontSize: 13 }}>
+          <span style={{ color: "#a6a8b0", fontSize: 13 }}>
             Self-verification progress
           </span>
           <span
@@ -744,7 +744,7 @@ export function Step14_Review() {
               fontWeight: 700,
               fontSize: 14,
               color:
-                checkedCount === CHECKLIST_ITEMS.length ? "#10b981" : "#60a5fa",
+                checkedCount === CHECKLIST_ITEMS.length ? "#1fa971" : "#7fa8de",
             }}
           >
             {checkedCount} / {CHECKLIST_ITEMS.length}
@@ -765,7 +765,7 @@ export function Step14_Review() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 13,
             marginBottom: 20,
             marginTop: 0,
@@ -778,7 +778,7 @@ export function Step14_Review() {
         <button
           onClick={() => window.print()}
           style={{
-            background: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)",
+            background: "linear-gradient(135deg, #2f57a8 0%, #3e6dc4 100%)",
             border: "none",
             borderRadius: 10,
             color: "#fff",
@@ -787,20 +787,20 @@ export function Step14_Review() {
             padding: "14px 36px",
             cursor: "pointer",
             letterSpacing: "0.04em",
-            boxShadow: "0 4px 20px #2563eb40",
+            boxShadow: "0 4px 20px #3e6dc440",
           }}
           onMouseOver={(e) =>
             (e.currentTarget.style.background =
-              "linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%)")
+              "linear-gradient(135deg, #1e40af 0%, #2f57a8 100%)")
           }
           onMouseOut={(e) =>
             (e.currentTarget.style.background =
-              "linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)")
+              "linear-gradient(135deg, #2f57a8 0%, #3e6dc4 100%)")
           }
         >
           Generate Financial Section
         </button>
-        <div style={{ color: "#6b7280", fontSize: 11, marginTop: 12 }}>
+        <div style={{ color: "#7d808a", fontSize: 11, marginTop: 12 }}>
           Opens print dialog. Select "Save as PDF" to export a digital copy.
         </div>
       </div>

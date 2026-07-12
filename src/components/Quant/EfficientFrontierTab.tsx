@@ -11,6 +11,8 @@ import {
   Cell,
 } from "recharts";
 import { useQuantModel } from "../../hooks/useQuantModel";
+import { isFlagEnabled } from "../../lib/flags";
+import { QuantLiveBar } from "./QuantLiveBar";
 import {
   covFromCorr,
   efficientFrontier,
@@ -18,6 +20,12 @@ import {
   minVariancePortfolio,
   portfolioStats,
 } from "../../utils/quant/portfolioTheory";
+import {
+  alignReturns,
+  annualizedReturns,
+  annualizedVols,
+  correlationMatrix,
+} from "../../utils/quant/marketSeries";
 import {
   QuantLayout,
   Panel,
@@ -33,7 +41,8 @@ const GRID = "#222530";
 const rf = 0.03;
 
 export function EfficientFrontierTab() {
-  const { inputs, setInput } = useQuantModel();
+  const { inputs, setInput, live } = useQuantModel();
+  const liveOn = isFlagEnabled("liveData");
   const { assets, correlations } = inputs;
 
   const cov = useMemo(
@@ -69,12 +78,46 @@ export function EfficientFrontierTab() {
     setInput("assets", next);
   };
 
+  // Real frontier: ≥2 tickers' aligned histories → annualized arithmetic
+  // returns, realized vols, and an empirical correlation matrix (MPT basis).
+  // Plotted against the synthetic frontier so the textbook curve and the
+  // market-implied one sit on the same axes.
+  const liveFrontier = useMemo(() => {
+    const series = liveOn ? live?.series : null;
+    if (!series || series.length < 2) return null;
+    const aligned = alignReturns(series);
+    if (!aligned) return null;
+    const vols = annualizedVols(aligned.returns);
+    const rets = annualizedReturns(aligned.returns);
+    const corr = correlationMatrix(aligned.returns);
+    const cov = covFromCorr(vols, corr);
+    const front = efficientFrontier(rets, cov, rf, 6000);
+    const tang = maxSharpePoint(front);
+    return {
+      points: front.map((p) => ({ vol: p.vol, ret: p.ret })),
+      tang,
+      assetPoints: aligned.symbols.map((name, i) => ({
+        vol: vols[i],
+        ret: rets[i],
+        name,
+      })),
+      symbols: aligned.symbols,
+      n: aligned.dates.length,
+    };
+  }, [liveOn, live]);
+
   return (
     <QuantLayout
       title="Portfolio Optimizer"
       subtitle="Markowitz mean-variance optimization — trace the efficient frontier and find the max-Sharpe portfolio."
       controls={
         <>
+          {liveOn && (
+            <QuantLiveBar
+              multi
+              hint="Enter 2–6 tickers to trace a frontier from their real returns, vols & correlations."
+            />
+          )}
           {assets.map((a, i) => (
             <div
               key={a.name}
@@ -186,13 +229,45 @@ export function EfficientFrontierTab() {
                 <Cell key={i} fill="#e0524f" />
               ))}
             </Scatter>
+            {liveFrontier && (
+              <Scatter
+                name="Live frontier"
+                data={liveFrontier.points}
+                fill="#d9be7a"
+                line={{ stroke: "#d9be7a", strokeWidth: 2 }}
+                shape="circle"
+                isAnimationActive={false}
+              />
+            )}
+            {liveFrontier && (
+              <Scatter
+                name="Live tangency"
+                data={[
+                  { vol: liveFrontier.tang.vol, ret: liveFrontier.tang.ret },
+                ]}
+                fill="#f4d98b"
+                shape="star"
+                isAnimationActive={false}
+              />
+            )}
+            {liveFrontier && (
+              <Scatter
+                name="Live assets"
+                data={liveFrontier.assetPoints}
+                isAnimationActive={false}
+              >
+                {liveFrontier.assetPoints.map((_, i) => (
+                  <Cell key={i} fill="#d9be7a" />
+                ))}
+              </Scatter>
+            )}
           </ScatterChart>
         </ResponsiveContainer>
         <p className="text-xs mt-2" style={{ color: "#7d808a" }}>
           The blue curve is the set of portfolios with the best return per unit
-          of risk; the light-blue star is the tangency (max-Sharpe) portfolio. Red
-          dots are the individual assets — every one sits inside the frontier,
-          the quantified value of diversification.
+          of risk; the light-blue star is the tangency (max-Sharpe) portfolio.
+          Red dots are the individual assets — every one sits inside the
+          frontier, the quantified value of diversification.
         </p>
       </Panel>
 
@@ -214,6 +289,62 @@ export function EfficientFrontierTab() {
           ))}
         </div>
       </Panel>
+
+      {liveFrontier && (
+        <Panel
+          title={`Live data — ${liveFrontier.symbols.join(" · ")} (real frontier, gold)`}
+          right={
+            <span className="text-xs" style={{ color: "#d9be7a" }}>
+              {liveFrontier.n} aligned days
+            </span>
+          }
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+            <QuantStat
+              label="Max Sharpe"
+              value={fmtNum(liveFrontier.tang.sharpe, 3)}
+              status="positive"
+              subtitle="real tangency"
+            />
+            <QuantStat
+              label="Tangency return"
+              value={fmtPct(liveFrontier.tang.ret)}
+            />
+            <QuantStat
+              label="Tangency vol"
+              value={fmtPct(liveFrontier.tang.vol)}
+            />
+            <QuantStat
+              label="Assets"
+              value={String(liveFrontier.symbols.length)}
+              subtitle="real tickers"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {liveFrontier.tang.weights.map((w, i) => (
+              <div
+                key={i}
+                className="px-3 py-1.5 rounded-md text-xs"
+                style={{
+                  background: "rgba(217,190,122,0.08)",
+                  border: "1px solid rgba(217,190,122,0.3)",
+                  color: "#cfd1d6",
+                }}
+              >
+                {liveFrontier.symbols[i]}:{" "}
+                <strong style={{ color: "#d9be7a" }}>{fmtPct(w)}</strong>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs mt-3" style={{ color: "#7d808a" }}>
+            The gold curve is the efficient frontier implied by these tickers'
+            last year of real returns, vols and correlations. Where it sits
+            versus the synthetic blue curve is the gap between assumed and
+            realized diversification — estimated on only ~{liveFrontier.n} days,
+            so treat it as illustrative, not a forecast.
+          </p>
+        </Panel>
+      )}
     </QuantLayout>
   );
 }

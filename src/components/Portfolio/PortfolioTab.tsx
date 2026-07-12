@@ -22,27 +22,27 @@ const STATUS_COLORS: Record<
   { bg: string; border: string; text: string; label: string }
 > = {
   unrealized: {
-    bg: "rgba(99,102,241,0.12)",
-    border: "rgba(99,102,241,0.3)",
-    text: "#818CF8",
+    bg: "rgba(198, 161, 75,0.12)",
+    border: "rgba(198, 161, 75,0.3)",
+    text: "#d9be7a",
     label: "Unrealized",
   },
   realized: {
-    bg: "rgba(16,185,129,0.12)",
-    border: "rgba(16,185,129,0.3)",
-    text: "#34D399",
+    bg: "rgba(31, 169, 113,0.12)",
+    border: "rgba(31, 169, 113,0.3)",
+    text: "#4bcb98",
     label: "Realized",
   },
   "partial-exit": {
     bg: "rgba(245,158,11,0.12)",
     border: "rgba(245,158,11,0.3)",
-    text: "#FCD34D",
+    text: "#eec96a",
     label: "Partial Exit",
   },
   "written-off": {
-    bg: "rgba(239,68,68,0.10)",
-    border: "rgba(239,68,68,0.25)",
-    text: "#F87171",
+    bg: "rgba(224, 82, 79,0.10)",
+    border: "rgba(224, 82, 79,0.25)",
+    text: "#ec7e7b",
     label: "Written Off",
   },
 };
@@ -56,12 +56,12 @@ const STRATEGY_LABELS: Record<string, string> = {
 function MOICBadge({ moic }: { moic: number }) {
   const color =
     moic >= 3
-      ? "#34D399"
+      ? "#4bcb98"
       : moic >= 1.5
-        ? "#818CF8"
+        ? "#d9be7a"
         : moic >= 1
-          ? "#FCD34D"
-          : "#F87171";
+          ? "#eec96a"
+          : "#ec7e7b";
   const icon =
     moic >= 2 ? (
       <TrendingUp size={10} />
@@ -105,17 +105,17 @@ export function PortfolioTab() {
       <div
         className="flex gap-3 p-4 rounded-xl"
         style={{
-          background: "rgba(99,102,241,0.08)",
-          border: "1px solid rgba(99,102,241,0.2)",
+          background: "rgba(198, 161, 75,0.08)",
+          border: "1px solid rgba(198, 161, 75,0.2)",
         }}
       >
         <Info
           size={16}
           className="flex-shrink-0 mt-0.5"
-          style={{ color: "#818CF8" }}
+          style={{ color: "#d9be7a" }}
         />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
-          <strong className="text-[#818CF8]">Portfolio Construction</strong>{" "}
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
+          <strong className="text-[#d9be7a]">Portfolio Construction</strong>{" "}
           shows how capital is deployed across deals. The{" "}
           <Tooltip
             term="Power Law"
@@ -145,14 +145,14 @@ export function PortfolioTab() {
       {/* Portfolio Construction Controls */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
           Portfolio Construction Parameters
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <div className="flex flex-col gap-2">
-            <label className="text-xs text-[#9CA3AF] font-medium uppercase tracking-wide">
+            <label className="text-xs text-[#a6a8b0] font-medium uppercase tracking-wide">
               Fund Strategy
             </label>
             <div className="flex flex-col gap-1.5">
@@ -164,10 +164,10 @@ export function PortfolioTab() {
                   style={{
                     background:
                       inputs.fundStrategy === s
-                        ? "rgba(99,102,241,0.2)"
-                        : "#1F2937",
-                    color: inputs.fundStrategy === s ? "#818CF8" : "#6B7280",
-                    border: `1px solid ${inputs.fundStrategy === s ? "rgba(99,102,241,0.4)" : "#374151"}`,
+                        ? "rgba(198, 161, 75,0.2)"
+                        : "#1b1d22",
+                    color: inputs.fundStrategy === s ? "#d9be7a" : "#7d808a",
+                    border: `1px solid ${inputs.fundStrategy === s ? "rgba(198, 161, 75,0.4)" : "#2b2d34"}`,
                     cursor: "pointer",
                   }}
                 >
@@ -195,7 +195,7 @@ export function PortfolioTab() {
             onChange={(v) => setInput("followOnReservePercent", v / 100)}
           />
           <div className="flex flex-col gap-2">
-            <label className="text-xs text-[#9CA3AF] font-medium uppercase tracking-wide">
+            <label className="text-xs text-[#a6a8b0] font-medium uppercase tracking-wide">
               Vintage Year
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -207,10 +207,10 @@ export function PortfolioTab() {
                   style={{
                     background:
                       inputs.vintageYear === yr
-                        ? "rgba(99,102,241,0.2)"
-                        : "#1F2937",
-                    color: inputs.vintageYear === yr ? "#818CF8" : "#6B7280",
-                    border: `1px solid ${inputs.vintageYear === yr ? "rgba(99,102,241,0.4)" : "#374151"}`,
+                        ? "rgba(198, 161, 75,0.2)"
+                        : "#1b1d22",
+                    color: inputs.vintageYear === yr ? "#d9be7a" : "#7d808a",
+                    border: `1px solid ${inputs.vintageYear === yr ? "rgba(198, 161, 75,0.4)" : "#2b2d34"}`,
                     cursor: "pointer",
                   }}
                 >
@@ -273,9 +273,9 @@ export function PortfolioTab() {
         {/* Outcome breakdown */}
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
             Portfolio Outcomes
           </h3>
           <div className="space-y-3">
@@ -283,19 +283,19 @@ export function PortfolioTab() {
               {
                 label: "Winners (≥2x)",
                 count: portfolio.winnerCount,
-                color: "#34D399",
+                color: "#4bcb98",
                 pct: portfolio.winnerCount / inputs.numDeals,
               },
               {
                 label: "Zombies (0.5–1.5x)",
                 count: portfolio.zombieCount,
-                color: "#FCD34D",
+                color: "#eec96a",
                 pct: portfolio.zombieCount / inputs.numDeals,
               },
               {
                 label: "Write-offs (<0.5x)",
                 count: portfolio.loserCount,
-                color: "#F87171",
+                color: "#ec7e7b",
                 pct: portfolio.loserCount / inputs.numDeals,
               },
             ].map((row) => (
@@ -304,14 +304,14 @@ export function PortfolioTab() {
                   <span style={{ color: row.color, fontWeight: 600 }}>
                     {row.label}
                   </span>
-                  <span style={{ color: "#9CA3AF" }}>
+                  <span style={{ color: "#a6a8b0" }}>
                     {row.count} / {inputs.numDeals} (
                     {(row.pct * 100).toFixed(0)}%)
                   </span>
                 </div>
                 <div
                   className="w-full rounded-full h-2"
-                  style={{ background: "#1F2937" }}
+                  style={{ background: "#1b1d22" }}
                 >
                   <div
                     className="h-2 rounded-full transition-all duration-500"
@@ -327,7 +327,7 @@ export function PortfolioTab() {
 
           {/* MOIC buckets */}
           <div className="mt-5">
-            <div className="text-xs text-[#6B7280] mb-3 font-semibold uppercase tracking-wide">
+            <div className="text-xs text-[#7d808a] mb-3 font-semibold uppercase tracking-wide">
               MOIC Distribution
             </div>
             <div className="flex items-end gap-1 h-20">
@@ -338,20 +338,20 @@ export function PortfolioTab() {
                 );
                 const heightPct = b.count / maxCount;
                 const color = b.label.startsWith("5")
-                  ? "#34D399"
+                  ? "#4bcb98"
                   : b.label.startsWith("3")
-                    ? "#6EE7B7"
+                    ? "#9be0c2"
                     : b.label.startsWith("2")
-                      ? "#818CF8"
+                      ? "#d9be7a"
                       : b.label.startsWith("1")
-                        ? "#FCD34D"
-                        : "#F87171";
+                        ? "#eec96a"
+                        : "#ec7e7b";
                 return (
                   <div
                     key={b.label}
                     className="flex-1 flex flex-col items-center gap-1"
                   >
-                    <span style={{ color: "#6B7280", fontSize: 9 }}>
+                    <span style={{ color: "#7d808a", fontSize: 9 }}>
                       {b.count}
                     </span>
                     <div
@@ -364,7 +364,7 @@ export function PortfolioTab() {
                     />
                     <span
                       style={{
-                        color: "#4B5563",
+                        color: "#3a3d45",
                         fontSize: 9,
                         textAlign: "center",
                       }}
@@ -381,9 +381,9 @@ export function PortfolioTab() {
         {/* Sector breakdown */}
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
             Sector Breakdown
           </h3>
           <div className="space-y-2.5">
@@ -409,25 +409,25 @@ export function PortfolioTab() {
                   <div className="flex justify-between text-xs">
                     <span
                       style={{
-                        color: isSelected ? "#818CF8" : "#D1D5DB",
+                        color: isSelected ? "#d9be7a" : "#cfd1d6",
                         fontWeight: isSelected ? 700 : 400,
                       }}
                     >
                       {s.sector}
                     </span>
-                    <span style={{ color: "#6B7280" }}>
+                    <span style={{ color: "#7d808a" }}>
                       {formatMillions(s.invested)} · <MOICBadge moic={moic} />
                     </span>
                   </div>
                   <div
                     className="w-full rounded-full h-1.5"
-                    style={{ background: "#1F2937" }}
+                    style={{ background: "#1b1d22" }}
                   >
                     <div
                       className="h-1.5 rounded-full transition-all duration-400"
                       style={{
                         width: `${barWidth}%`,
-                        background: isSelected ? "#6366F1" : "#374151",
+                        background: isSelected ? "#c6a14b" : "#2b2d34",
                       }}
                     />
                   </div>
@@ -436,7 +436,7 @@ export function PortfolioTab() {
             })}
           </div>
           {selectedSector && (
-            <div className="mt-3 text-xs" style={{ color: "#818CF8" }}>
+            <div className="mt-3 text-xs" style={{ color: "#d9be7a" }}>
               Filtering by <strong>{selectedSector}</strong> — click again to
               clear
             </div>
@@ -447,10 +447,10 @@ export function PortfolioTab() {
       {/* Company Grid */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-semibold text-[#F9FAFB]">
+          <h3 className="text-sm font-semibold text-[#ece9e2]">
             Portfolio Companies {selectedSector ? `— ${selectedSector}` : ""}
           </h3>
           <div className="flex gap-2">
@@ -489,11 +489,11 @@ export function PortfolioTab() {
                   <div>
                     <div
                       className="text-sm font-semibold"
-                      style={{ color: "#F9FAFB" }}
+                      style={{ color: "#ece9e2" }}
                     >
                       {company.name}
                     </div>
-                    <div className="text-xs" style={{ color: "#6B7280" }}>
+                    <div className="text-xs" style={{ color: "#7d808a" }}>
                       {company.sector}
                     </div>
                   </div>
@@ -510,26 +510,26 @@ export function PortfolioTab() {
                 </div>
                 <div className="space-y-0.5 text-xs">
                   <div className="flex justify-between">
-                    <span style={{ color: "#6B7280" }}>Invested</span>
-                    <span style={{ color: "#D1D5DB" }}>
+                    <span style={{ color: "#7d808a" }}>Invested</span>
+                    <span style={{ color: "#cfd1d6" }}>
                       {formatMillions(company.totalInvested)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span style={{ color: "#6B7280" }}>Value</span>
-                    <span style={{ color: "#D1D5DB" }}>
+                    <span style={{ color: "#7d808a" }}>Value</span>
+                    <span style={{ color: "#cfd1d6" }}>
                       {formatMillions(totalValue)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span style={{ color: "#6B7280" }}>MOIC</span>
+                    <span style={{ color: "#7d808a" }}>MOIC</span>
                     <MOICBadge moic={company.currentMOIC} />
                   </div>
                   <div className="flex justify-between">
-                    <span style={{ color: "#6B7280" }}>
+                    <span style={{ color: "#7d808a" }}>
                       Yr {company.investYear}
                     </span>
-                    <span style={{ color: "#4B5563" }}>
+                    <span style={{ color: "#3a3d45" }}>
                       {company.stage.charAt(0).toUpperCase() +
                         company.stage.slice(1)}
                     </span>
@@ -544,15 +544,15 @@ export function PortfolioTab() {
       {/* Reserve utilization */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
         <div className="flex items-start gap-3 mb-4">
-          <AlertCircle size={15} style={{ color: "#FCD34D", marginTop: 2 }} />
+          <AlertCircle size={15} style={{ color: "#eec96a", marginTop: 2 }} />
           <div>
-            <div className="text-sm font-semibold text-[#F9FAFB]">
+            <div className="text-sm font-semibold text-[#ece9e2]">
               Capital Allocation Summary
             </div>
-            <div className="text-xs text-[#6B7280] mt-0.5">
+            <div className="text-xs text-[#7d808a] mt-0.5">
               How LP capital is allocated across the fund
             </div>
           </div>
@@ -564,7 +564,7 @@ export function PortfolioTab() {
               value:
                 portfolio.totalInvested -
                 portfolio.companies.reduce((s, c) => s + c.followOnCapital, 0),
-              color: "#818CF8",
+              color: "#d9be7a",
             },
             {
               label: "Follow-Ons",
@@ -572,32 +572,32 @@ export function PortfolioTab() {
                 (s, c) => s + c.followOnCapital,
                 0,
               ),
-              color: "#6EE7B7",
+              color: "#9be0c2",
             },
             {
               label: "Undeployed Reserve",
               value: portfolio.reserveCapital,
-              color: "#FCD34D",
+              color: "#eec96a",
             },
             {
               label: "Mgmt Fees (est.)",
               value:
                 inputs.fundSize * inputs.managementFee * inputs.fundLife * 0.7,
-              color: "#F87171",
+              color: "#ec7e7b",
             },
           ].map((item) => {
             const pct = inputs.fundSize > 0 ? item.value / inputs.fundSize : 0;
             return (
               <div key={item.label} className="space-y-2">
                 <div className="flex justify-between text-xs">
-                  <span style={{ color: "#9CA3AF" }}>{item.label}</span>
+                  <span style={{ color: "#a6a8b0" }}>{item.label}</span>
                   <span style={{ color: item.color, fontWeight: 600 }}>
                     {formatMillions(item.value)}
                   </span>
                 </div>
                 <div
                   className="w-full rounded-full h-2"
-                  style={{ background: "#1F2937" }}
+                  style={{ background: "#1b1d22" }}
                 >
                   <div
                     className="h-2 rounded-full"
@@ -607,7 +607,7 @@ export function PortfolioTab() {
                     }}
                   />
                 </div>
-                <div className="text-xs" style={{ color: "#4B5563" }}>
+                <div className="text-xs" style={{ color: "#3a3d45" }}>
                   {(pct * 100).toFixed(1)}% of fund
                 </div>
               </div>

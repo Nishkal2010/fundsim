@@ -11,6 +11,14 @@ import {
   section,
   type CsvRow,
 } from "../../utils/csvExport";
+import { isFlagEnabled } from "../../lib/flags";
+import { LiveDataBar } from "../MarketData/LiveDataBar";
+import {
+  toM,
+  revenueCAGR,
+  effectiveTaxRate,
+  type MarketBundle,
+} from "../../lib/marketData";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface DCFInputs {
@@ -288,17 +296,17 @@ const PRESETS: Record<string, Partial<DCFInputs>> = {
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 const D = {
-  bg: "#0A0F1C",
-  card: "#111827",
+  bg: "#0c0d10",
+  card: "#141519",
   border: "#1E3A5F",
-  primary: "#2563EB",
-  light: "#60A5FA",
+  primary: "#3e6dc4",
+  light: "#7fa8de",
   muted: "#64748B",
   text: "#E2E8F0",
-  sub: "#94A3B8",
-  green: "#22C55E",
-  red: "#EF4444",
-  yellow: "#F59E0B",
+  sub: "#8b8e98",
+  green: "#3cb371",
+  red: "#e0524f",
+  yellow: "#e8913a",
   purple: "#A855F7",
 };
 
@@ -394,7 +402,7 @@ function NumInput({
         step={step}
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
         style={{
-          background: "#1E293B",
+          background: "#1b1d22",
           border: `1px solid ${D.border}`,
           borderRadius: 6,
           color: D.text,
@@ -425,7 +433,7 @@ function Select({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       style={{
-        background: "#1E293B",
+        background: "#1b1d22",
         border: `1px solid ${D.border}`,
         borderRadius: 6,
         color: D.text,
@@ -458,7 +466,7 @@ function StatBox({
   return (
     <div
       style={{
-        background: "#0F172A",
+        background: "#101216",
         border: `1px solid ${D.border}`,
         borderRadius: 8,
         padding: "12px 16px",
@@ -544,6 +552,71 @@ export function DCFCalculator({
 
   function applyPreset(name: string) {
     setInputs((p) => ({ ...p, ...PRESETS[name] }));
+  }
+
+  // Map a live market-data bundle onto DCF inputs. Only sets fields we actually
+  // got data for, so a missing endpoint never overwrites a sensible default.
+  // FMP reports raw base-unit dollars; this model is in $M, hence toM().
+  function applyLiveData(d: MarketBundle) {
+    const patch: Partial<DCFInputs> = {};
+    if (d.quote?.symbol) patch.ticker = d.quote.symbol;
+    if (d.profile?.companyName) patch.companyName = d.profile.companyName;
+    if (d.profile?.sector && SECTORS.includes(d.profile.sector))
+      patch.sector = d.profile.sector;
+
+    const inc = d.income[0];
+    const rev = toM(inc?.revenue);
+    const ebitda = toM(inc?.ebitda);
+    const ebit = toM(inc?.ebit);
+    const ni = toM(inc?.netIncome);
+    if (rev != null) patch.baseRevenue = +rev.toFixed(1);
+    if (ebitda != null) patch.baseEBITDA = +ebitda.toFixed(1);
+    if (ebit != null) patch.baseEBIT = +ebit.toFixed(1);
+    if (ni != null) patch.baseNetIncome = +ni.toFixed(1);
+    if (rev && ebitda != null)
+      patch.ebitdaMargin = +((ebitda / rev) * 100).toFixed(1);
+    if (rev && ebit != null)
+      patch.ebitMargin = +((ebit / rev) * 100).toFixed(1);
+
+    const shares = toM(d.quote?.sharesOutstanding);
+    if (shares != null && shares > 0)
+      patch.sharesOutstanding = +shares.toFixed(1);
+
+    const totalDebt = toM(d.balanceLatest?.totalDebt);
+    const cash = toM(d.balanceLatest?.cash);
+    if (totalDebt != null && cash != null)
+      patch.netDebt = +(totalDebt - cash).toFixed(1);
+
+    if (typeof d.profile?.beta === "number")
+      patch.beta = +d.profile.beta.toFixed(2);
+    if (typeof d.rates.treasury10Y === "number")
+      patch.riskFreeRate = d.rates.treasury10Y;
+    if (typeof d.rates.corpYieldIG === "number")
+      patch.preTaxCostOfDebt = +d.rates.corpYieldIG.toFixed(1);
+    if (
+      typeof d.ratios?.evToEbitda === "number" &&
+      d.ratios.evToEbitda > 0 &&
+      d.ratios.evToEbitda < 50
+    )
+      patch.terminalEVEBITDA = +d.ratios.evToEbitda.toFixed(1);
+
+    const cagr = revenueCAGR(d.income);
+    if (cagr != null && cagr > -50 && cagr < 100) {
+      patch.revenueGrowthMode = "uniform";
+      patch.uniformGrowthRate = cagr;
+    }
+    const tax = effectiveTaxRate(d.income);
+    if (tax != null) {
+      patch.taxMethod = "effective";
+      patch.taxRate = tax;
+    }
+    if (typeof d.rates.gdpGrowth === "number")
+      patch.terminalGrowthRate = +Math.min(
+        3.5,
+        Math.max(1.5, d.rates.gdpGrowth),
+      ).toFixed(1);
+
+    setInputs((p) => ({ ...p, ...patch }));
   }
 
   // ─── Core Calculations ──────────────────────────────────────────────────
@@ -1281,6 +1354,16 @@ export function DCFCalculator({
   function renderSetup() {
     return (
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        {isFlagEnabled("liveData") && (
+          <div style={{ gridColumn: "1 / -1" }}>
+            <LiveDataBar
+              accent={D.primary}
+              border={D.border}
+              onApply={applyLiveData}
+              hint="Auto-fills financials, beta, rates & exit multiple from a real ticker"
+            />
+          </div>
+        )}
         {/* Company Info */}
         <Card title="Company Info">
           <Row label="Company Name">
@@ -1288,7 +1371,7 @@ export function DCFCalculator({
               value={inputs.companyName}
               onChange={(e) => set("companyName", e.target.value)}
               style={{
-                background: "#1E293B",
+                background: "#1b1d22",
                 border: `1px solid ${D.border}`,
                 borderRadius: 6,
                 color: D.text,
@@ -1303,7 +1386,7 @@ export function DCFCalculator({
               value={inputs.ticker}
               onChange={(e) => set("ticker", e.target.value.toUpperCase())}
               style={{
-                background: "#1E293B",
+                background: "#1b1d22",
                 border: `1px solid ${D.border}`,
                 borderRadius: 6,
                 color: D.text,
@@ -1703,7 +1786,7 @@ export function DCFCalculator({
             style={{
               marginTop: 12,
               padding: "10px 14px",
-              background: "#0F172A",
+              background: "#101216",
               borderRadius: 8,
               display: "flex",
               gap: 24,
@@ -2292,7 +2375,7 @@ export function DCFCalculator({
 
         <div
           style={{
-            background: "#0F172A",
+            background: "#101216",
             borderRadius: 8,
             padding: 14,
             marginTop: 10,
@@ -2421,7 +2504,7 @@ export function DCFCalculator({
 
         <div
           style={{
-            background: "#0F172A",
+            background: "#101216",
             borderRadius: 8,
             padding: 14,
             marginTop: 10,
@@ -3000,7 +3083,7 @@ export function DCFCalculator({
           </div>
           <div
             style={{
-              background: "#1E293B",
+              background: "#1b1d22",
               borderRadius: 6,
               height: 28,
               position: "relative",
@@ -3214,7 +3297,7 @@ export function DCFCalculator({
             {/* Cost of Equity */}
             <div
               style={{
-                background: "#0F172A",
+                background: "#101216",
                 border: `1px solid ${D.border}`,
                 borderRadius: 8,
                 padding: "12px 16px",
@@ -3284,7 +3367,7 @@ export function DCFCalculator({
             {/* Cost of Debt + WACC Blend */}
             <div
               style={{
-                background: "#0F172A",
+                background: "#101216",
                 border: `1px solid ${D.border}`,
                 borderRadius: 8,
                 padding: "12px 16px",

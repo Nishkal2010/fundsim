@@ -30,3 +30,11 @@ dist-ssr
 .gstack/
 .claude/worktrees/
 src_backup_*/
+
+# session artifacts
+.fundsim-thumb-temp.png
+.redesign-shots/
+.tmp_wf_check.mjs
+nexus-os*.png
+no-website-leads.csv
+.omc/

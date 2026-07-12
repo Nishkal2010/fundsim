@@ -21,7 +21,7 @@ export function SharedScenarioBanner({
         position: "fixed",
         bottom: 24,
         right: 24,
-        background: "#065F46",
+        background: "#0b4d3a",
         color: "#fff",
         fontSize: 12,
         padding: "8px 12px",

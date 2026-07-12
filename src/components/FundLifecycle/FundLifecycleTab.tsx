@@ -18,11 +18,11 @@ export function FundLifecycleTab() {
       {/* Educational callout */}
       <div
         className="flex gap-3 p-4 rounded-xl"
-        style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' }}
+        style={{ background: 'rgba(198, 161, 75,0.08)', border: '1px solid rgba(198, 161, 75,0.2)' }}
       >
-        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#818CF8' }} />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
-          <strong className="text-[#818CF8]">Fee Drag</strong> is the compounding cost of{' '}
+        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#d9be7a' }} />
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
+          <strong className="text-[#d9be7a]">Fee Drag</strong> is the compounding cost of{' '}
           <Tooltip term="Management Fee" definition="Annual fee (usually 2%) charged by the GP to cover operating costs">
             management fees
           </Tooltip>{' '}

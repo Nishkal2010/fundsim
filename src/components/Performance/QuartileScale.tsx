@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { useFundModel } from '../../hooks/useFundModel';
 
 const QUARTILE_CONFIG = {
-  'top': { label: 'Top Quartile', color: '#10B981', position: 87.5, tvpiRange: '2.0x+' },
-  'upper-mid': { label: 'Upper Mid', color: '#818CF8', position: 62.5, tvpiRange: '1.5–2.0x' },
-  'lower-mid': { label: 'Lower Mid', color: '#F59E0B', position: 37.5, tvpiRange: '1.2–1.5x' },
-  'bottom': { label: 'Bottom Quartile', color: '#EF4444', position: 12.5, tvpiRange: '<1.2x' },
+  'top': { label: 'Top Quartile', color: '#1fa971', position: 87.5, tvpiRange: '2.0x+' },
+  'upper-mid': { label: 'Upper Mid', color: '#d9be7a', position: 62.5, tvpiRange: '1.5–2.0x' },
+  'lower-mid': { label: 'Lower Mid', color: '#e8913a', position: 37.5, tvpiRange: '1.2–1.5x' },
+  'bottom': { label: 'Bottom Quartile', color: '#e0524f', position: 12.5, tvpiRange: '<1.2x' },
 };
 
 export function QuartileScale() {
@@ -16,11 +16,11 @@ export function QuartileScale() {
   return (
     <div
       className="rounded-xl p-5"
-      style={{ background: '#111827', border: '1px solid #374151' }}
+      style={{ background: '#141519', border: '1px solid #2b2d34' }}
     >
       <div className="mb-5">
-        <h3 className="text-sm font-semibold text-[#F9FAFB]">Quartile Ranking</h3>
-        <p className="text-xs text-[#6B7280] mt-0.5">Based on TVPI vs industry benchmarks</p>
+        <h3 className="text-sm font-semibold text-[#ece9e2]">Quartile Ranking</h3>
+        <p className="text-xs text-[#7d808a] mt-0.5">Based on TVPI vs industry benchmarks</p>
       </div>
 
       {/* Scale bar */}
@@ -29,7 +29,7 @@ export function QuartileScale() {
         <div
           className="h-6 rounded-full w-full"
           style={{
-            background: 'linear-gradient(to right, #EF4444, #F59E0B, #818CF8, #10B981)',
+            background: 'linear-gradient(to right, #e0524f, #e8913a, #d9be7a, #1fa971)',
           }}
         />
 
@@ -64,21 +64,21 @@ export function QuartileScale() {
 
         {/* Labels below */}
         <div className="flex justify-between mt-3 text-[10px]">
-          <div className="text-center" style={{ width: '25%', color: '#EF4444' }}>
+          <div className="text-center" style={{ width: '25%', color: '#e0524f' }}>
             <div className="font-semibold">Bottom</div>
-            <div className="text-[#6B7280]">&lt;1.2x</div>
+            <div className="text-[#7d808a]">&lt;1.2x</div>
           </div>
-          <div className="text-center" style={{ width: '25%', color: '#F59E0B' }}>
+          <div className="text-center" style={{ width: '25%', color: '#e8913a' }}>
             <div className="font-semibold">Lower Mid</div>
-            <div className="text-[#6B7280]">1.2–1.5x</div>
+            <div className="text-[#7d808a]">1.2–1.5x</div>
           </div>
-          <div className="text-center" style={{ width: '25%', color: '#818CF8' }}>
+          <div className="text-center" style={{ width: '25%', color: '#d9be7a' }}>
             <div className="font-semibold">Upper Mid</div>
-            <div className="text-[#6B7280]">1.5–2.0x</div>
+            <div className="text-[#7d808a]">1.5–2.0x</div>
           </div>
-          <div className="text-center" style={{ width: '25%', color: '#10B981' }}>
+          <div className="text-center" style={{ width: '25%', color: '#1fa971' }}>
             <div className="font-semibold">Top</div>
-            <div className="text-[#6B7280]">2.0x+</div>
+            <div className="text-[#7d808a]">2.0x+</div>
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function QuartileScale() {
         >
           {config.label}
         </div>
-        <div className="text-sm text-[#9CA3AF]">
+        <div className="text-sm text-[#a6a8b0]">
           TVPI: {performance.tvpi.toFixed(2)}x · Range: {config.tvpiRange}
         </div>
       </div>

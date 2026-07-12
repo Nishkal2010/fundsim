@@ -5,10 +5,10 @@ import { formatCurrency } from "../utils/decaUtils";
 import type { FinancialAssumptions } from "../types/decaTypes";
 
 const inputBase: React.CSSProperties = {
-  background: "#111827",
-  border: "1px solid #374151",
+  background: "#141519",
+  border: "1px solid #2b2d34",
   borderRadius: "0.45rem",
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontSize: "0.875rem",
   padding: "0.5rem 0.75rem",
   width: "100%",
@@ -21,15 +21,15 @@ const labelSm: React.CSSProperties = {
   display: "block",
   fontSize: "0.72rem",
   fontWeight: 600,
-  color: "#9ca3af",
+  color: "#a6a8b0",
   marginBottom: "0.3rem",
   textTransform: "uppercase",
   letterSpacing: "0.06em",
 };
 
 const panelStyle: React.CSSProperties = {
-  background: "#111827",
-  border: "1px solid #1f2937",
+  background: "#141519",
+  border: "1px solid #1b1d22",
   borderRadius: "0.75rem",
   padding: "1.5rem",
 };
@@ -37,12 +37,12 @@ const panelStyle: React.CSSProperties = {
 const sectionHeadingStyle: React.CSSProperties = {
   fontSize: "0.8rem",
   fontWeight: 700,
-  color: "#60a5fa",
+  color: "#7fa8de",
   textTransform: "uppercase",
   letterSpacing: "0.08em",
   marginBottom: "1rem",
   paddingBottom: "0.5rem",
-  borderBottom: "1px solid #1f2937",
+  borderBottom: "1px solid #1b1d22",
 };
 
 interface NumberFieldProps {
@@ -83,7 +83,7 @@ function NumberField({
             style={{
               position: "absolute",
               left: "0.625rem",
-              color: "#6b7280",
+              color: "#7d808a",
               fontSize: "0.85rem",
               pointerEvents: "none",
             }}
@@ -103,7 +103,7 @@ function NumberField({
             ...inputBase,
             paddingLeft: prefix ? "1.5rem" : (inputBase.padding as string),
             paddingRight: suffix ? "2.5rem" : (inputBase.padding as string),
-            borderColor: focused === focusKey ? "#2563eb" : "#374151",
+            borderColor: focused === focusKey ? "#3e6dc4" : "#2b2d34",
             boxShadow:
               focused === focusKey ? "0 0 0 3px rgba(37,99,235,0.12)" : "none",
           }}
@@ -113,7 +113,7 @@ function NumberField({
             style={{
               position: "absolute",
               right: "0.625rem",
-              color: "#6b7280",
+              color: "#7d808a",
               fontSize: "0.8rem",
               pointerEvents: "none",
             }}
@@ -127,7 +127,7 @@ function NumberField({
           style={{
             margin: "0.25rem 0 0",
             fontSize: "0.7rem",
-            color: "#6b7280",
+            color: "#7d808a",
           }}
         >
           {note}
@@ -166,7 +166,7 @@ function SelectField({
         onBlur={() => setFocused(null)}
         style={{
           ...inputBase,
-          borderColor: focused === focusKey ? "#2563eb" : "#374151",
+          borderColor: focused === focusKey ? "#3e6dc4" : "#2b2d34",
           boxShadow:
             focused === focusKey ? "0 0 0 3px rgba(37,99,235,0.12)" : "none",
         }}
@@ -212,7 +212,7 @@ function TextField({
         placeholder={placeholder}
         style={{
           ...inputBase,
-          borderColor: focused === focusKey ? "#2563eb" : "#374151",
+          borderColor: focused === focusKey ? "#3e6dc4" : "#2b2d34",
           boxShadow:
             focused === focusKey ? "0 0 0 3px rgba(37,99,235,0.12)" : "none",
         }}
@@ -242,9 +242,9 @@ const STATUS_ICON: Record<AssumptionStatus, string> = {
 };
 
 const STATUS_COLOR: Record<AssumptionStatus, string> = {
-  sourced: "#34d399",
-  estimated: "#fbbf24",
-  unsourced: "#f87171",
+  sourced: "#4bcb98",
+  estimated: "#e6b84e",
+  unsourced: "#ec7e7b",
 };
 
 export function Step2_Assumptions() {
@@ -328,13 +328,13 @@ export function Step2_Assumptions() {
           style={{
             fontSize: "1.5rem",
             fontWeight: 700,
-            color: "#f9fafb",
+            color: "#ece9e2",
             margin: "0 0 0.375rem",
           }}
         >
           Financial Assumptions
         </h2>
-        <p style={{ color: "#6b7280", fontSize: "0.875rem", margin: 0 }}>
+        <p style={{ color: "#7d808a", fontSize: "0.875rem", margin: 0 }}>
           All projections derive from these assumptions. Cite your sources —
           judges score sourcing quality.
         </p>
@@ -594,12 +594,12 @@ export function Step2_Assumptions() {
                 <label style={labelSm}>Equity Portion ($)</label>
                 <div
                   style={{
-                    background: "#0a0f1e",
-                    border: "1px solid #1f2937",
+                    background: "#0c0d10",
+                    border: "1px solid #1b1d22",
                     borderRadius: "0.45rem",
                     padding: "0.5rem 0.75rem",
                     fontFamily: "monospace",
-                    color: "#60a5fa",
+                    color: "#7fa8de",
                     fontSize: "0.875rem",
                   }}
                 >
@@ -609,7 +609,7 @@ export function Step2_Assumptions() {
                   style={{
                     margin: "0.25rem 0 0",
                     fontSize: "0.7rem",
-                    color: "#6b7280",
+                    color: "#7d808a",
                   }}
                 >
                   = Total Capital − Debt Portion
@@ -699,12 +699,12 @@ export function Step2_Assumptions() {
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "0.5rem 0.625rem",
-                    background: "#0a0f1e",
+                    background: "#0c0d10",
                     borderRadius: "0.4rem",
-                    border: "1px solid #1f2937",
+                    border: "1px solid #1b1d22",
                   }}
                 >
-                  <span style={{ fontSize: "0.78rem", color: "#9ca3af" }}>
+                  <span style={{ fontSize: "0.78rem", color: "#a6a8b0" }}>
                     {row.label}
                   </span>
                   <span
@@ -778,11 +778,11 @@ export function Step2_Assumptions() {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  color: "#9ca3af",
+                  color: "#a6a8b0",
                 }}
               >
                 <span>Revenue</span>
-                <span style={{ color: "#f9fafb" }}>
+                <span style={{ color: "#ece9e2" }}>
                   {formatCurrency(m1Revenue)}
                 </span>
               </div>
@@ -790,11 +790,11 @@ export function Step2_Assumptions() {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  color: "#9ca3af",
+                  color: "#a6a8b0",
                 }}
               >
                 <span>− COGS ({a.cogsPercent}%)</span>
-                <span style={{ color: "#f87171" }}>
+                <span style={{ color: "#ec7e7b" }}>
                   ({formatCurrency(m1Cogs)})
                 </span>
               </div>
@@ -802,10 +802,10 @@ export function Step2_Assumptions() {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  borderTop: "1px solid #1f2937",
+                  borderTop: "1px solid #1b1d22",
                   paddingTop: "0.5rem",
                   fontWeight: 700,
-                  color: m1GrossProfit >= 0 ? "#34d399" : "#f87171",
+                  color: m1GrossProfit >= 0 ? "#4bcb98" : "#ec7e7b",
                 }}
               >
                 <span>Gross Profit</span>
@@ -815,7 +815,7 @@ export function Step2_Assumptions() {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  color: "#6b7280",
+                  color: "#7d808a",
                   fontSize: "0.75rem",
                 }}
               >

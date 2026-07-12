@@ -36,7 +36,7 @@ export function Step0_EventSelector() {
         >
           <span
             style={{
-              color: "#60a5fa",
+              color: "#7fa8de",
               fontSize: "0.75rem",
               fontWeight: 600,
               letterSpacing: "0.08em",
@@ -50,7 +50,7 @@ export function Step0_EventSelector() {
           style={{
             fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
             fontWeight: 800,
-            color: "#f9fafb",
+            color: "#ece9e2",
             margin: "0 0 0.75rem",
             letterSpacing: "-0.02em",
           }}
@@ -59,7 +59,7 @@ export function Step0_EventSelector() {
         </h1>
         <p
           style={{
-            color: "#9ca3af",
+            color: "#a6a8b0",
             fontSize: "1rem",
             maxWidth: 560,
             margin: "0 auto",
@@ -81,7 +81,7 @@ export function Step0_EventSelector() {
         {events.map((evt, idx) => {
           const isSelected = state.eventCode === evt.code;
           const isWritten = evt.format === "written";
-          const accentColor = isWritten ? "#2563eb" : "#d4af37";
+          const accentColor = isWritten ? "#3e6dc4" : "#c6a14b";
           const accentBg = isWritten
             ? "rgba(37,99,235,0.10)"
             : "rgba(212,175,55,0.08)";
@@ -89,8 +89,8 @@ export function Step0_EventSelector() {
             ? "rgba(37,99,235,0.35)"
             : "rgba(212,175,55,0.35)";
           const accentGlow = isWritten
-            ? "0 0 0 2px #2563eb, 0 0 24px rgba(37,99,235,0.25)"
-            : "0 0 0 2px #d4af37, 0 0 24px rgba(212,175,55,0.20)";
+            ? "0 0 0 2px #3e6dc4, 0 0 24px rgba(37,99,235,0.25)"
+            : "0 0 0 2px #c6a14b, 0 0 24px rgba(212,175,55,0.20)";
 
           return (
             <motion.div
@@ -106,10 +106,10 @@ export function Step0_EventSelector() {
                   ? isWritten
                     ? "rgba(37,99,235,0.10)"
                     : "rgba(212,175,55,0.08)"
-                  : "#111827",
+                  : "#141519",
                 border: isSelected
                   ? `2px solid ${accentColor}`
-                  : "2px solid #1f2937",
+                  : "2px solid #1b1d22",
                 borderRadius: "0.875rem",
                 padding: "1.5rem",
                 cursor: "pointer",
@@ -180,7 +180,7 @@ export function Step0_EventSelector() {
                   style={{
                     fontSize: "0.7rem",
                     fontWeight: 600,
-                    color: isWritten ? "#60a5fa" : "#d4af37",
+                    color: isWritten ? "#7fa8de" : "#c6a14b",
                     background: isWritten
                       ? "rgba(96,165,250,0.08)"
                       : "rgba(212,175,55,0.08)",
@@ -200,7 +200,7 @@ export function Step0_EventSelector() {
                 style={{
                   fontSize: "1rem",
                   fontWeight: 700,
-                  color: "#f9fafb",
+                  color: "#ece9e2",
                   margin: "0 0 0.5rem",
                   lineHeight: 1.3,
                   paddingRight: isSelected ? "1.75rem" : 0,
@@ -213,7 +213,7 @@ export function Step0_EventSelector() {
               <p
                 style={{
                   fontSize: "0.82rem",
-                  color: "#9ca3af",
+                  color: "#a6a8b0",
                   margin: "0 0 1rem",
                   lineHeight: 1.55,
                 }}
@@ -227,14 +227,14 @@ export function Step0_EventSelector() {
                   display: "flex",
                   gap: "0.75rem",
                   paddingTop: "0.875rem",
-                  borderTop: "1px solid #1f2937",
+                  borderTop: "1px solid #1b1d22",
                 }}
               >
                 <div style={{ flex: 1 }}>
                   <div
                     style={{
                       fontSize: "0.68rem",
-                      color: "#6b7280",
+                      color: "#7d808a",
                       textTransform: "uppercase",
                       letterSpacing: "0.07em",
                       marginBottom: "0.2rem",
@@ -258,7 +258,7 @@ export function Step0_EventSelector() {
                     <div
                       style={{
                         fontSize: "0.68rem",
-                        color: "#6b7280",
+                        color: "#7d808a",
                         textTransform: "uppercase",
                         letterSpacing: "0.07em",
                         marginBottom: "0.2rem",
@@ -271,7 +271,7 @@ export function Step0_EventSelector() {
                         fontFamily: "monospace",
                         fontSize: "1.1rem",
                         fontWeight: 700,
-                        color: "#9ca3af",
+                        color: "#a6a8b0",
                       }}
                     >
                       {evt.financialPointsPresentation}
@@ -282,7 +282,7 @@ export function Step0_EventSelector() {
                   <div
                     style={{
                       fontSize: "0.68rem",
-                      color: "#6b7280",
+                      color: "#7d808a",
                       textTransform: "uppercase",
                       letterSpacing: "0.07em",
                       marginBottom: "0.2rem",
@@ -295,7 +295,7 @@ export function Step0_EventSelector() {
                       fontFamily: "monospace",
                       fontSize: "1.1rem",
                       fontWeight: 700,
-                      color: "#9ca3af",
+                      color: "#a6a8b0",
                     }}
                   >
                     {evt.pageLimit}
@@ -314,7 +314,7 @@ export function Step0_EventSelector() {
         transition={{ delay: 0.6 }}
         style={{
           textAlign: "center",
-          color: "#6b7280",
+          color: "#7d808a",
           fontSize: "0.82rem",
           marginTop: "2rem",
         }}

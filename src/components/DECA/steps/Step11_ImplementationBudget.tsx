@@ -21,15 +21,15 @@ import {
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
 const PANEL: React.CSSProperties = {
-  background: "#111827",
+  background: "#141519",
   borderRadius: 12,
-  border: "1px solid #1f2937",
+  border: "1px solid #1b1d22",
   padding: "24px",
   marginBottom: 24,
 };
 
 const LABEL: React.CSSProperties = {
-  color: "#9ca3af",
+  color: "#a6a8b0",
   fontSize: 12,
   fontWeight: 600,
   letterSpacing: "0.08em",
@@ -38,29 +38,29 @@ const LABEL: React.CSSProperties = {
 };
 
 const TH: React.CSSProperties = {
-  background: "#1f2937",
-  color: "#9ca3af",
+  background: "#1b1d22",
+  color: "#a6a8b0",
   fontSize: 11,
   fontWeight: 700,
   letterSpacing: "0.07em",
   textTransform: "uppercase",
   padding: "10px 10px",
   textAlign: "left",
-  borderBottom: "1px solid #374151",
+  borderBottom: "1px solid #2b2d34",
   whiteSpace: "nowrap",
 };
 
 const TD: React.CSSProperties = {
   padding: "8px 10px",
-  borderBottom: "1px solid #1f2937",
+  borderBottom: "1px solid #1b1d22",
   verticalAlign: "middle",
 };
 
 const INPUT: React.CSSProperties = {
-  background: "#0a0f1e",
-  border: "1px solid #374151",
+  background: "#0c0d10",
+  border: "1px solid #2b2d34",
   borderRadius: 6,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontSize: 13,
   padding: "6px 10px",
   width: "100%",
@@ -263,7 +263,7 @@ export function Step11_ImplementationBudget() {
   const paybackMonths =
     monthlyBenefit > 0 ? totalYear1 / monthlyBenefit : Infinity;
 
-  const roiColor = roi > 100 ? "#10b981" : roi >= 0 ? "#f59e0b" : "#ef4444";
+  const roiColor = roi > 100 ? "#1fa971" : roi >= 0 ? "#e8913a" : "#e0524f";
 
   // ── Row mutators ────────────────────────────────────────────────────────────
 
@@ -296,7 +296,7 @@ export function Step11_ImplementationBudget() {
   }
 
   return (
-    <div style={{ color: "#f9fafb" }}>
+    <div style={{ color: "#ece9e2" }}>
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
         <h2
@@ -304,7 +304,7 @@ export function Step11_ImplementationBudget() {
             margin: 0,
             fontSize: 22,
             fontWeight: 800,
-            color: "#f9fafb",
+            color: "#ece9e2",
             marginBottom: 8,
           }}
         >
@@ -321,8 +321,8 @@ export function Step11_ImplementationBudget() {
             gap: 10,
           }}
         >
-          <span style={{ color: "#f59e0b", fontSize: 16 }}>⚠</span>
-          <span style={{ color: "#fcd34d", fontSize: 13 }}>
+          <span style={{ color: "#e8913a", fontSize: 16 }}>⚠</span>
+          <span style={{ color: "#eec96a", fontSize: 13 }}>
             This section is specific to <strong>BOR/FOR</strong> events.
             Business Operations Research and Finance Operations Research require
             an itemized implementation budget with ROI analysis.
@@ -352,9 +352,9 @@ export function Step11_ImplementationBudget() {
               }
               style={{
                 background: "transparent",
-                border: "1px solid #374151",
+                border: "1px solid #2b2d34",
                 borderRadius: 7,
-                color: "#9ca3af",
+                color: "#a6a8b0",
                 fontSize: 12,
                 fontWeight: 600,
                 padding: "6px 14px",
@@ -364,12 +364,12 @@ export function Step11_ImplementationBudget() {
                 gap: 6,
               }}
               onMouseOver={(e) => {
-                e.currentTarget.style.borderColor = "#2563eb";
-                e.currentTarget.style.color = "#60a5fa";
+                e.currentTarget.style.borderColor = "#3e6dc4";
+                e.currentTarget.style.color = "#7fa8de";
               }}
               onMouseOut={(e) => {
-                e.currentTarget.style.borderColor = "#374151";
-                e.currentTarget.style.color = "#9ca3af";
+                e.currentTarget.style.borderColor = "#2b2d34";
+                e.currentTarget.style.color = "#a6a8b0";
               }}
             >
               ↓ Export CSV
@@ -377,7 +377,7 @@ export function Step11_ImplementationBudget() {
             <button
               onClick={addRow}
               style={{
-                background: "#2563eb",
+                background: "#3e6dc4",
                 border: "none",
                 borderRadius: 7,
                 color: "#fff",
@@ -387,9 +387,9 @@ export function Step11_ImplementationBudget() {
                 cursor: "pointer",
               }}
               onMouseOver={(e) =>
-                (e.currentTarget.style.background = "#1d4ed8")
+                (e.currentTarget.style.background = "#2f57a8")
               }
-              onMouseOut={(e) => (e.currentTarget.style.background = "#2563eb")}
+              onMouseOut={(e) => (e.currentTarget.style.background = "#3e6dc4")}
             >
               + Add Row
             </button>
@@ -428,10 +428,10 @@ export function Step11_ImplementationBudget() {
                         updateRow(row.id, { activity: e.target.value })
                       }
                       onFocus={(e) =>
-                        (e.currentTarget.style.borderColor = "#2563eb")
+                        (e.currentTarget.style.borderColor = "#3e6dc4")
                       }
                       onBlur={(e) =>
-                        (e.currentTarget.style.borderColor = "#374151")
+                        (e.currentTarget.style.borderColor = "#2b2d34")
                       }
                     />
                   </td>
@@ -463,10 +463,10 @@ export function Step11_ImplementationBudget() {
                         })
                       }
                       onFocus={(e) =>
-                        (e.currentTarget.style.borderColor = "#2563eb")
+                        (e.currentTarget.style.borderColor = "#3e6dc4")
                       }
                       onBlur={(e) =>
-                        (e.currentTarget.style.borderColor = "#374151")
+                        (e.currentTarget.style.borderColor = "#2b2d34")
                       }
                     />
                   </td>
@@ -483,10 +483,10 @@ export function Step11_ImplementationBudget() {
                         })
                       }
                       onFocus={(e) =>
-                        (e.currentTarget.style.borderColor = "#2563eb")
+                        (e.currentTarget.style.borderColor = "#3e6dc4")
                       }
                       onBlur={(e) =>
-                        (e.currentTarget.style.borderColor = "#374151")
+                        (e.currentTarget.style.borderColor = "#2b2d34")
                       }
                     />
                   </td>
@@ -495,7 +495,7 @@ export function Step11_ImplementationBudget() {
                       style={{
                         fontFamily: "'Courier New', monospace",
                         fontSize: 13,
-                        color: "#f9fafb",
+                        color: "#ece9e2",
                         fontWeight: 600,
                       }}
                     >
@@ -511,10 +511,10 @@ export function Step11_ImplementationBudget() {
                         updateRow(row.id, { notes: e.target.value })
                       }
                       onFocus={(e) =>
-                        (e.currentTarget.style.borderColor = "#2563eb")
+                        (e.currentTarget.style.borderColor = "#3e6dc4")
                       }
                       onBlur={(e) =>
-                        (e.currentTarget.style.borderColor = "#374151")
+                        (e.currentTarget.style.borderColor = "#2b2d34")
                       }
                     />
                   </td>
@@ -524,7 +524,7 @@ export function Step11_ImplementationBudget() {
                       style={{
                         background: "transparent",
                         border: "none",
-                        color: "#6b7280",
+                        color: "#7d808a",
                         cursor: "pointer",
                         fontSize: 16,
                         padding: "2px 6px",
@@ -532,10 +532,10 @@ export function Step11_ImplementationBudget() {
                         lineHeight: 1,
                       }}
                       onMouseOver={(e) =>
-                        (e.currentTarget.style.color = "#ef4444")
+                        (e.currentTarget.style.color = "#e0524f")
                       }
                       onMouseOut={(e) =>
-                        (e.currentTarget.style.color = "#6b7280")
+                        (e.currentTarget.style.color = "#7d808a")
                       }
                       title="Delete row"
                     >
@@ -551,7 +551,7 @@ export function Step11_ImplementationBudget() {
                     style={{
                       ...TD,
                       textAlign: "center",
-                      color: "#6b7280",
+                      color: "#7d808a",
                       padding: "24px",
                       borderBottom: "none",
                     }}
@@ -562,14 +562,14 @@ export function Step11_ImplementationBudget() {
               )}
               {/* Totals row */}
               {rows.length > 0 && (
-                <tr style={{ background: "#1f2937" }}>
+                <tr style={{ background: "#1b1d22" }}>
                   <td
                     colSpan={2}
                     style={{
                       ...TD,
-                      borderTop: "2px solid #374151",
+                      borderTop: "2px solid #2b2d34",
                       borderBottom: "none",
-                      color: "#f9fafb",
+                      color: "#ece9e2",
                       fontWeight: 700,
                       fontSize: 13,
                     }}
@@ -579,13 +579,13 @@ export function Step11_ImplementationBudget() {
                   <td
                     style={{
                       ...TD,
-                      borderTop: "2px solid #374151",
+                      borderTop: "2px solid #2b2d34",
                       borderBottom: "none",
                       textAlign: "right",
                       fontFamily: "'Courier New', monospace",
                       fontSize: 13,
                       fontWeight: 700,
-                      color: "#f9fafb",
+                      color: "#ece9e2",
                     }}
                   >
                     {formatCurrency(totalOneTime)}
@@ -593,13 +593,13 @@ export function Step11_ImplementationBudget() {
                   <td
                     style={{
                       ...TD,
-                      borderTop: "2px solid #374151",
+                      borderTop: "2px solid #2b2d34",
                       borderBottom: "none",
                       textAlign: "right",
                       fontFamily: "'Courier New', monospace",
                       fontSize: 13,
                       fontWeight: 700,
-                      color: "#f9fafb",
+                      color: "#ece9e2",
                     }}
                   >
                     {formatCurrency(totalMonthly)}
@@ -607,13 +607,13 @@ export function Step11_ImplementationBudget() {
                   <td
                     style={{
                       ...TD,
-                      borderTop: "2px solid #374151",
+                      borderTop: "2px solid #2b2d34",
                       borderBottom: "none",
                       textAlign: "right",
                       fontFamily: "'Courier New', monospace",
                       fontSize: 13,
                       fontWeight: 800,
-                      color: "#60a5fa",
+                      color: "#7fa8de",
                     }}
                   >
                     {formatCurrency(totalYear1)}
@@ -622,7 +622,7 @@ export function Step11_ImplementationBudget() {
                     colSpan={2}
                     style={{
                       ...TD,
-                      borderTop: "2px solid #374151",
+                      borderTop: "2px solid #2b2d34",
                       borderBottom: "none",
                     }}
                   />
@@ -664,10 +664,10 @@ export function Step11_ImplementationBudget() {
                   })
                 }
                 style={{ ...INPUT, fontSize: 15 }}
-                onFocus={(e) => (e.currentTarget.style.borderColor = "#2563eb")}
-                onBlur={(e) => (e.currentTarget.style.borderColor = "#374151")}
+                onFocus={(e) => (e.currentTarget.style.borderColor = "#3e6dc4")}
+                onBlur={(e) => (e.currentTarget.style.borderColor = "#2b2d34")}
               />
-              <div style={{ color: "#6b7280", fontSize: 11, marginTop: 4 }}>
+              <div style={{ color: "#7d808a", fontSize: 11, marginTop: 4 }}>
                 Annual benefit expected from this initiative
               </div>
             </div>
@@ -678,9 +678,9 @@ export function Step11_ImplementationBudget() {
               <div
                 style={{
                   ...INPUT,
-                  color: "#60a5fa",
-                  background: "#1f2937",
-                  border: "1px solid #374151",
+                  color: "#7fa8de",
+                  background: "#1b1d22",
+                  border: "1px solid #2b2d34",
                   display: "flex",
                   alignItems: "center",
                   fontWeight: 700,
@@ -689,7 +689,7 @@ export function Step11_ImplementationBudget() {
               >
                 {formatCurrency(totalYear1)}
               </div>
-              <div style={{ color: "#6b7280", fontSize: 11, marginTop: 4 }}>
+              <div style={{ color: "#7d808a", fontSize: 11, marginTop: 4 }}>
                 Calculated from budget table above
               </div>
             </div>
@@ -706,7 +706,7 @@ export function Step11_ImplementationBudget() {
           >
             <div
               style={{
-                background: "#0a0f1e",
+                background: "#0c0d10",
                 border: `2px solid ${roiColor}`,
                 borderRadius: 12,
                 padding: "20px 24px",
@@ -715,7 +715,7 @@ export function Step11_ImplementationBudget() {
             >
               <div
                 style={{
-                  color: "#9ca3af",
+                  color: "#a6a8b0",
                   fontSize: 12,
                   fontWeight: 600,
                   letterSpacing: "0.08em",
@@ -739,7 +739,7 @@ export function Step11_ImplementationBudget() {
                   ? `${roi >= 0 ? "+" : ""}${roi.toFixed(1)}%`
                   : "N/A"}
               </div>
-              <div style={{ color: "#6b7280", fontSize: 12 }}>
+              <div style={{ color: "#7d808a", fontSize: 12 }}>
                 {roi > 100
                   ? "Excellent return — exceeds 100%"
                   : roi >= 0
@@ -750,7 +750,7 @@ export function Step11_ImplementationBudget() {
 
             <div
               style={{
-                background: "#1f2937",
+                background: "#1b1d22",
                 borderRadius: 10,
                 padding: "14px 20px",
                 display: "flex",
@@ -761,7 +761,7 @@ export function Step11_ImplementationBudget() {
               <div>
                 <div
                   style={{
-                    color: "#6b7280",
+                    color: "#7d808a",
                     fontSize: 11,
                     textTransform: "uppercase",
                     letterSpacing: "0.07em",
@@ -771,7 +771,7 @@ export function Step11_ImplementationBudget() {
                 </div>
                 <div
                   style={{
-                    color: "#f9fafb",
+                    color: "#ece9e2",
                     fontFamily: "'Courier New', monospace",
                     fontSize: 18,
                     fontWeight: 700,
@@ -812,8 +812,8 @@ export function Step11_ImplementationBudget() {
               resize: "vertical",
               fontSize: 14,
             }}
-            onFocus={(e) => (e.currentTarget.style.borderColor = "#2563eb")}
-            onBlur={(e) => (e.currentTarget.style.borderColor = "#374151")}
+            onFocus={(e) => (e.currentTarget.style.borderColor = "#3e6dc4")}
+            onBlur={(e) => (e.currentTarget.style.borderColor = "#2b2d34")}
           />
         </div>
       </div>
@@ -821,8 +821,8 @@ export function Step11_ImplementationBudget() {
       {/* ROI Color Key */}
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1f2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 10,
           padding: "14px 20px",
         }}
@@ -835,17 +835,17 @@ export function Step11_ImplementationBudget() {
             {
               label: "ROI > 100%",
               desc: "Exceptional — strong justification for initiative",
-              color: "#10b981",
+              color: "#1fa971",
             },
             {
               label: "ROI 0–100%",
               desc: "Acceptable — positive but modest return",
-              color: "#f59e0b",
+              color: "#e8913a",
             },
             {
               label: "ROI < 0%",
               desc: "Negative — costs exceed projected benefit",
-              color: "#ef4444",
+              color: "#e0524f",
             },
           ].map((item) => (
             <div
@@ -867,7 +867,7 @@ export function Step11_ImplementationBudget() {
                 >
                   {item.label}
                 </span>
-                <span style={{ color: "#6b7280", fontSize: 12, marginLeft: 6 }}>
+                <span style={{ color: "#7d808a", fontSize: 12, marginLeft: 6 }}>
                   {item.desc}
                 </span>
               </div>

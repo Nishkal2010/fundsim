@@ -96,31 +96,31 @@ export function DECAWizard({ onBackToLanding }: Props) {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#0A0F1C" }}
+      style={{ background: "#0c0d10" }}
     >
       {/* ── Top bar — matches main site Header style ── */}
       <div
         className="sticky top-0 z-50 px-6 py-3 flex items-center justify-between gap-4"
         style={{
-          background: "#111827",
-          borderBottom: "1px solid #374151",
+          background: "#141519",
+          borderBottom: "1px solid #2b2d34",
         }}
       >
         {/* Left: brand breadcrumb */}
         <div className="flex items-center gap-2 shrink-0">
           <span
             className="font-serif leading-none tracking-tight"
-            style={{ fontSize: "18px", color: "#F9FAFB" }}
+            style={{ fontSize: "18px", color: "#ece9e2" }}
           >
             FundSim
           </span>
-          <span style={{ color: "#4B5563", fontSize: "14px" }}>/</span>
+          <span style={{ color: "#3a3d45", fontSize: "14px" }}>/</span>
           <span
             className="text-xs font-bold tracking-widest px-2 py-1 rounded"
             style={{
-              background: "rgba(99,102,241,0.15)",
-              color: "#818CF8",
-              border: "1px solid rgba(99,102,241,0.3)",
+              background: "rgba(198, 161, 75,0.15)",
+              color: "#d9be7a",
+              border: "1px solid rgba(198, 161, 75,0.3)",
               fontFamily: "monospace",
             }}
           >
@@ -131,7 +131,7 @@ export function DECAWizard({ onBackToLanding }: Props) {
               className="text-xs px-2 py-1 rounded font-bold"
               style={{
                 background: "rgba(212,175,55,0.1)",
-                color: "#d4af37",
+                color: "#c6a14b",
                 border: "1px solid rgba(212,175,55,0.25)",
                 fontFamily: "monospace",
               }}
@@ -144,21 +144,21 @@ export function DECAWizard({ onBackToLanding }: Props) {
         {/* Center: progress bar */}
         <div className="flex-1 max-w-lg">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs" style={{ color: "#6B7280" }}>
+            <span className="text-xs" style={{ color: "#7d808a" }}>
               Step {currentIndex + 1} of {totalSteps}
             </span>
-            <span className="text-xs" style={{ color: "#6B7280" }}>
+            <span className="text-xs" style={{ color: "#7d808a" }}>
               {Math.round(progressPct)}% complete
             </span>
           </div>
           <div
             className="h-1.5 rounded-full overflow-hidden"
-            style={{ background: "#1F2937" }}
+            style={{ background: "#1b1d22" }}
           >
             <motion.div
               className="h-full rounded-full"
               style={{
-                background: "linear-gradient(90deg, #6366F1, #818CF8)",
+                background: "linear-gradient(90deg, #c6a14b, #d9be7a)",
               }}
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.3 }}
@@ -175,7 +175,7 @@ export function DECAWizard({ onBackToLanding }: Props) {
               className="text-xs px-2 py-1 rounded-lg"
               style={{
                 background: "rgba(245,158,11,0.08)",
-                color: "#F59E0B",
+                color: "#e8913a",
                 border: "1px solid rgba(245,158,11,0.25)",
                 cursor: "pointer",
                 transition: "all 0.18s ease",
@@ -190,7 +190,7 @@ export function DECAWizard({ onBackToLanding }: Props) {
                 className="text-xs px-2 py-1 rounded-lg font-bold"
                 style={{
                   background: "rgba(245,158,11,0.15)",
-                  color: "#F59E0B",
+                  color: "#e8913a",
                   border: "1px solid rgba(245,158,11,0.4)",
                 }}
               >
@@ -203,12 +203,12 @@ export function DECAWizard({ onBackToLanding }: Props) {
                 className="text-xs px-2 py-1 rounded-lg"
                 style={{
                   background: parametersLocked
-                    ? "rgba(239,68,68,0.1)"
-                    : "rgba(16,185,129,0.08)",
-                  color: parametersLocked ? "#EF4444" : "#10B981",
+                    ? "rgba(224, 82, 79,0.1)"
+                    : "rgba(31, 169, 113,0.08)",
+                  color: parametersLocked ? "#e0524f" : "#1fa971",
                   border: parametersLocked
-                    ? "1px solid rgba(239,68,68,0.3)"
-                    : "1px solid rgba(16,185,129,0.25)",
+                    ? "1px solid rgba(224, 82, 79,0.3)"
+                    : "1px solid rgba(31, 169, 113,0.25)",
                   cursor: "pointer",
                   transition: "all 0.18s ease",
                 }}
@@ -228,8 +228,8 @@ export function DECAWizard({ onBackToLanding }: Props) {
                 className="text-xs px-2 py-1 rounded-lg"
                 style={{
                   background: "rgba(55,65,81,0.4)",
-                  color: "#6B7280",
-                  border: "1px solid #374151",
+                  color: "#7d808a",
+                  border: "1px solid #2b2d34",
                   cursor: "pointer",
                 }}
               >
@@ -242,9 +242,9 @@ export function DECAWizard({ onBackToLanding }: Props) {
             <span
               className="text-xs px-2 py-1 rounded font-bold"
               style={{
-                background: "rgba(239,68,68,0.1)",
-                color: "#EF4444",
-                border: "1px solid rgba(239,68,68,0.25)",
+                background: "rgba(224, 82, 79,0.1)",
+                color: "#e0524f",
+                border: "1px solid rgba(224, 82, 79,0.25)",
               }}
             >
               {errorCount} error{errorCount > 1 ? "s" : ""}
@@ -255,7 +255,7 @@ export function DECAWizard({ onBackToLanding }: Props) {
               className="text-xs px-2 py-1 rounded font-bold"
               style={{
                 background: "rgba(245,158,11,0.1)",
-                color: "#F59E0B",
+                color: "#e8913a",
                 border: "1px solid rgba(245,158,11,0.25)",
               }}
             >
@@ -266,9 +266,9 @@ export function DECAWizard({ onBackToLanding }: Props) {
             <span
               className="text-xs px-2 py-1 rounded font-bold"
               style={{
-                background: "rgba(16,185,129,0.1)",
-                color: "#10B981",
-                border: "1px solid rgba(16,185,129,0.25)",
+                background: "rgba(31, 169, 113,0.1)",
+                color: "#1fa971",
+                border: "1px solid rgba(31, 169, 113,0.25)",
               }}
             >
               ✓ {passedCount} checks passed
@@ -278,18 +278,18 @@ export function DECAWizard({ onBackToLanding }: Props) {
             href="#status"
             className="text-xs px-2 py-1 rounded-lg"
             style={{
-              color: "#6B7280",
+              color: "#7d808a",
               textDecoration: "none",
               border: "1px solid transparent",
               transition: "all 0.18s ease",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#9CA3AF";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#a6a8b0";
               (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                "#374151";
+                "#2b2d34";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#6B7280";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#7d808a";
               (e.currentTarget as HTMLAnchorElement).style.borderColor =
                 "transparent";
             }}
@@ -302,18 +302,18 @@ export function DECAWizard({ onBackToLanding }: Props) {
             className="text-xs px-3 py-1.5 rounded-lg"
             style={{
               background: "rgba(55,65,81,0.5)",
-              color: "#9CA3AF",
-              border: "1px solid #374151",
+              color: "#a6a8b0",
+              border: "1px solid #2b2d34",
               cursor: "pointer",
               transition: "all 0.18s ease",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.color = "#F9FAFB";
+              (e.currentTarget as HTMLButtonElement).style.color = "#ece9e2";
               (e.currentTarget as HTMLButtonElement).style.background =
-                "#374151";
+                "#2b2d34";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.color = "#9CA3AF";
+              (e.currentTarget as HTMLButtonElement).style.color = "#a6a8b0";
               (e.currentTarget as HTMLButtonElement).style.background =
                 "rgba(55,65,81,0.5)";
             }}
@@ -327,8 +327,8 @@ export function DECAWizard({ onBackToLanding }: Props) {
       <div
         className="px-6 py-2 overflow-x-auto flex items-center gap-1"
         style={{
-          borderBottom: "1px solid #374151",
-          background: "#111827",
+          borderBottom: "1px solid #2b2d34",
+          background: "#141519",
         }}
       >
         {visibleSteps.map((stepNum, idx) => {
@@ -341,15 +341,15 @@ export function DECAWizard({ onBackToLanding }: Props) {
               className="relative shrink-0 px-3 py-2 rounded text-xs font-medium transition-all"
               style={{
                 background: isActive
-                  ? "rgba(99,102,241,0.1)"
+                  ? "rgba(198, 161, 75,0.1)"
                   : isDone
-                    ? "rgba(16,185,129,0.08)"
+                    ? "rgba(31, 169, 113,0.08)"
                     : "transparent",
-                color: isActive ? "#818CF8" : isDone ? "#10B981" : "#6B7280",
+                color: isActive ? "#d9be7a" : isDone ? "#1fa971" : "#7d808a",
                 border: isActive
-                  ? "1px solid rgba(99,102,241,0.3)"
+                  ? "1px solid rgba(198, 161, 75,0.3)"
                   : isDone
-                    ? "1px solid rgba(16,185,129,0.2)"
+                    ? "1px solid rgba(31, 169, 113,0.2)"
                     : "1px solid transparent",
                 cursor: "pointer",
               }}
@@ -361,7 +361,7 @@ export function DECAWizard({ onBackToLanding }: Props) {
                   layoutId="deca-step-indicator"
                   className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
                   style={{
-                    background: "linear-gradient(90deg, #6366F1, #818CF8)",
+                    background: "linear-gradient(90deg, #c6a14b, #d9be7a)",
                   }}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
@@ -376,12 +376,12 @@ export function DECAWizard({ onBackToLanding }: Props) {
         <div
           className="mx-6 mt-4 px-4 py-3 rounded-lg text-xs"
           style={{
-            background: "rgba(99,102,241,0.06)",
-            border: "1px solid rgba(99,102,241,0.2)",
-            color: "#A5B4FC",
+            background: "rgba(198, 161, 75,0.06)",
+            border: "1px solid rgba(198, 161, 75,0.2)",
+            color: "#e4ce97",
           }}
         >
-          <span className="font-bold" style={{ color: "#818CF8" }}>
+          <span className="font-bold" style={{ color: "#d9be7a" }}>
             {eventCfg.code} Rubric:{" "}
           </span>
           {eventCfg.rubricNotes}
@@ -415,11 +415,11 @@ export function DECAWizard({ onBackToLanding }: Props) {
         >
           <p
             className="text-xs font-semibold mb-2"
-            style={{ color: "#F59E0B" }}
+            style={{ color: "#e8913a" }}
           >
             Assignment Mode — Written Assumption Defense Required
           </p>
-          <p className="text-xs mb-2" style={{ color: "#9CA3AF" }}>
+          <p className="text-xs mb-2" style={{ color: "#a6a8b0" }}>
             Before generating your print, explain in 2–3 sentences why your key
             assumptions (revenue growth, COGS %, loan terms) are realistic for
             your specific business. Judges ask this in the oral round.
@@ -431,11 +431,11 @@ export function DECAWizard({ onBackToLanding }: Props) {
             rows={3}
             style={{
               width: "100%",
-              background: "#111827",
-              border: `1px solid ${defenseText.trim().length >= 80 ? "rgba(16,185,129,0.4)" : "rgba(245,158,11,0.3)"}`,
+              background: "#141519",
+              border: `1px solid ${defenseText.trim().length >= 80 ? "rgba(31, 169, 113,0.4)" : "rgba(245,158,11,0.3)"}`,
               borderRadius: "8px",
               padding: "10px 12px",
-              color: "#D1D5DB",
+              color: "#cfd1d6",
               fontSize: "13px",
               resize: "vertical",
               outline: "none",
@@ -445,7 +445,7 @@ export function DECAWizard({ onBackToLanding }: Props) {
           <p
             className="text-xs mt-1"
             style={{
-              color: defenseText.trim().length >= 80 ? "#10B981" : "#6B7280",
+              color: defenseText.trim().length >= 80 ? "#1fa971" : "#7d808a",
             }}
           >
             {defenseText.trim().length >= 80
@@ -459,8 +459,8 @@ export function DECAWizard({ onBackToLanding }: Props) {
       <div
         className="sticky bottom-0 px-6 py-4 flex items-center justify-between"
         style={{
-          background: "#111827",
-          borderTop: "1px solid #374151",
+          background: "#141519",
+          borderTop: "1px solid #2b2d34",
         }}
       >
         <button
@@ -469,8 +469,8 @@ export function DECAWizard({ onBackToLanding }: Props) {
           className="px-6 py-2.5 rounded-lg text-sm font-medium"
           style={{
             background: canGoBack ? "rgba(55,65,81,0.6)" : "rgba(31,41,55,0.3)",
-            color: canGoBack ? "#D1D5DB" : "#4B5563",
-            border: `1px solid ${canGoBack ? "#374151" : "#1F2937"}`,
+            color: canGoBack ? "#cfd1d6" : "#3a3d45",
+            border: `1px solid ${canGoBack ? "#2b2d34" : "#1b1d22"}`,
             cursor: canGoBack ? "pointer" : "not-allowed",
             transition: "all 0.18s ease",
           }}
@@ -478,7 +478,7 @@ export function DECAWizard({ onBackToLanding }: Props) {
           ← Back
         </button>
 
-        <span className="text-xs" style={{ color: "#4B5563" }}>
+        <span className="text-xs" style={{ color: "#3a3d45" }}>
           {STEP_LABELS[currentStep] ?? `Step ${currentStep}`}
         </span>
 
@@ -496,13 +496,13 @@ export function DECAWizard({ onBackToLanding }: Props) {
                 className="px-6 py-2.5 rounded-lg text-sm font-bold"
                 style={{
                   background: defenseReady
-                    ? "linear-gradient(135deg, #6366F1, #818CF8)"
+                    ? "linear-gradient(135deg, #c6a14b, #d9be7a)"
                     : "rgba(31,41,55,0.3)",
-                  color: defenseReady ? "#fff" : "#4B5563",
+                  color: defenseReady ? "#fff" : "#3a3d45",
                   border: "none",
                   cursor: defenseReady ? "pointer" : "not-allowed",
                   boxShadow: defenseReady
-                    ? "0 0 20px rgba(99,102,241,0.3)"
+                    ? "0 0 20px rgba(198, 161, 75,0.3)"
                     : "none",
                   transition: "all 0.18s ease",
                 }}
@@ -523,12 +523,12 @@ export function DECAWizard({ onBackToLanding }: Props) {
             className="px-6 py-2.5 rounded-lg text-sm font-bold"
             style={{
               background: canGoNext
-                ? "linear-gradient(135deg, #6366F1, #818CF8)"
+                ? "linear-gradient(135deg, #c6a14b, #d9be7a)"
                 : "rgba(31,41,55,0.3)",
-              color: canGoNext ? "#fff" : "#4B5563",
+              color: canGoNext ? "#fff" : "#3a3d45",
               border: "none",
               cursor: canGoNext ? "pointer" : "not-allowed",
-              boxShadow: canGoNext ? "0 0 20px rgba(99,102,241,0.3)" : "none",
+              boxShadow: canGoNext ? "0 0 20px rgba(198, 161, 75,0.3)" : "none",
               transition: "all 0.18s ease",
             }}
           >

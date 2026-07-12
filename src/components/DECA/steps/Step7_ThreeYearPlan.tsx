@@ -15,10 +15,10 @@ import { useDECA } from "../DECAFinanceSuite";
 import { formatCurrency, formatPercentRaw } from "../utils/decaUtils";
 
 const inputStyle: React.CSSProperties = {
-  background: "#1f2937",
-  border: "1px solid #374151",
+  background: "#1b1d22",
+  border: "1px solid #2b2d34",
   borderRadius: 6,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontFamily: "monospace",
   fontSize: 13,
   padding: "6px 10px",
@@ -28,7 +28,7 @@ const inputStyle: React.CSSProperties = {
 
 const labelSt: React.CSSProperties = {
   fontSize: 12,
-  color: "#9ca3af",
+  color: "#a6a8b0",
   marginBottom: 4,
   display: "block",
 };
@@ -57,7 +57,7 @@ function InputField({
         style={inputStyle}
       />
       {hint && (
-        <div style={{ fontSize: 11, color: "#6b7280", marginTop: 3 }}>
+        <div style={{ fontSize: 11, color: "#7d808a", marginTop: 3 }}>
           {hint}
         </div>
       )}
@@ -66,7 +66,7 @@ function InputField({
 }
 
 function GrowthBadge({ pct }: { pct: number }) {
-  const color = pct >= 0 ? "#10b981" : "#ef4444";
+  const color = pct >= 0 ? "#1fa971" : "#e0524f";
   const symbol = pct >= 0 ? "▲" : "▼";
   return (
     <span
@@ -74,7 +74,7 @@ function GrowthBadge({ pct }: { pct: number }) {
         display: "inline-flex",
         alignItems: "center",
         gap: 3,
-        background: pct >= 0 ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)",
+        background: pct >= 0 ? "rgba(31, 169, 113,0.12)" : "rgba(224, 82, 79,0.12)",
         color,
         borderRadius: 4,
         padding: "2px 7px",
@@ -144,16 +144,16 @@ export function Step7_ThreeYearPlan() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      style={{ padding: "24px 0", color: "#f9fafb" }}
+      style={{ padding: "24px 0", color: "#ece9e2" }}
     >
       {/* Header */}
       <div style={{ marginBottom: 20 }}>
         <h2
-          style={{ fontSize: 22, fontWeight: 700, color: "#f9fafb", margin: 0 }}
+          style={{ fontSize: 22, fontWeight: 700, color: "#ece9e2", margin: 0 }}
         >
           Three-Year Financial Plan
         </h2>
-        <p style={{ color: "#6b7280", fontSize: 13, marginTop: 4 }}>
+        <p style={{ color: "#7d808a", fontSize: 13, marginTop: 4 }}>
           Project revenue and profitability through Year 3
         </p>
       </div>
@@ -164,8 +164,8 @@ export function Step7_ThreeYearPlan() {
         {/* Inputs */}
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #1f2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             borderRadius: 10,
             padding: "20px 22px",
           }}
@@ -174,7 +174,7 @@ export function Step7_ThreeYearPlan() {
             style={{
               fontSize: 13,
               fontWeight: 700,
-              color: "#60a5fa",
+              color: "#7fa8de",
               marginBottom: 16,
             }}
           >
@@ -185,7 +185,7 @@ export function Step7_ThreeYearPlan() {
             style={{
               fontSize: 11,
               fontWeight: 700,
-              color: "#374151",
+              color: "#2b2d34",
               letterSpacing: "0.06em",
               textTransform: "uppercase",
               marginBottom: 8,
@@ -216,7 +216,7 @@ export function Step7_ThreeYearPlan() {
             style={{
               fontSize: 11,
               fontWeight: 700,
-              color: "#374151",
+              color: "#2b2d34",
               letterSpacing: "0.06em",
               textTransform: "uppercase",
               margin: "16px 0 8px",
@@ -245,7 +245,7 @@ export function Step7_ThreeYearPlan() {
 
           <div style={{ marginTop: 20 }}>
             <label style={labelSt}>
-              Growth Narrative <span style={{ color: "#ef4444" }}>*</span>
+              Growth Narrative <span style={{ color: "#e0524f" }}>*</span>
             </label>
             <textarea
               value={plan.growthNarrative}
@@ -265,7 +265,7 @@ export function Step7_ThreeYearPlan() {
               }}
             />
             {plan.growthNarrative.trim().length === 0 && (
-              <div style={{ fontSize: 11, color: "#f59e0b", marginTop: 3 }}>
+              <div style={{ fontSize: 11, color: "#e8913a", marginTop: 3 }}>
                 Required by DECA rubric
               </div>
             )}
@@ -277,8 +277,8 @@ export function Step7_ThreeYearPlan() {
           {/* Summary Table */}
           <div
             style={{
-              background: "#111827",
-              border: "1px solid #1f2937",
+              background: "#141519",
+              border: "1px solid #1b1d22",
               borderRadius: 10,
               overflow: "hidden",
             }}
@@ -287,8 +287,8 @@ export function Step7_ThreeYearPlan() {
               <thead>
                 <tr
                   style={{
-                    background: "#0d1526",
-                    borderBottom: "2px solid #2563eb",
+                    background: "#0e1014",
+                    borderBottom: "2px solid #3e6dc4",
                   }}
                 >
                   <th
@@ -296,7 +296,7 @@ export function Step7_ThreeYearPlan() {
                       padding: "10px 16px",
                       textAlign: "left",
                       fontSize: 12,
-                      color: "#60a5fa",
+                      color: "#7fa8de",
                       fontWeight: 700,
                     }}
                   >
@@ -309,7 +309,7 @@ export function Step7_ThreeYearPlan() {
                         padding: "10px 16px",
                         textAlign: "right",
                         fontSize: 12,
-                        color: "#60a5fa",
+                        color: "#7fa8de",
                         fontWeight: 700,
                         fontFamily: "monospace",
                       }}
@@ -329,13 +329,13 @@ export function Step7_ThreeYearPlan() {
                   return (
                     <tr
                       key={row.key}
-                      style={{ borderBottom: "1px solid #1f2937" }}
+                      style={{ borderBottom: "1px solid #1b1d22" }}
                     >
                       <td
                         style={{
                           padding: "8px 16px",
                           fontSize: 13,
-                          color: "#9ca3af",
+                          color: "#a6a8b0",
                         }}
                       >
                         {row.label}
@@ -346,7 +346,7 @@ export function Step7_ThreeYearPlan() {
                           textAlign: "right",
                           fontFamily: "monospace",
                           fontSize: 13,
-                          color: "#f9fafb",
+                          color: "#ece9e2",
                         }}
                       >
                         {formatVal(v1 as number, row.format)}
@@ -357,7 +357,7 @@ export function Step7_ThreeYearPlan() {
                           textAlign: "right",
                           fontFamily: "monospace",
                           fontSize: 13,
-                          color: "#f9fafb",
+                          color: "#ece9e2",
                         }}
                       >
                         <div>{formatVal(v2 as number, row.format)}</div>
@@ -369,7 +369,7 @@ export function Step7_ThreeYearPlan() {
                           textAlign: "right",
                           fontFamily: "monospace",
                           fontSize: 13,
-                          color: "#f9fafb",
+                          color: "#ece9e2",
                         }}
                       >
                         <div>{formatVal(v3 as number, row.format)}</div>
@@ -385,8 +385,8 @@ export function Step7_ThreeYearPlan() {
           {/* Bar Chart */}
           <div
             style={{
-              background: "#111827",
-              border: "1px solid #1f2937",
+              background: "#141519",
+              border: "1px solid #1b1d22",
               borderRadius: 10,
               padding: "20px 16px 8px",
             }}
@@ -395,7 +395,7 @@ export function Step7_ThreeYearPlan() {
               style={{
                 fontSize: 14,
                 fontWeight: 600,
-                color: "#f9fafb",
+                color: "#ece9e2",
                 marginBottom: 16,
               }}
             >
@@ -407,26 +407,26 @@ export function Step7_ThreeYearPlan() {
                 margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
                 barGap={6}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1b1d22" />
                 <XAxis
                   dataKey="year"
-                  tick={{ fill: "#6b7280", fontSize: 12 }}
+                  tick={{ fill: "#7d808a", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: "#6b7280", fontSize: 11 }}
+                  tick={{ fill: "#7d808a", fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
                 />
                 <Tooltip
                   contentStyle={{
-                    background: "#111827",
-                    border: "1px solid #374151",
+                    background: "#141519",
+                    border: "1px solid #2b2d34",
                     borderRadius: 6,
                   }}
-                  labelStyle={{ color: "#9ca3af", fontSize: 12 }}
+                  labelStyle={{ color: "#a6a8b0", fontSize: 12 }}
                   formatter={(val: unknown, name: unknown) => [
                     formatCurrency(Number(val)),
                     String(name),
@@ -435,14 +435,14 @@ export function Step7_ThreeYearPlan() {
                 <Legend
                   wrapperStyle={{
                     fontSize: 12,
-                    color: "#9ca3af",
+                    color: "#a6a8b0",
                     paddingTop: 8,
                   }}
                 />
                 <Bar
                   dataKey="revenue"
                   name="Revenue"
-                  fill="#2563eb"
+                  fill="#3e6dc4"
                   radius={[3, 3, 0, 0]}
                 />
                 <Bar
@@ -453,7 +453,7 @@ export function Step7_ThreeYearPlan() {
                   {chartData.map((entry, index) => (
                     <Cell
                       key={`ni-${index}`}
-                      fill={entry.netIncome >= 0 ? "#10b981" : "#ef4444"}
+                      fill={entry.netIncome >= 0 ? "#1fa971" : "#e0524f"}
                     />
                   ))}
                 </Bar>

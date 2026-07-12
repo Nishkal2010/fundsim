@@ -11,12 +11,15 @@ import {
   Cell,
 } from "recharts";
 import { useQuantModel } from "../../hooks/useQuantModel";
+import { isFlagEnabled } from "../../lib/flags";
+import { QuantLiveBar } from "./QuantLiveBar";
 import {
   parametricVaR,
   historicalVaR,
   monteCarloVaR,
 } from "../../utils/quant/risk";
 import { makeNormalSampler, seededRand } from "../../utils/quant/stats";
+import { simpleReturns, annualizedVol } from "../../utils/quant/marketSeries";
 import {
   QuantLayout,
   Panel,
@@ -34,10 +37,27 @@ const PORTFOLIO_VALUE = 1_000_000;
 const HORIZON = 1 / 252; // 1 trading day
 
 export function RiskTab() {
-  const { inputs, setInput } = useQuantModel();
+  const { inputs, setInput, live } = useQuantModel();
+  const liveOn = isFlagEnabled("liveData");
   const mu = inputs.drift;
   const sigma = inputs.vol;
   const [confidence, setConfidence] = useState(0.95);
+
+  // Real 1-day VaR/CVaR from the ticker's actual daily return distribution —
+  // the empirical tail, with no normality assumption. Sits next to the
+  // parametric/Monte-Carlo numbers so students can see how far a fat-tailed
+  // real series departs from the Gaussian model.
+  const liveSym = liveOn ? (live?.series[0]?.symbol ?? null) : null;
+  const liveRisk = useMemo(() => {
+    const s = liveOn ? live?.series[0] : null;
+    if (!s) return null;
+    const closes = s.closes.map((c) => c.close);
+    const rets = simpleReturns(closes);
+    if (rets.length < 21) return null;
+    const v = historicalVaR(PORTFOLIO_VALUE, rets, confidence);
+    const worstDay = Math.min(...rets);
+    return { v, worstDay, annVol: annualizedVol(closes), n: rets.length };
+  }, [liveOn, live, confidence]);
 
   const param = useMemo(
     () =>
@@ -94,6 +114,9 @@ export function RiskTab() {
       subtitle="Value-at-Risk and Expected Shortfall — how much a portfolio can lose, and how badly in the tail."
       controls={
         <>
+          {liveOn && (
+            <QuantLiveBar hint="Adds the ticker's empirical 1-day VaR from its real return distribution." />
+          )}
           <NumberField
             label="Daily drift μ"
             suffix="ann."
@@ -216,6 +239,50 @@ export function RiskTab() {
           across exactly that shaded region — always deeper than VaR.
         </p>
       </Panel>
+
+      {liveRisk && (
+        <Panel
+          title={`Live data — ${liveSym} empirical tail risk`}
+          right={
+            <span className="text-xs" style={{ color: QUANT_ACCENT }}>
+              {liveRisk.n} real days
+            </span>
+          }
+        >
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <QuantStat
+              label={`Historical VaR ${fmtPct(confidence)}`}
+              value={fmtUSD(liveRisk.v.var)}
+              status="negative"
+              subtitle="real returns"
+            />
+            <QuantStat
+              label="Historical CVaR"
+              value={fmtUSD(liveRisk.v.cvar)}
+              status="negative"
+              subtitle="real tail mean"
+            />
+            <QuantStat
+              label="Worst 1-day"
+              value={fmtPct(liveRisk.worstDay)}
+              status="negative"
+              subtitle="realized"
+            />
+            <QuantStat
+              label="Realized vol"
+              value={fmtPct(liveRisk.annVol)}
+              subtitle="annualized"
+            />
+          </div>
+          <p className="text-xs mt-3" style={{ color: "#7d808a" }}>
+            Computed from {liveSym}'s actual daily moves on a $
+            {(PORTFOLIO_VALUE / 1e6).toFixed(0)}M book — no normality
+            assumption. Real markets have fatter tails than the Gaussian model
+            on the left, so empirical VaR usually sits deeper than the
+            parametric figure.
+          </p>
+        </Panel>
+      )}
     </QuantLayout>
   );
 }

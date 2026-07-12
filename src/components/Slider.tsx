@@ -42,16 +42,16 @@ export function Slider({ label, value, min, max, step = 1, format, onChange }: S
       <div className="flex items-center justify-between">
         <label
           className="text-xs font-medium uppercase tracking-wide"
-          style={{ color: '#9CA3AF', letterSpacing: '0.06em' }}
+          style={{ color: '#a6a8b0', letterSpacing: '0.06em' }}
         >
           {label}
         </label>
         <span
           className="text-xs font-semibold tabular-nums px-2 py-0.5 rounded transition-colors duration-150"
           style={{
-            background: '#1F2937',
-            color: '#818CF8',
-            border: '1px solid #374151',
+            background: '#1b1d22',
+            color: '#d9be7a',
+            border: '1px solid #2b2d34',
             minWidth: '44px',
             textAlign: 'center',
           }}
@@ -73,7 +73,7 @@ export function Slider({ label, value, min, max, step = 1, format, onChange }: S
             height: '4px',
             top: '50%',
             transform: 'translateY(-50%)',
-            background: '#1F2937',
+            background: '#1b1d22',
           }}
         />
         {/* Filled portion */}
@@ -84,7 +84,7 @@ export function Slider({ label, value, min, max, step = 1, format, onChange }: S
             top: '50%',
             transform: 'translateY(-50%)',
             width: `${progress}%`,
-            background: 'linear-gradient(90deg, #6366F1, #818CF8)',
+            background: 'linear-gradient(90deg, #c6a14b, #d9be7a)',
           }}
         />
         {/* Native range input — sits on top, transparent, handles drag */}
@@ -111,9 +111,9 @@ export function Slider({ label, value, min, max, step = 1, format, onChange }: S
             width: '18px',
             height: '18px',
             borderRadius: '50%',
-            background: '#6366F1',
-            border: '2.5px solid #0A0F1C',
-            boxShadow: '0 0 0 2px #6366F1, 0 2px 8px rgba(99,102,241,0.4)',
+            background: '#c6a14b',
+            border: '2.5px solid #0c0d10',
+            boxShadow: '0 0 0 2px #c6a14b, 0 2px 8px rgba(198, 161, 75,0.4)',
             top: '50%',
             left: `calc(${progress}% - 9px)`,
             transform: 'translateY(-50%)',
@@ -123,7 +123,7 @@ export function Slider({ label, value, min, max, step = 1, format, onChange }: S
       </div>
 
       {/* Min / max labels */}
-      <div className="flex justify-between" style={{ fontSize: '10px', color: '#6B7280' }}>
+      <div className="flex justify-between" style={{ fontSize: '10px', color: '#7d808a' }}>
         <span>{format(min)}</span>
         <span>{format(max)}</span>
       </div>

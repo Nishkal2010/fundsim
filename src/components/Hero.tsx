@@ -48,7 +48,7 @@ export function Hero({ onStart }: HeroProps) {
       transition={{ duration: 0.5 }}
       className="w-full flex flex-col items-center px-6 py-14"
       style={{
-        background: "linear-gradient(180deg, #0A0F1C 0%, #0D1424 100%)",
+        background: "linear-gradient(180deg, #0c0d10 0%, #0D1424 100%)",
       }}
     >
       <div className="w-full max-w-5xl">
@@ -56,21 +56,21 @@ export function Hero({ onStart }: HeroProps) {
           <div
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-4"
             style={{
-              background: "rgba(239,68,68,0.08)",
-              color: "#F87171",
-              border: "1px solid rgba(239,68,68,0.2)",
+              background: "rgba(224, 82, 79,0.08)",
+              color: "#ec7e7b",
+              border: "1px solid rgba(224, 82, 79,0.2)",
             }}
           >
             <XCircle size={11} />
             THE HONEST COMPARISON
           </div>
-          <h2 className="font-serif text-3xl md:text-4xl text-[#F9FAFB] leading-tight mb-3">
+          <h2 className="font-serif text-3xl md:text-4xl text-[#ece9e2] leading-tight mb-3">
             Why pay $1,499 for a course{" "}
-            <span style={{ color: "#818CF8", fontStyle: "italic" }}>
+            <span style={{ color: "#d9be7a", fontStyle: "italic" }}>
               when you can simulate the deal?
             </span>
           </h2>
-          <p className="text-sm text-[#6B7280] max-w-xl mx-auto">
+          <p className="text-sm text-[#7d808a] max-w-xl mx-auto">
             Every competitor teaches you <em>about</em> finance. FundSim makes
             you <em>do</em> it.
           </p>
@@ -78,15 +78,15 @@ export function Hero({ onStart }: HeroProps) {
 
         <div
           className="rounded-2xl overflow-hidden"
-          style={{ border: "1px solid #1F2937" }}
+          style={{ border: "1px solid #1b1d22" }}
         >
           {/* Table header */}
           <div
             className="grid"
             style={{
               gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr 1fr",
-              background: "#0D1220",
-              borderBottom: "1px solid #1F2937",
+              background: "#0e1014",
+              borderBottom: "1px solid #1b1d22",
               padding: "12px 20px",
             }}
           >
@@ -101,7 +101,7 @@ export function Hero({ onStart }: HeroProps) {
               <span
                 key={h}
                 className={`text-xs font-semibold uppercase tracking-wide ${i > 0 ? "text-center" : ""}`}
-                style={{ color: "#4B5563" }}
+                style={{ color: "#3a3d45" }}
               >
                 {h}
               </span>
@@ -116,45 +116,45 @@ export function Hero({ onStart }: HeroProps) {
               style={{
                 gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr 1fr",
                 padding: "14px 20px",
-                background: i % 2 === 0 ? "#0A0F1C" : "rgba(17,24,39,0.5)",
+                background: i % 2 === 0 ? "#0c0d10" : "rgba(17,24,39,0.5)",
                 borderBottom: "1px solid rgba(31,41,55,0.6)",
               }}
             >
               <div>
                 <span
                   className="text-sm font-medium"
-                  style={{ color: "#9CA3AF" }}
+                  style={{ color: "#a6a8b0" }}
                 >
                   {c.name}
                 </span>
                 <span
                   className="block text-[11px] mt-0.5"
-                  style={{ color: "#4B5563" }}
+                  style={{ color: "#3a3d45" }}
                 >
                   {c.depth}
                 </span>
               </div>
               <span
                 className="text-xs text-center font-mono"
-                style={{ color: "#6B7280" }}
+                style={{ color: "#7d808a" }}
               >
                 {c.price}
               </span>
               <div className="flex justify-center">
-                <XCircle size={15} color="#EF4444" />
+                <XCircle size={15} color="#e0524f" />
               </div>
               <div className="flex justify-center">
                 {c.interactive ? (
-                  <CheckCircle size={15} color="#34D399" />
+                  <CheckCircle size={15} color="#4bcb98" />
                 ) : (
-                  <XCircle size={15} color="#EF4444" />
+                  <XCircle size={15} color="#e0524f" />
                 )}
               </div>
               <div className="flex justify-center">
-                <XCircle size={15} color="#EF4444" />
+                <XCircle size={15} color="#e0524f" />
               </div>
               <div className="flex justify-center">
-                <XCircle size={15} color="#EF4444" />
+                <XCircle size={15} color="#e0524f" />
               </div>
             </div>
           ))}
@@ -165,8 +165,8 @@ export function Hero({ onStart }: HeroProps) {
             style={{
               gridTemplateColumns: "2fr 1fr 1fr 1fr 1fr 1fr",
               padding: "16px 20px",
-              background: "rgba(99,102,241,0.08)",
-              borderTop: "1px solid rgba(99,102,241,0.25)",
+              background: "rgba(198, 161, 75,0.08)",
+              borderTop: "1px solid rgba(198, 161, 75,0.25)",
             }}
           >
             <div className="flex items-center gap-2">
@@ -174,23 +174,23 @@ export function Hero({ onStart }: HeroProps) {
               <div>
                 <span
                   className="text-sm font-bold"
-                  style={{ color: "#F9FAFB" }}
+                  style={{ color: "#ece9e2" }}
                 >
                   FundSim
                 </span>
                 <span
                   className="ml-2 text-[10px] font-bold px-1.5 py-0.5 rounded"
                   style={{
-                    background: "rgba(99,102,241,0.2)",
-                    color: "#818CF8",
-                    border: "1px solid rgba(99,102,241,0.3)",
+                    background: "rgba(198, 161, 75,0.2)",
+                    color: "#d9be7a",
+                    border: "1px solid rgba(198, 161, 75,0.3)",
                   }}
                 >
                   YOU ARE HERE
                 </span>
                 <span
                   className="block text-[11px] mt-0.5"
-                  style={{ color: "#6366F1" }}
+                  style={{ color: "#c6a14b" }}
                 >
                   Live PE + VC + IB — qualitative + quantitative
                 </span>
@@ -198,21 +198,21 @@ export function Hero({ onStart }: HeroProps) {
             </div>
             <span
               className="text-sm text-center font-bold"
-              style={{ color: "#34D399" }}
+              style={{ color: "#4bcb98" }}
             >
               $0
             </span>
             <div className="flex justify-center">
-              <CheckCircle size={15} color="#34D399" />
+              <CheckCircle size={15} color="#4bcb98" />
             </div>
             <div className="flex justify-center">
-              <CheckCircle size={15} color="#34D399" />
+              <CheckCircle size={15} color="#4bcb98" />
             </div>
             <div className="flex justify-center">
-              <CheckCircle size={15} color="#34D399" />
+              <CheckCircle size={15} color="#4bcb98" />
             </div>
             <div className="flex justify-center">
-              <CheckCircle size={15} color="#34D399" />
+              <CheckCircle size={15} color="#4bcb98" />
             </div>
           </div>
         </div>
@@ -220,20 +220,20 @@ export function Hero({ onStart }: HeroProps) {
         {/* Stat strip */}
         <div className="grid grid-cols-3 gap-4 mt-6">
           {[
-            { value: "28+", label: "Interactive modules", color: "#818CF8" },
+            { value: "28+", label: "Interactive modules", color: "#d9be7a" },
             {
               value: "3",
               label: "Career tracks: PE, VC, IB",
-              color: "#34D399",
+              color: "#4bcb98",
             },
-            { value: "$0", label: "Cost. Free forever.", color: "#F59E0B" },
+            { value: "$0", label: "Cost. Free forever.", color: "#e8913a" },
           ].map(({ value, label, color }) => (
             <div
               key={label}
               className="text-center py-4 px-3 rounded-xl"
               style={{
                 background: "rgba(17,24,39,0.6)",
-                border: "1px solid #1F2937",
+                border: "1px solid #1b1d22",
               }}
             >
               <div
@@ -242,7 +242,7 @@ export function Hero({ onStart }: HeroProps) {
               >
                 {value}
               </div>
-              <div className="text-xs" style={{ color: "#6B7280" }}>
+              <div className="text-xs" style={{ color: "#7d808a" }}>
                 {label}
               </div>
             </div>
@@ -254,7 +254,7 @@ export function Hero({ onStart }: HeroProps) {
           <button
             onClick={onStart}
             style={{
-              background: "linear-gradient(135deg, #6366F1, #8B5CF6)",
+              background: "linear-gradient(135deg, #c6a14b, #c6a14b)",
               border: "none",
               borderRadius: 12,
               padding: "12px 32px",

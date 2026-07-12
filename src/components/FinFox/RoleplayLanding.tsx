@@ -29,7 +29,7 @@ export function RoleplayLanding({ scenario }: Props) {
       <div
         className="rounded-2xl p-8 text-center"
         style={{
-          background: "#111827",
+          background: "#141519",
           border: `1px solid ${accentSoft(0.2)}`,
         }}
       >
@@ -39,7 +39,7 @@ export function RoleplayLanding({ scenario }: Props) {
 
         <h2
           style={{
-            color: "#F9FAFB",
+            color: "#ece9e2",
             fontSize: 22,
             fontWeight: 700,
             marginBottom: 8,
@@ -49,7 +49,7 @@ export function RoleplayLanding({ scenario }: Props) {
         </h2>
         <p
           style={{
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             fontSize: 14,
             lineHeight: 1.7,
             maxWidth: 480,
@@ -59,7 +59,7 @@ export function RoleplayLanding({ scenario }: Props) {
           {scenario.userRole} FinFox plays {scenario.character.name},{" "}
           {scenario.character.title}.
         </p>
-        <p style={{ color: "#6B7280", fontSize: 13, marginBottom: 28 }}>
+        <p style={{ color: "#7d808a", fontSize: 13, marginBottom: 28 }}>
           {scenario.exerciseHint}
         </p>
 
@@ -95,7 +95,7 @@ export function RoleplayLanding({ scenario }: Props) {
                 gap: 12,
               }}
             >
-              <span style={{ color: "#6B7280", fontSize: 12 }}>{k}</span>
+              <span style={{ color: "#7d808a", fontSize: 12 }}>{k}</span>
               <span
                 style={{
                   color: accent,
@@ -112,7 +112,7 @@ export function RoleplayLanding({ scenario }: Props) {
 
         <div
           style={{
-            color: "#6B7280",
+            color: "#7d808a",
             fontSize: 12,
             marginBottom: 20,
             maxWidth: 560,
@@ -120,14 +120,14 @@ export function RoleplayLanding({ scenario }: Props) {
             lineHeight: 1.6,
           }}
         >
-          <strong style={{ color: "#9CA3AF" }}>Tip:</strong> {scenario.tips}
+          <strong style={{ color: "#a6a8b0" }}>Tip:</strong> {scenario.tips}
         </div>
 
         <button
           onClick={() => openNegotiation(scenario.sim)}
           style={{
             background: `linear-gradient(135deg, ${accent}, ${darken(accent, 12)})`,
-            color: shouldUseDarkText(accent) ? "#111827" : "#F9FAFB",
+            color: shouldUseDarkText(accent) ? "#141519" : "#ece9e2",
             border: "none",
             borderRadius: 12,
             padding: "14px 36px",

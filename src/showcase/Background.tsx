@@ -14,9 +14,9 @@ export function Background() {
         pointerEvents: "none",
         overflow: "hidden",
         background:
-          "radial-gradient(1200px 800px at 80% -10%, rgba(99,102,241,0.10), transparent 60%)," +
-          "radial-gradient(1000px 700px at 0% 10%, rgba(16,185,129,0.06), transparent 55%)," +
-          "linear-gradient(180deg, #07090F 0%, #0A0F1C 40%, #090D17 100%)",
+          "radial-gradient(1200px 800px at 80% -10%, rgba(198, 161, 75,0.10), transparent 60%)," +
+          "radial-gradient(1000px 700px at 0% 10%, rgba(31, 169, 113,0.06), transparent 55%)," +
+          "linear-gradient(180deg, #07090F 0%, #0c0d10 40%, #090D17 100%)",
       }}
     >
       {/* Engineering grid */}
@@ -38,7 +38,7 @@ export function Background() {
       {!reduce && (
         <>
           <motion.div
-            style={orb("rgba(99,102,241,0.18)", 620)}
+            style={orb("rgba(198, 161, 75,0.18)", 620)}
             initial={{ x: "55%", y: "-10%" }}
             animate={{
               x: ["55%", "62%", "50%", "55%"],
@@ -47,7 +47,7 @@ export function Background() {
             transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            style={orb("rgba(16,185,129,0.12)", 520)}
+            style={orb("rgba(31, 169, 113,0.12)", 520)}
             initial={{ x: "-5%", y: "30%" }}
             animate={{
               x: ["-5%", "4%", "-8%", "-5%"],

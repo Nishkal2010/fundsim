@@ -134,9 +134,9 @@ function getRecommendation(form: FormData): { label: string; color: string } {
   const total = Object.keys(form).length;
   const pct = filledFields / total;
 
-  if (pct >= 0.85) return { label: "INVEST", color: "#34D399" };
-  if (pct >= 0.5) return { label: "FURTHER DILIGENCE", color: "#F59E0B" };
-  return { label: "PASS", color: "#F87171" };
+  if (pct >= 0.85) return { label: "INVEST", color: "#4bcb98" };
+  if (pct >= 0.5) return { label: "FURTHER DILIGENCE", color: "#e8913a" };
+  return { label: "PASS", color: "#ec7e7b" };
 }
 
 function buildMemoText(form: FormData): string {
@@ -195,11 +195,11 @@ ${"━".repeat(40)}`;
 }
 
 const inputClass =
-  "w-full bg-[#1F2937] border border-[#374151] text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#34D399] transition-colors placeholder-[#4B5563]";
+  "w-full bg-[#1b1d22] border border-[#2b2d34] text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4bcb98] transition-colors placeholder-[#3a3d45]";
 const labelClass =
-  "block text-xs font-medium text-[#9CA3AF] mb-1 uppercase tracking-wide";
+  "block text-xs font-medium text-[#a6a8b0] mb-1 uppercase tracking-wide";
 const sectionHeaderClass =
-  "text-xs font-semibold text-[#34D399] uppercase tracking-widest mb-3 mt-5 first:mt-0";
+  "text-xs font-semibold text-[#4bcb98] uppercase tracking-widest mb-3 mt-5 first:mt-0";
 
 function Field({
   label,
@@ -268,17 +268,17 @@ export function DealMemoTab() {
       const isBullet = line.startsWith("•");
       const isTitle = i === 1; // Company — Stage Investment line
 
-      let color = "#D1D5DB";
-      if (isHeader || isDivider) color = "#34D399";
+      let color = "#cfd1d6";
+      if (isHeader || isDivider) color = "#4bcb98";
       if (isBullet) {
         const colonIdx = line.indexOf(":");
         if (colonIdx !== -1) {
           const label = line.slice(0, colonIdx + 1);
           const value = line.slice(colonIdx + 1);
           return (
-            <div key={i} style={{ color: "#D1D5DB", minHeight: "1.4em" }}>
-              <span style={{ color: "#9CA3AF" }}>{label}</span>
-              <span style={{ color: "#F9FAFB" }}>{value}</span>
+            <div key={i} style={{ color: "#cfd1d6", minHeight: "1.4em" }}>
+              <span style={{ color: "#a6a8b0" }}>{label}</span>
+              <span style={{ color: "#ece9e2" }}>{value}</span>
             </div>
           );
         }
@@ -286,7 +286,7 @@ export function DealMemoTab() {
       if (line.startsWith("RECOMMENDATION:")) {
         return (
           <div key={i} style={{ minHeight: "1.4em" }}>
-            <span style={{ color: "#34D399", fontWeight: 700 }}>
+            <span style={{ color: "#4bcb98", fontWeight: 700 }}>
               RECOMMENDATION:{" "}
             </span>
             <span style={{ color: rec.color, fontWeight: 700 }}>
@@ -295,7 +295,7 @@ export function DealMemoTab() {
           </div>
         );
       }
-      if (isTitle) color = "#F9FAFB";
+      if (isTitle) color = "#ece9e2";
 
       return (
         <div
@@ -323,12 +323,12 @@ export function DealMemoTab() {
         className="rounded-xl px-5 py-4"
       >
         <div className="flex items-start gap-3">
-          <FileText size={18} className="text-[#34D399] mt-0.5 shrink-0" />
+          <FileText size={18} className="text-[#4bcb98] mt-0.5 shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-[#34D399] mb-1">
+            <p className="text-sm font-semibold text-[#4bcb98] mb-1">
               About Deal Memos
             </p>
-            <p className="text-sm text-[#9CA3AF] leading-relaxed">
+            <p className="text-sm text-[#a6a8b0] leading-relaxed">
               Investment memos are how VCs communicate investment decisions
               internally. Writing one forces you to articulate why a deal is
               compelling — and where the risks are. Fill in the form on the left
@@ -344,8 +344,8 @@ export function DealMemoTab() {
         <div
           className="rounded-2xl p-5"
           style={{
-            background: "#111827",
-            border: "1px solid #1F2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             maxHeight: "75vh",
             overflowY: "auto",
           }}
@@ -591,8 +591,8 @@ export function DealMemoTab() {
         {/* RIGHT: Memo Preview */}
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #1F2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             maxHeight: "75vh",
             overflowY: "auto",
           }}
@@ -620,9 +620,9 @@ export function DealMemoTab() {
                 onClick={handleCopy}
                 className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-medium transition-colors"
                 style={{
-                  background: copied ? "rgba(52,211,153,0.15)" : "#1F2937",
-                  color: copied ? "#34D399" : "#9CA3AF",
-                  border: "1px solid #374151",
+                  background: copied ? "rgba(52,211,153,0.15)" : "#1b1d22",
+                  color: copied ? "#4bcb98" : "#a6a8b0",
+                  border: "1px solid #2b2d34",
                 }}
                 title="Copy to clipboard"
               >
@@ -634,9 +634,9 @@ export function DealMemoTab() {
                 onClick={handleDownload}
                 className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg font-medium transition-colors"
                 style={{
-                  background: "#1F2937",
-                  color: "#9CA3AF",
-                  border: "1px solid #374151",
+                  background: "#1b1d22",
+                  color: "#a6a8b0",
+                  border: "1px solid #2b2d34",
                 }}
                 title="Download as .txt"
               >
@@ -650,11 +650,11 @@ export function DealMemoTab() {
           <div
             className="flex-1 overflow-y-auto rounded-xl p-5"
             style={{
-              background: "#0A0F1C",
+              background: "#0c0d10",
               fontFamily: "monospace",
               fontSize: "12.5px",
               lineHeight: "1.65",
-              border: "1px solid #1F2937",
+              border: "1px solid #1b1d22",
               opacity: isEmpty ? 0.45 : 1,
               transition: "opacity 0.2s",
             }}
@@ -663,7 +663,7 @@ export function DealMemoTab() {
           </div>
 
           {isEmpty && (
-            <p className="text-center text-xs text-[#4B5563] mt-3">
+            <p className="text-center text-xs text-[#3a3d45] mt-3">
               Start filling in the form to generate your investment memo.
             </p>
           )}

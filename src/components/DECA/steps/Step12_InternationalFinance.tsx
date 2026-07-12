@@ -50,15 +50,15 @@ const TRADE_DOCS = [
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
 const PANEL: React.CSSProperties = {
-  background: "#111827",
+  background: "#141519",
   borderRadius: 12,
-  border: "1px solid #1f2937",
+  border: "1px solid #1b1d22",
   padding: "24px",
   marginBottom: 24,
 };
 
 const LABEL: React.CSSProperties = {
-  color: "#9ca3af",
+  color: "#a6a8b0",
   fontSize: 12,
   fontWeight: 600,
   letterSpacing: "0.08em",
@@ -67,10 +67,10 @@ const LABEL: React.CSSProperties = {
 };
 
 const INPUT: React.CSSProperties = {
-  background: "#0a0f1e",
-  border: "1px solid #374151",
+  background: "#0c0d10",
+  border: "1px solid #2b2d34",
   borderRadius: 6,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontSize: 13,
   padding: "8px 12px",
   width: "100%",
@@ -86,21 +86,21 @@ const SELECT: React.CSSProperties = {
 };
 
 const TH: React.CSSProperties = {
-  background: "#1f2937",
-  color: "#9ca3af",
+  background: "#1b1d22",
+  color: "#a6a8b0",
   fontSize: 11,
   fontWeight: 700,
   letterSpacing: "0.07em",
   textTransform: "uppercase",
   padding: "10px 14px",
   textAlign: "left",
-  borderBottom: "1px solid #374151",
+  borderBottom: "1px solid #2b2d34",
 };
 
 const TD: React.CSSProperties = {
   padding: "10px 14px",
-  borderBottom: "1px solid #1f2937",
-  color: "#f9fafb",
+  borderBottom: "1px solid #1b1d22",
+  color: "#ece9e2",
 };
 
 // ─── Main Component ───────────────────────────────────────────────────────────
@@ -152,7 +152,7 @@ export function Step12_InternationalFinance() {
   );
 
   return (
-    <div style={{ color: "#f9fafb" }}>
+    <div style={{ color: "#ece9e2" }}>
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
         <h2
@@ -160,7 +160,7 @@ export function Step12_InternationalFinance() {
             margin: 0,
             fontSize: 22,
             fontWeight: 800,
-            color: "#f9fafb",
+            color: "#ece9e2",
             marginBottom: 8,
           }}
         >
@@ -169,7 +169,7 @@ export function Step12_InternationalFinance() {
         <div
           style={{
             background: "#0d1a30",
-            border: "1px solid #1d4ed8",
+            border: "1px solid #2f57a8",
             borderRadius: 8,
             padding: "10px 16px",
             display: "flex",
@@ -177,7 +177,7 @@ export function Step12_InternationalFinance() {
             gap: 10,
           }}
         >
-          <span style={{ color: "#60a5fa", fontSize: 16 }}>🌐</span>
+          <span style={{ color: "#7fa8de", fontSize: 16 }}>🌐</span>
           <span style={{ color: "#93c5fd", fontSize: 13 }}>
             This section is required for{" "}
             <strong>International Business Plan (IBP)</strong>. Include currency
@@ -231,10 +231,10 @@ export function Step12_InternationalFinance() {
                 setField("exchangeRate", parseFloat(e.target.value) || 0)
               }
               style={INPUT}
-              onFocus={(e) => (e.currentTarget.style.borderColor = "#2563eb")}
-              onBlur={(e) => (e.currentTarget.style.borderColor = "#374151")}
+              onFocus={(e) => (e.currentTarget.style.borderColor = "#3e6dc4")}
+              onBlur={(e) => (e.currentTarget.style.borderColor = "#2b2d34")}
             />
-            <div style={{ color: "#6b7280", fontSize: 11, marginTop: 4 }}>
+            <div style={{ color: "#7d808a", fontSize: 11, marginTop: 4 }}>
               Enter how many units of foreign currency equal 1 USD
             </div>
           </div>
@@ -268,8 +268,8 @@ export function Step12_InternationalFinance() {
                         borderBottom:
                           i === conversionAmounts.length - 1
                             ? "none"
-                            : "1px solid #1f2937",
-                        color: "#9ca3af",
+                            : "1px solid #1b1d22",
+                        color: "#a6a8b0",
                       }}
                     >
                       {formatCurrency(usd)}
@@ -280,10 +280,10 @@ export function Step12_InternationalFinance() {
                         borderBottom:
                           i === conversionAmounts.length - 1
                             ? "none"
-                            : "1px solid #1f2937",
+                            : "1px solid #1b1d22",
                         fontFamily: "'Courier New', monospace",
                         fontWeight: 700,
-                        color: "#60a5fa",
+                        color: "#7fa8de",
                       }}
                     >
                       {(usd * exchangeRate).toLocaleString("en-US", {
@@ -309,10 +309,10 @@ export function Step12_InternationalFinance() {
               const isSelected = exchangeRateRisk === risk;
               const riskColor =
                 risk === "favorable"
-                  ? "#10b981"
+                  ? "#1fa971"
                   : risk === "neutral"
-                    ? "#60a5fa"
-                    : "#ef4444";
+                    ? "#7fa8de"
+                    : "#e0524f";
               return (
                 <button
                   key={risk}
@@ -321,9 +321,9 @@ export function Step12_InternationalFinance() {
                     flex: 1,
                     padding: "10px 16px",
                     borderRadius: 8,
-                    border: `2px solid ${isSelected ? riskColor : "#374151"}`,
+                    border: `2px solid ${isSelected ? riskColor : "#2b2d34"}`,
                     background: isSelected ? `${riskColor}18` : "transparent",
-                    color: isSelected ? riskColor : "#6b7280",
+                    color: isSelected ? riskColor : "#7d808a",
                     fontSize: 13,
                     fontWeight: 700,
                     cursor: "pointer",
@@ -341,7 +341,7 @@ export function Step12_InternationalFinance() {
               );
             })}
           </div>
-          <div style={{ color: "#6b7280", fontSize: 12, marginTop: 8 }}>
+          <div style={{ color: "#7d808a", fontSize: 12, marginTop: 8 }}>
             {exchangeRateRisk === "favorable"
               ? "The foreign currency is expected to strengthen vs. USD — your revenues or cost savings in USD terms increase."
               : exchangeRateRisk === "unfavorable"
@@ -358,7 +358,7 @@ export function Step12_InternationalFinance() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 13,
             marginBottom: 20,
             marginTop: 0,
@@ -391,11 +391,11 @@ export function Step12_InternationalFinance() {
                 justifyContent: "space-between",
                 padding: "12px 0",
                 borderBottom:
-                  idx < arr.length - 1 ? "1px solid #1f2937" : "none",
+                  idx < arr.length - 1 ? "1px solid #1b1d22" : "none",
                 gap: 20,
               }}
             >
-              <div style={{ color: "#d1d5db", fontSize: 14, minWidth: 220 }}>
+              <div style={{ color: "#cfd1d6", fontSize: 14, minWidth: 220 }}>
                 {label}
               </div>
               <div style={{ width: 180, flexShrink: 0 }}>
@@ -406,7 +406,7 @@ export function Step12_InternationalFinance() {
                       left: 10,
                       top: "50%",
                       transform: "translateY(-50%)",
-                      color: "#6b7280",
+                      color: "#7d808a",
                       fontSize: 13,
                       pointerEvents: "none",
                     }}
@@ -423,10 +423,10 @@ export function Step12_InternationalFinance() {
                     }
                     style={{ ...INPUT, paddingLeft: 22, textAlign: "right" }}
                     onFocus={(e) =>
-                      (e.currentTarget.style.borderColor = "#2563eb")
+                      (e.currentTarget.style.borderColor = "#3e6dc4")
                     }
                     onBlur={(e) =>
-                      (e.currentTarget.style.borderColor = "#374151")
+                      (e.currentTarget.style.borderColor = "#2b2d34")
                     }
                   />
                 </div>
@@ -441,11 +441,11 @@ export function Step12_InternationalFinance() {
               alignItems: "center",
               justifyContent: "space-between",
               padding: "14px 0 4px",
-              borderTop: "2px solid #374151",
+              borderTop: "2px solid #2b2d34",
               marginTop: 4,
             }}
           >
-            <div style={{ color: "#f9fafb", fontSize: 14, fontWeight: 800 }}>
+            <div style={{ color: "#ece9e2", fontSize: 14, fontWeight: 800 }}>
               Total International Costs
             </div>
             <div
@@ -456,7 +456,7 @@ export function Step12_InternationalFinance() {
                 fontFamily: "'Courier New', monospace",
                 fontSize: 18,
                 fontWeight: 800,
-                color: "#f59e0b",
+                color: "#e8913a",
               }}
             >
               {formatCurrency(totalIntlCosts)}
@@ -468,7 +468,7 @@ export function Step12_InternationalFinance() {
           style={{
             marginTop: 16,
             background: "#0a1628",
-            border: "1px solid #1d4ed8",
+            border: "1px solid #2f57a8",
             borderRadius: 8,
             padding: "10px 14px",
             display: "flex",
@@ -478,7 +478,7 @@ export function Step12_InternationalFinance() {
         >
           <span
             style={{
-              color: "#60a5fa",
+              color: "#7fa8de",
               fontSize: 14,
               flexShrink: 0,
               marginTop: 1,
@@ -501,7 +501,7 @@ export function Step12_InternationalFinance() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 13,
             marginBottom: 20,
             marginTop: 0,
@@ -524,8 +524,8 @@ export function Step12_InternationalFinance() {
                   alignItems: "center",
                   gap: 12,
                   padding: "12px 16px",
-                  background: isChecked ? "#0d2b14" : "#0a0f1e",
-                  border: `1px solid ${isChecked ? "#10b981" : "#374151"}`,
+                  background: isChecked ? "#0d2b14" : "#0c0d10",
+                  border: `1px solid ${isChecked ? "#1fa971" : "#2b2d34"}`,
                   borderRadius: 8,
                   cursor: "pointer",
                   transition: "all 0.15s ease",
@@ -536,8 +536,8 @@ export function Step12_InternationalFinance() {
                     width: 20,
                     height: 20,
                     borderRadius: 4,
-                    border: `2px solid ${isChecked ? "#10b981" : "#4b5563"}`,
-                    background: isChecked ? "#10b981" : "transparent",
+                    border: `2px solid ${isChecked ? "#1fa971" : "#3a3d45"}`,
+                    background: isChecked ? "#1fa971" : "transparent",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -570,7 +570,7 @@ export function Step12_InternationalFinance() {
                 />
                 <span
                   style={{
-                    color: isChecked ? "#d1fae5" : "#d1d5db",
+                    color: isChecked ? "#d1fae5" : "#cfd1d6",
                     fontSize: 13,
                     fontWeight: 500,
                   }}
@@ -583,7 +583,7 @@ export function Step12_InternationalFinance() {
         </div>
         <div
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 11,
             marginTop: 14,
             textAlign: "center",
@@ -598,7 +598,7 @@ export function Step12_InternationalFinance() {
       <div
         style={{
           background: "#0d1a30",
-          border: "1px solid #1d4ed8",
+          border: "1px solid #2f57a8",
           borderRadius: 10,
           padding: "16px 20px",
           display: "flex",
@@ -610,7 +610,7 @@ export function Step12_InternationalFinance() {
         <div>
           <div
             style={{
-              color: "#60a5fa",
+              color: "#7fa8de",
               fontWeight: 700,
               fontSize: 13,
               marginBottom: 4,
@@ -618,7 +618,7 @@ export function Step12_InternationalFinance() {
           >
             IBP Judge Expectation
           </div>
-          <div style={{ color: "#9ca3af", fontSize: 13, lineHeight: 1.6 }}>
+          <div style={{ color: "#a6a8b0", fontSize: 13, lineHeight: 1.6 }}>
             IBP judges expect currency conversion in all financial projections,
             tariff/duty analysis specific to your target market, and awareness
             of trade barriers. Your financial section should show all figures in

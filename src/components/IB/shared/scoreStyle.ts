@@ -1,11 +1,11 @@
 export function getScoreColor(total: number): string {
   return total >= 80
-    ? "#22C55E"
+    ? "#3cb371"
     : total >= 60
-      ? "#F59E0B"
+      ? "#e8913a"
       : total >= 40
-        ? "#F97316"
-        : "#EF4444";
+        ? "#df7a36"
+        : "#e0524f";
 }
 
 export function getScoreLabel(total: number): string {

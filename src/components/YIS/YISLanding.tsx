@@ -39,14 +39,14 @@ export function YISLanding({ onStart }: Props) {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#0A0F1C" }}
+      style={{ background: "#0c0d10" }}
     >
       {/* Header */}
       <div
         className="px-6 py-4 flex items-center justify-between"
         style={{
-          background: "#111827",
-          borderBottom: "1px solid #374151",
+          background: "#141519",
+          borderBottom: "1px solid #2b2d34",
           position: "sticky",
           top: 0,
           zIndex: 100,
@@ -57,16 +57,16 @@ export function YISLanding({ onStart }: Props) {
             <div className="flex items-center gap-2">
               <span
                 className="font-serif leading-none tracking-tight"
-                style={{ fontSize: "20px", color: "#F9FAFB" }}
+                style={{ fontSize: "20px", color: "#ece9e2" }}
               >
                 FundSim
               </span>
-              <span style={{ color: "#4B5563" }}>/</span>
+              <span style={{ color: "#3a3d45" }}>/</span>
               <span
                 className="text-xs font-bold tracking-widest px-2 py-1 rounded"
                 style={{
                   background: "rgba(34,197,94,0.15)",
-                  color: "#4ADE80",
+                  color: "#5fd08c",
                   border: "1px solid rgba(34,197,94,0.3)",
                   fontFamily: "monospace",
                 }}
@@ -74,7 +74,7 @@ export function YISLanding({ onStart }: Props) {
                 YIS SUITE
               </span>
             </div>
-            <span className="text-xs mt-0.5" style={{ color: "#6B7280" }}>
+            <span className="text-xs mt-0.5" style={{ color: "#7d808a" }}>
               2025–26 Competition Guidelines
             </span>
           </div>
@@ -88,18 +88,18 @@ export function YISLanding({ onStart }: Props) {
           }}
           className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg"
           style={{
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             textDecoration: "none",
             background: "rgba(55,65,81,0.5)",
-            border: "1px solid #374151",
+            border: "1px solid #2b2d34",
             cursor: "pointer",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "#F9FAFB";
-            (e.currentTarget as HTMLAnchorElement).style.background = "#374151";
+            (e.currentTarget as HTMLAnchorElement).style.color = "#ece9e2";
+            (e.currentTarget as HTMLAnchorElement).style.background = "#2b2d34";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "#9CA3AF";
+            (e.currentTarget as HTMLAnchorElement).style.color = "#a6a8b0";
             (e.currentTarget as HTMLAnchorElement).style.background =
               "rgba(55,65,81,0.5)";
           }}
@@ -122,14 +122,14 @@ export function YISLanding({ onStart }: Props) {
               className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-1.5 rounded-full"
               style={{
                 background: "rgba(34,197,94,0.1)",
-                color: "#4ADE80",
+                color: "#5fd08c",
                 border: "1px solid rgba(34,197,94,0.25)",
                 letterSpacing: "0.06em",
               }}
             >
               <span
                 className="w-1.5 h-1.5 rounded-full inline-block"
-                style={{ background: "#4ADE80" }}
+                style={{ background: "#5fd08c" }}
               />
               YIS GLOBAL STOCK PITCH · 2025–26
             </span>
@@ -139,11 +139,11 @@ export function YISLanding({ onStart }: Props) {
             className="font-serif leading-tight mb-5"
             style={{
               fontSize: "clamp(2.25rem, 5vw, 3.75rem)",
-              color: "#F9FAFB",
+              color: "#ece9e2",
             }}
           >
             Win the{" "}
-            <span style={{ color: "#4ADE80", fontStyle: "italic" }}>
+            <span style={{ color: "#5fd08c", fontStyle: "italic" }}>
               World's Top High School
             </span>{" "}
             Stock Pitch Competition
@@ -151,14 +151,14 @@ export function YISLanding({ onStart }: Props) {
 
           <p
             className="text-lg mb-3 max-w-2xl mx-auto leading-relaxed"
-            style={{ color: "#9CA3AF" }}
+            style={{ color: "#a6a8b0" }}
           >
             The complete preparation suite for the YIS Global Stock Pitch —
             rubric breakdown, DCF calculator, report guide, and Q&A prep from
             Wall Street judge panels.
           </p>
 
-          <p className="text-sm mb-10" style={{ color: "#6B7280" }}>
+          <p className="text-sm mb-10" style={{ color: "#7d808a" }}>
             Rubric-aware &nbsp;·&nbsp; DCF Tool &nbsp;·&nbsp; 7-Section Guide
             &nbsp;·&nbsp; Q&A Coaching
           </p>
@@ -169,7 +169,7 @@ export function YISLanding({ onStart }: Props) {
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-base"
             style={{
-              background: "linear-gradient(135deg, #16A34A, #22C55E)",
+              background: "linear-gradient(135deg, #16A34A, #3cb371)",
               color: "#fff",
               border: "none",
               cursor: "pointer",
@@ -204,8 +204,8 @@ export function YISLanding({ onStart }: Props) {
           className="flex items-center gap-8 mt-14"
           style={{
             padding: "1.125rem 2.5rem",
-            background: "#111827",
-            border: "1px solid #374151",
+            background: "#141519",
+            border: "1px solid #2b2d34",
             borderRadius: "1rem",
             boxShadow: "0 24px 80px rgba(0,0,0,0.4)",
           }}
@@ -215,17 +215,17 @@ export function YISLanding({ onStart }: Props) {
               {i > 0 && (
                 <div
                   className="w-px self-stretch"
-                  style={{ background: "#374151" }}
+                  style={{ background: "#2b2d34" }}
                 />
               )}
               <div className="text-center">
                 <div
                   className="font-serif text-2xl font-bold"
-                  style={{ color: "#4ADE80" }}
+                  style={{ color: "#5fd08c" }}
                 >
                   {s.value}
                 </div>
-                <div className="text-xs mt-0.5" style={{ color: "#6B7280" }}>
+                <div className="text-xs mt-0.5" style={{ color: "#7d808a" }}>
                   {s.label}
                 </div>
               </div>
@@ -244,12 +244,12 @@ export function YISLanding({ onStart }: Props) {
             <div
               key={f.title}
               className="p-5 rounded-xl text-left"
-              style={{ background: "#111827", border: "1px solid #374151" }}
+              style={{ background: "#141519", border: "1px solid #2b2d34" }}
             >
               <div
                 className="text-xs font-bold mb-3"
                 style={{
-                  color: "#4ADE80",
+                  color: "#5fd08c",
                   fontFamily: "monospace",
                   letterSpacing: "0.1em",
                 }}
@@ -258,13 +258,13 @@ export function YISLanding({ onStart }: Props) {
               </div>
               <div
                 className="font-semibold text-sm mb-2"
-                style={{ color: "#F9FAFB" }}
+                style={{ color: "#ece9e2" }}
               >
                 {f.title}
               </div>
               <div
                 className="text-xs leading-relaxed"
-                style={{ color: "#6B7280" }}
+                style={{ color: "#7d808a" }}
               >
                 {f.desc}
               </div>
@@ -281,7 +281,7 @@ export function YISLanding({ onStart }: Props) {
         >
           <p
             className="text-xs font-semibold tracking-widest mb-5 text-center"
-            style={{ color: "#4B5563" }}
+            style={{ color: "#3a3d45" }}
           >
             SPONSORED BY
           </p>
@@ -297,22 +297,22 @@ export function YISLanding({ onStart }: Props) {
                 key={sponsor}
                 className="px-3 py-1.5 rounded-lg text-xs font-medium"
                 style={{
-                  background: "#111827",
-                  border: "1px solid #374151",
-                  color: "#9CA3AF",
+                  background: "#141519",
+                  border: "1px solid #2b2d34",
+                  color: "#a6a8b0",
                 }}
               >
                 {sponsor}
               </div>
             ))}
           </div>
-          <p className="text-xs mt-6" style={{ color: "#4B5563" }}>
+          <p className="text-xs mt-6" style={{ color: "#3a3d45" }}>
             Submission deadline:{" "}
-            <span style={{ color: "#9CA3AF" }}>
+            <span style={{ color: "#a6a8b0" }}>
               February 20, 2026 · 11:59 PM PST
             </span>
             &nbsp;·&nbsp; Finals:{" "}
-            <span style={{ color: "#9CA3AF" }}>
+            <span style={{ color: "#a6a8b0" }}>
               May 28–29, 2026 · Cornell Tech, NYC
             </span>
           </p>

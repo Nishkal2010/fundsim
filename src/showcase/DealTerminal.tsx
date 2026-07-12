@@ -37,7 +37,7 @@ function Metric({
     <div className="flex flex-col gap-1">
       <span
         className="text-[10px] uppercase tracking-widest"
-        style={{ color: "#6B7280" }}
+        style={{ color: "#7d808a" }}
       >
         {label}
       </span>
@@ -57,7 +57,7 @@ export function DealTerminal() {
       className="rounded-2xl overflow-hidden w-full"
       style={{
         background: "rgba(13,18,32,0.72)",
-        border: "1px solid rgba(99,102,241,0.22)",
+        border: "1px solid rgba(198, 161, 75,0.22)",
         boxShadow:
           "0 40px 120px -40px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.02) inset",
         backdropFilter: "blur(8px)",
@@ -70,28 +70,28 @@ export function DealTerminal() {
       >
         <span
           className="w-2.5 h-2.5 rounded-full"
-          style={{ background: "#EF4444" }}
+          style={{ background: "#e0524f" }}
         />
         <span
           className="w-2.5 h-2.5 rounded-full"
-          style={{ background: "#F59E0B" }}
+          style={{ background: "#e8913a" }}
         />
         <span
           className="w-2.5 h-2.5 rounded-full"
-          style={{ background: "#10B981" }}
+          style={{ background: "#1fa971" }}
         />
         <span
           className="ml-3 text-xs"
-          style={{ color: "#9CA3AF", fontFamily: "'IBM Plex Mono', monospace" }}
+          style={{ color: "#a6a8b0", fontFamily: "'IBM Plex Mono', monospace" }}
         >
           fund_model · buyout · vintage 2026
         </span>
         <span
           className="ml-auto text-[10px] px-2 py-0.5 rounded"
           style={{
-            color: "#34D399",
-            background: "rgba(16,185,129,0.10)",
-            border: "1px solid rgba(16,185,129,0.25)",
+            color: "#4bcb98",
+            background: "rgba(31, 169, 113,0.10)",
+            border: "1px solid rgba(31, 169, 113,0.25)",
             fontFamily: "'IBM Plex Mono', monospace",
           }}
         >
@@ -104,10 +104,10 @@ export function DealTerminal() {
         className="grid grid-cols-4 gap-3 px-5 py-4"
         style={{ borderBottom: "1px solid rgba(31,41,55,0.6)" }}
       >
-        <Metric label="Net IRR" value="21.4%" accent="#818CF8" />
-        <Metric label="TVPI" value="2.6x" accent="#F9FAFB" />
-        <Metric label="DPI" value="1.6x" accent="#34D399" />
-        <Metric label="Hurdle" value="8.0%" accent="#9CA3AF" />
+        <Metric label="Net IRR" value="21.4%" accent="#d9be7a" />
+        <Metric label="TVPI" value="2.6x" accent="#ece9e2" />
+        <Metric label="DPI" value="1.6x" accent="#4bcb98" />
+        <Metric label="Hurdle" value="8.0%" accent="#a6a8b0" />
       </div>
 
       {/* J-curve */}
@@ -119,15 +119,15 @@ export function DealTerminal() {
           >
             <defs>
               <linearGradient id="jc-pos" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#34D399" stopOpacity={0.45} />
-                <stop offset="100%" stopColor="#34D399" stopOpacity={0} />
+                <stop offset="0%" stopColor="#4bcb98" stopOpacity={0.45} />
+                <stop offset="100%" stopColor="#4bcb98" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid stroke="rgba(148,163,184,0.08)" vertical={false} />
             <XAxis
               dataKey="yr"
               tick={{
-                fill: "#6B7280",
+                fill: "#7d808a",
                 fontSize: 11,
                 fontFamily: "IBM Plex Mono",
               }}
@@ -136,7 +136,7 @@ export function DealTerminal() {
             />
             <YAxis
               tick={{
-                fill: "#6B7280",
+                fill: "#7d808a",
                 fontSize: 11,
                 fontFamily: "IBM Plex Mono",
               }}
@@ -153,10 +153,10 @@ export function DealTerminal() {
             <Area
               type="monotone"
               dataKey="v"
-              stroke="#818CF8"
+              stroke="#d9be7a"
               strokeWidth={2.4}
               fill="url(#jc-pos)"
-              dot={{ r: 2.5, fill: "#818CF8", strokeWidth: 0 }}
+              dot={{ r: 2.5, fill: "#d9be7a", strokeWidth: 0 }}
               activeDot={{ r: 4 }}
               isAnimationActive
               animationDuration={1600}
@@ -166,7 +166,7 @@ export function DealTerminal() {
         </ResponsiveContainer>
       </div>
       <div className="px-5 pb-4">
-        <span className="text-[11px]" style={{ color: "#6B7280" }}>
+        <span className="text-[11px]" style={{ color: "#7d808a" }}>
           Cumulative net cash flow to LPs ($M) — the classic J-curve, computed
           live as you move the inputs.
         </span>

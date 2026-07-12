@@ -77,7 +77,7 @@ function InputRow({
         padding: "6px 0",
       }}
     >
-      <span style={{ color: "#9CA3AF", fontSize: 12 }}>{label}</span>
+      <span style={{ color: "#a6a8b0", fontSize: 12 }}>{label}</span>
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
         <input
           type="number"
@@ -89,17 +89,17 @@ function InputRow({
           }}
           style={{
             width: 80,
-            background: "#0A0F1C",
-            border: "1px solid #1F2937",
+            background: "#0c0d10",
+            border: "1px solid #1b1d22",
             borderRadius: 4,
             padding: "4px 8px",
-            color: "#F9FAFB",
+            color: "#ece9e2",
             fontSize: 12,
             textAlign: "right",
           }}
         />
         {suffix && (
-          <span style={{ color: "#6B7280", fontSize: 11, width: 12 }}>
+          <span style={{ color: "#7d808a", fontSize: 11, width: 12 }}>
             {suffix}
           </span>
         )}
@@ -135,7 +135,7 @@ function deltaPill(
     <span
       style={{
         fontSize: 10,
-        color: good ? "#10B981" : "#F87171",
+        color: good ? "#1fa971" : "#ec7e7b",
         marginLeft: 6,
       }}
     >
@@ -163,8 +163,8 @@ function ScenarioCard({
   return (
     <div
       style={{
-        background: "#0D1220",
-        border: "1px solid #1F2937",
+        background: "#0e1014",
+        border: "1px solid #1b1d22",
         borderTop: `3px solid ${accent}`,
         borderRadius: 12,
         padding: 16,
@@ -175,15 +175,15 @@ function ScenarioCard({
     >
       <div>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ color: "#F9FAFB", fontWeight: 700, fontSize: 16 }}>
+          <span style={{ color: "#ece9e2", fontWeight: 700, fontSize: 16 }}>
             {label}
           </span>
           {isBase && (
             <span
               style={{
                 fontSize: 9,
-                color: "#9CA3AF",
-                border: "1px solid #374151",
+                color: "#a6a8b0",
+                border: "1px solid #2b2d34",
                 borderRadius: 4,
                 padding: "1px 6px",
               }}
@@ -192,7 +192,7 @@ function ScenarioCard({
             </span>
           )}
         </div>
-        <div style={{ color: "#6B7280", fontSize: 11, marginTop: 4 }}>
+        <div style={{ color: "#7d808a", fontSize: 11, marginTop: 4 }}>
           {description}
         </div>
       </div>
@@ -257,13 +257,13 @@ function Metric({
         justifyContent: "space-between",
         alignItems: "baseline",
         padding: primary ? "8px 10px" : "4px 0",
-        background: primary ? "rgba(99,102,241,0.08)" : undefined,
+        background: primary ? "rgba(198, 161, 75,0.08)" : undefined,
         borderRadius: primary ? 6 : 0,
       }}
     >
       <span
         style={{
-          color: primary ? "#D1D5DB" : "#6B7280",
+          color: primary ? "#cfd1d6" : "#7d808a",
           fontSize: primary ? 13 : 12,
         }}
       >
@@ -271,7 +271,7 @@ function Metric({
       </span>
       <span
         style={{
-          color: "#F9FAFB",
+          color: "#ece9e2",
           fontWeight: primary ? 700 : 500,
           fontSize: primary ? 18 : 13,
           fontVariantNumeric: "tabular-nums",
@@ -316,9 +316,9 @@ export function ScenarioCompare() {
   return (
     <div
       style={{
-        background: "#0A0F1C",
+        background: "#0c0d10",
         minHeight: "100vh",
-        color: "#F9FAFB",
+        color: "#ece9e2",
         display: "flex",
         flexDirection: "column",
       }}
@@ -330,8 +330,8 @@ export function ScenarioCompare() {
           alignItems: "center",
           gap: 16,
           padding: "12px 24px",
-          background: "#111827",
-          borderBottom: "1px solid #374151",
+          background: "#141519",
+          borderBottom: "1px solid #2b2d34",
           position: "sticky",
           top: 0,
           zIndex: 10,
@@ -344,7 +344,7 @@ export function ScenarioCompare() {
           style={{
             background: "transparent",
             border: "none",
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             cursor: "pointer",
             display: "flex",
             alignItems: "center",
@@ -357,7 +357,7 @@ export function ScenarioCompare() {
           <ArrowLeft size={16} />
           Back
         </button>
-        <span style={{ color: "#6B7280" }}>|</span>
+        <span style={{ color: "#7d808a" }}>|</span>
         <span style={{ fontWeight: 600, fontSize: 16 }}>
           Scenario Comparison — Bull / Base / Bear
         </span>
@@ -367,8 +367,8 @@ export function ScenarioCompare() {
         {/* Base inputs panel */}
         <div
           style={{
-            background: "#0D1220",
-            border: "1px solid #1F2937",
+            background: "#0e1014",
+            border: "1px solid #1b1d22",
             borderRadius: 12,
             padding: 16,
           }}
@@ -376,7 +376,7 @@ export function ScenarioCompare() {
           <div
             style={{
               fontSize: 11,
-              color: "#9CA3AF",
+              color: "#a6a8b0",
               letterSpacing: "0.1em",
               textTransform: "uppercase",
               marginBottom: 10,
@@ -428,16 +428,16 @@ export function ScenarioCompare() {
                   padding: "6px 0",
                 }}
               >
-                <span style={{ color: "#9CA3AF", fontSize: 12 }}>Sector</span>
+                <span style={{ color: "#a6a8b0", fontSize: 12 }}>Sector</span>
                 <select
                   value={base.sector}
                   onChange={(e) => set("sector", e.target.value)}
                   style={{
-                    background: "#0A0F1C",
-                    border: "1px solid #1F2937",
+                    background: "#0c0d10",
+                    border: "1px solid #1b1d22",
                     borderRadius: 4,
                     padding: "4px 8px",
-                    color: "#F9FAFB",
+                    color: "#ece9e2",
                     fontSize: 12,
                   }}
                 >
@@ -560,8 +560,8 @@ export function ScenarioCompare() {
         {/* Tornado chart */}
         <div
           style={{
-            background: "#0D1220",
-            border: "1px solid #1F2937",
+            background: "#0e1014",
+            border: "1px solid #1b1d22",
             borderRadius: 12,
             padding: 16,
           }}
@@ -569,7 +569,7 @@ export function ScenarioCompare() {
           <div
             style={{
               fontSize: 11,
-              color: "#9CA3AF",
+              color: "#a6a8b0",
               letterSpacing: "0.1em",
               textTransform: "uppercase",
               marginBottom: 4,
@@ -577,7 +577,7 @@ export function ScenarioCompare() {
           >
             Tornado — IRR Sensitivity (±20% on each input)
           </div>
-          <div style={{ color: "#6B7280", fontSize: 11, marginBottom: 12 }}>
+          <div style={{ color: "#7d808a", fontSize: 11, marginBottom: 12 }}>
             Bars show IRR delta vs. base ({fmtPct(baseOutputs.irr)}) when each
             assumption is perturbed independently. Ranked by impact.
           </div>
@@ -596,23 +596,23 @@ export function ScenarioCompare() {
               >
                 <XAxis
                   type="number"
-                  tick={{ fill: "#6B7280", fontSize: 11 }}
+                  tick={{ fill: "#7d808a", fontSize: 11 }}
                   tickFormatter={(v) => `${v > 0 ? "+" : ""}${v.toFixed(0)}%`}
                   domain={["dataMin", "dataMax"]}
                 />
                 <YAxis
                   type="category"
                   dataKey="label"
-                  tick={{ fill: "#D1D5DB", fontSize: 12 }}
+                  tick={{ fill: "#cfd1d6", fontSize: 12 }}
                   width={120}
                 />
-                <ReferenceLine x={0} stroke="#374151" />
+                <ReferenceLine x={0} stroke="#2b2d34" />
                 <Tooltip
                   contentStyle={{
-                    background: "#111827",
-                    border: "1px solid #374151",
+                    background: "#141519",
+                    border: "1px solid #2b2d34",
                     borderRadius: 6,
-                    color: "#F9FAFB",
+                    color: "#ece9e2",
                   }}
                   formatter={(value, name) => {
                     const v =
@@ -621,14 +621,14 @@ export function ScenarioCompare() {
                     return [`${v.toFixed(2)}% IRR delta`, tag];
                   }}
                 />
-                <Bar dataKey="low" stackId="a" fill="#F59E0B">
+                <Bar dataKey="low" stackId="a" fill="#e8913a">
                   {tornadoChartData.map((_, i) => (
-                    <Cell key={`l-${i}`} fill="#F59E0B" />
+                    <Cell key={`l-${i}`} fill="#e8913a" />
                   ))}
                 </Bar>
-                <Bar dataKey="high" stackId="a" fill="#10B981">
+                <Bar dataKey="high" stackId="a" fill="#1fa971">
                   {tornadoChartData.map((_, i) => (
-                    <Cell key={`h-${i}`} fill="#10B981" />
+                    <Cell key={`h-${i}`} fill="#1fa971" />
                   ))}
                 </Bar>
               </BarChart>
@@ -636,7 +636,7 @@ export function ScenarioCompare() {
           </div>
           <div
             style={{
-              color: "#6B7280",
+              color: "#7d808a",
               fontSize: 11,
               marginTop: 8,
               fontStyle: "italic",

@@ -5,15 +5,15 @@ import { formatCurrency, formatPercentRaw } from "../utils/decaUtils";
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
 const PANEL: React.CSSProperties = {
-  background: "#111827",
+  background: "#141519",
   borderRadius: 12,
-  border: "1px solid #1f2937",
+  border: "1px solid #1b1d22",
   padding: "24px",
   marginBottom: 24,
 };
 
 const LABEL: React.CSSProperties = {
-  color: "#9ca3af",
+  color: "#a6a8b0",
   fontSize: 12,
   fontWeight: 600,
   letterSpacing: "0.08em",
@@ -22,10 +22,10 @@ const LABEL: React.CSSProperties = {
 };
 
 const INPUT: React.CSSProperties = {
-  background: "#0a0f1e",
-  border: "1px solid #374151",
+  background: "#0c0d10",
+  border: "1px solid #2b2d34",
   borderRadius: 6,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontSize: 13,
   padding: "8px 12px",
   width: "100%",
@@ -76,7 +76,7 @@ function NumberField({
               left: 10,
               top: "50%",
               transform: "translateY(-50%)",
-              color: "#6b7280",
+              color: "#7d808a",
               fontSize: 13,
               pointerEvents: "none",
               zIndex: 1,
@@ -97,8 +97,8 @@ function NumberField({
             paddingRight: suffix ? 40 : 12,
             textAlign: "right",
           }}
-          onFocus={(e) => (e.currentTarget.style.borderColor = "#2563eb")}
-          onBlur={(e) => (e.currentTarget.style.borderColor = "#374151")}
+          onFocus={(e) => (e.currentTarget.style.borderColor = "#3e6dc4")}
+          onBlur={(e) => (e.currentTarget.style.borderColor = "#2b2d34")}
         />
         {suffix && (
           <span
@@ -107,7 +107,7 @@ function NumberField({
               right: 10,
               top: "50%",
               transform: "translateY(-50%)",
-              color: "#6b7280",
+              color: "#7d808a",
               fontSize: 12,
               pointerEvents: "none",
             }}
@@ -117,7 +117,7 @@ function NumberField({
         )}
       </div>
       {hint && (
-        <div style={{ color: "#6b7280", fontSize: 11, marginTop: 4 }}>
+        <div style={{ color: "#7d808a", fontSize: 11, marginTop: 4 }}>
           {hint}
         </div>
       )}
@@ -142,7 +142,7 @@ function Toggle({
     <div style={{ display: "flex", gap: 8 }}>
       {[false, true].map((opt) => {
         const isSelected = value === opt;
-        const color = opt ? "#10b981" : "#ef4444";
+        const color = opt ? "#1fa971" : "#e0524f";
         return (
           <button
             key={String(opt)}
@@ -151,9 +151,9 @@ function Toggle({
               flex: 1,
               padding: "8px 14px",
               borderRadius: 7,
-              border: `2px solid ${isSelected ? color : "#374151"}`,
+              border: `2px solid ${isSelected ? color : "#2b2d34"}`,
               background: isSelected ? `${color}18` : "transparent",
-              color: isSelected ? color : "#6b7280",
+              color: isSelected ? color : "#7d808a",
               fontSize: 13,
               fontWeight: 700,
               cursor: "pointer",
@@ -178,11 +178,11 @@ interface KpiCardProps {
   icon?: string;
 }
 
-function KpiCard({ label, value, sub, color = "#60a5fa", icon }: KpiCardProps) {
+function KpiCard({ label, value, sub, color = "#7fa8de", icon }: KpiCardProps) {
   return (
     <div
       style={{
-        background: "#0a0f1e",
+        background: "#0c0d10",
         border: `1px solid ${color}33`,
         borderRadius: 10,
         padding: "16px 20px",
@@ -197,7 +197,7 @@ function KpiCard({ label, value, sub, color = "#60a5fa", icon }: KpiCardProps) {
       >
         <div
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 11,
             fontWeight: 600,
             letterSpacing: "0.07em",
@@ -221,7 +221,7 @@ function KpiCard({ label, value, sub, color = "#60a5fa", icon }: KpiCardProps) {
         {value}
       </div>
       {sub && (
-        <div style={{ color: "#6b7280", fontSize: 11, marginTop: 6 }}>
+        <div style={{ color: "#7d808a", fontSize: 11, marginTop: 6 }}>
           {sub}
         </div>
       )}
@@ -270,13 +270,13 @@ export function Step13_CurrentFinancials() {
 
   const netIncomeColor =
     currentMonthlyNetIncome > 0
-      ? "#10b981"
+      ? "#1fa971"
       : currentMonthlyNetIncome < 0
-        ? "#ef4444"
-        : "#9ca3af";
+        ? "#e0524f"
+        : "#a6a8b0";
 
   return (
-    <div style={{ color: "#f9fafb" }}>
+    <div style={{ color: "#ece9e2" }}>
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
         <h2
@@ -284,7 +284,7 @@ export function Step13_CurrentFinancials() {
             margin: 0,
             fontSize: 22,
             fontWeight: 800,
-            color: "#f9fafb",
+            color: "#ece9e2",
             marginBottom: 8,
           }}
         >
@@ -301,7 +301,7 @@ export function Step13_CurrentFinancials() {
             gap: 10,
           }}
         >
-          <span style={{ color: "#f97316", fontSize: 16 }}>📊</span>
+          <span style={{ color: "#df7a36", fontSize: 16 }}>📊</span>
           <span style={{ color: "#fdba74", fontSize: 13 }}>
             <strong>EBG requires REAL financial data</strong> from your existing
             student-owned business. Do not use projected figures in this section
@@ -340,7 +340,7 @@ export function Step13_CurrentFinancials() {
         {/* Net Income display */}
         <div
           style={{
-            background: "#0a0f1e",
+            background: "#0c0d10",
             border: `2px solid ${netIncomeColor}`,
             borderRadius: 10,
             padding: "16px 20px",
@@ -353,7 +353,7 @@ export function Step13_CurrentFinancials() {
           <div>
             <div
               style={{
-                color: "#9ca3af",
+                color: "#a6a8b0",
                 fontSize: 12,
                 fontWeight: 600,
                 textTransform: "uppercase",
@@ -362,7 +362,7 @@ export function Step13_CurrentFinancials() {
             >
               Current Monthly Net Income
             </div>
-            <div style={{ color: "#6b7280", fontSize: 12, marginTop: 2 }}>
+            <div style={{ color: "#7d808a", fontSize: 12, marginTop: 2 }}>
               Auto-calculated: Revenue − Expenses
             </div>
           </div>
@@ -435,7 +435,7 @@ export function Step13_CurrentFinancials() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 13,
             marginBottom: 20,
             marginTop: 0,
@@ -462,11 +462,11 @@ export function Step13_CurrentFinancials() {
                 justifyContent: "space-between",
                 padding: "11px 0",
                 borderBottom:
-                  idx < arr.length - 1 ? "1px solid #1f2937" : "none",
+                  idx < arr.length - 1 ? "1px solid #1b1d22" : "none",
                 gap: 20,
               }}
             >
-              <div style={{ color: "#d1d5db", fontSize: 14, minWidth: 180 }}>
+              <div style={{ color: "#cfd1d6", fontSize: 14, minWidth: 180 }}>
                 {label}
               </div>
               <div style={{ width: 200, flexShrink: 0 }}>
@@ -477,7 +477,7 @@ export function Step13_CurrentFinancials() {
                       left: 10,
                       top: "50%",
                       transform: "translateY(-50%)",
-                      color: "#6b7280",
+                      color: "#7d808a",
                       fontSize: 13,
                       pointerEvents: "none",
                     }}
@@ -492,10 +492,10 @@ export function Step13_CurrentFinancials() {
                     onChange={(e) => set(key, parseFloat(e.target.value) || 0)}
                     style={{ ...INPUT, paddingLeft: 22, textAlign: "right" }}
                     onFocus={(e) =>
-                      (e.currentTarget.style.borderColor = "#2563eb")
+                      (e.currentTarget.style.borderColor = "#3e6dc4")
                     }
                     onBlur={(e) =>
-                      (e.currentTarget.style.borderColor = "#374151")
+                      (e.currentTarget.style.borderColor = "#2b2d34")
                     }
                   />
                 </div>
@@ -508,11 +508,11 @@ export function Step13_CurrentFinancials() {
               alignItems: "center",
               justifyContent: "space-between",
               padding: "14px 0 4px",
-              borderTop: "2px solid #374151",
+              borderTop: "2px solid #2b2d34",
               marginTop: 4,
             }}
           >
-            <div style={{ color: "#f9fafb", fontSize: 14, fontWeight: 800 }}>
+            <div style={{ color: "#ece9e2", fontSize: 14, fontWeight: 800 }}>
               Total Fixed Overhead
             </div>
             <div
@@ -520,13 +520,13 @@ export function Step13_CurrentFinancials() {
                 fontFamily: "'Courier New', monospace",
                 fontSize: 20,
                 fontWeight: 800,
-                color: "#f59e0b",
+                color: "#e8913a",
               }}
             >
               {formatCurrency(totalFixedOverhead)}
               <span
                 style={{
-                  color: "#6b7280",
+                  color: "#7d808a",
                   fontSize: 12,
                   fontWeight: 400,
                   marginLeft: 6,
@@ -546,7 +546,7 @@ export function Step13_CurrentFinancials() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 13,
             marginBottom: 20,
             marginTop: 0,
@@ -567,8 +567,8 @@ export function Step13_CurrentFinancials() {
               placeholder="Describe what you plan to expand: new products, additional locations, increased capacity, new markets, equipment upgrades, etc."
               rows={4}
               style={TEXTAREA}
-              onFocus={(e) => (e.currentTarget.style.borderColor = "#2563eb")}
-              onBlur={(e) => (e.currentTarget.style.borderColor = "#374151")}
+              onFocus={(e) => (e.currentTarget.style.borderColor = "#3e6dc4")}
+              onBlur={(e) => (e.currentTarget.style.borderColor = "#2b2d34")}
             />
           </div>
 
@@ -597,18 +597,18 @@ export function Step13_CurrentFinancials() {
                       parseInt(e.target.value),
                     )
                   }
-                  style={{ flex: 1, accentColor: "#2563eb", cursor: "pointer" }}
+                  style={{ flex: 1, accentColor: "#3e6dc4", cursor: "pointer" }}
                 />
                 <div
                   style={{
-                    background: "#0a0f1e",
-                    border: "1px solid #374151",
+                    background: "#0c0d10",
+                    border: "1px solid #2b2d34",
                     borderRadius: 6,
                     padding: "6px 12px",
                     fontFamily: "'Courier New', monospace",
                     fontSize: 14,
                     fontWeight: 700,
-                    color: "#60a5fa",
+                    color: "#7fa8de",
                     minWidth: 60,
                     textAlign: "center",
                   }}
@@ -616,7 +616,7 @@ export function Step13_CurrentFinancials() {
                   {cf.timelineToExpansionProfitability}
                 </div>
               </div>
-              <div style={{ color: "#6b7280", fontSize: 11, marginTop: 4 }}>
+              <div style={{ color: "#7d808a", fontSize: 11, marginTop: 4 }}>
                 Months until expansion reaches profitability
               </div>
             </div>
@@ -692,10 +692,10 @@ export function Step13_CurrentFinancials() {
             sub="Monthly net income / revenue"
             color={
               profitMarginPct >= 15
-                ? "#10b981"
+                ? "#1fa971"
                 : profitMarginPct >= 0
-                  ? "#f59e0b"
-                  : "#ef4444"
+                  ? "#e8913a"
+                  : "#e0524f"
             }
             icon={profitMarginPct >= 0 ? "📈" : "📉"}
           />
@@ -703,7 +703,7 @@ export function Step13_CurrentFinancials() {
             label="Monthly Burn Rate"
             value={formatCurrency(monthlyBurnRate)}
             sub="Total monthly expense outflow"
-            color="#f59e0b"
+            color="#e8913a"
             icon="🔥"
           />
           <KpiCard
@@ -722,10 +722,10 @@ export function Step13_CurrentFinancials() {
             }
             color={
               runwayMonths === Infinity
-                ? "#10b981"
+                ? "#1fa971"
                 : runwayMonths >= 6
-                  ? "#60a5fa"
-                  : "#ef4444"
+                  ? "#7fa8de"
+                  : "#e0524f"
             }
             icon="⏱"
           />
@@ -737,7 +737,7 @@ export function Step13_CurrentFinancials() {
                 ? `Requires ${cf.expansionHiringCount} hire${cf.expansionHiringCount !== 1 ? "s" : ""} @ ${formatCurrency(expansionTotalNewSalaries)}/yr`
                 : "No additional headcount required"
             }
-            color="#60a5fa"
+            color="#7fa8de"
             icon="🚀"
           />
         </div>

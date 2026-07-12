@@ -23,6 +23,8 @@ import {
 import { isFlagEnabled } from "../../lib/flags";
 import { runStressTest } from "../../utils/stressTest";
 import type { LBOInputs } from "../../types/fund";
+import { LiveDataBar } from "../MarketData/LiveDataBar";
+import { toM, revenueCAGR, type MarketBundle } from "../../lib/marketData";
 
 const DEFAULT_LBO: LBOInputs = {
   entryEBITDA: 50,
@@ -40,20 +42,20 @@ const EXIT_MULTS = [8, 10, 12, 14, 16, 18, 20];
 const GROWTH_RATES = [-0.05, 0, 0.05, 0.1, 0.15, 0.2];
 
 function moicColor(moic: number): string {
-  if (moic >= 3) return "#34D399";
-  if (moic >= 2) return "#818CF8";
-  if (moic >= 1.5) return "#FCD34D";
-  if (moic >= 1) return "#9CA3AF";
-  return "#F87171";
+  if (moic >= 3) return "#4bcb98";
+  if (moic >= 2) return "#d9be7a";
+  if (moic >= 1.5) return "#eec96a";
+  if (moic >= 1) return "#a6a8b0";
+  return "#ec7e7b";
 }
 
 function irrColor(irr: number | null): string {
-  if (irr === null) return "#6B7280";
-  if (irr >= 0.25) return "#34D399";
-  if (irr >= 0.2) return "#818CF8";
-  if (irr >= 0.15) return "#FCD34D";
-  if (irr >= 0.1) return "#9CA3AF";
-  return "#F87171";
+  if (irr === null) return "#7d808a";
+  if (irr >= 0.25) return "#4bcb98";
+  if (irr >= 0.2) return "#d9be7a";
+  if (irr >= 0.15) return "#eec96a";
+  if (irr >= 0.1) return "#a6a8b0";
+  return "#ec7e7b";
 }
 
 function fmtIRR(irr: number | null): string {
@@ -63,6 +65,31 @@ function fmtIRR(irr: number | null): string {
 
 export function LBOTab() {
   const [lbo, setLBO] = useState<LBOInputs>(DEFAULT_LBO);
+
+  // Map a live market-data bundle onto LBO inputs. IRR/MOIC are scale-invariant,
+  // so the real value is anchoring the multiples + debt rate to the market;
+  // entry EBITDA just clamps into the slider range.
+  function applyLiveData(d: MarketBundle) {
+    const patch: Partial<LBOInputs> = {};
+    const ebitdaM = toM(d.income[0]?.ebitda);
+    if (ebitdaM != null && ebitdaM > 0)
+      patch.entryEBITDA = Math.min(500, Math.max(5, Math.round(ebitdaM)));
+    const evEbitda = d.ratios?.evToEbitda;
+    if (typeof evEbitda === "number" && evEbitda > 0) {
+      const m = Math.min(25, Math.max(4, +evEbitda.toFixed(1)));
+      patch.entryMultiple = m;
+      patch.exitMultiple = m; // flat re-rating baseline; user adjusts
+    }
+    if (typeof d.rates.corpYieldHY === "number")
+      patch.interestRate = +(d.rates.corpYieldHY / 100).toFixed(4);
+    const cagr = revenueCAGR(d.income);
+    if (cagr != null)
+      patch.ebitdaGrowthRate = +Math.min(
+        0.3,
+        Math.max(-0.05, cagr / 100),
+      ).toFixed(3);
+    setLBO((p) => ({ ...p, ...patch }));
+  }
 
   const result = useMemo(() => calculateLBO(lbo), [lbo]);
 
@@ -88,19 +115,19 @@ export function LBOTab() {
     {
       name: "Entry\nEquity",
       value: result.entryEquity,
-      fill: "#6B7280",
+      fill: "#7d808a",
       base: 0,
     },
     {
       name: "EBITDA\nGrowth",
       value: Math.abs(vc.ebitdaGrowth),
-      fill: vc.ebitdaGrowth >= 0 ? "#34D399" : "#F87171",
+      fill: vc.ebitdaGrowth >= 0 ? "#4bcb98" : "#ec7e7b",
       base: result.entryEquity,
     },
     {
       name: "Multiple\nExpansion",
       value: Math.abs(vc.multipleExpansion),
-      fill: vc.multipleExpansion >= 0 ? "#818CF8" : "#F87171",
+      fill: vc.multipleExpansion >= 0 ? "#d9be7a" : "#ec7e7b",
       base:
         result.entryEquity +
         (vc.ebitdaGrowth >= 0 ? vc.ebitdaGrowth : -Math.abs(vc.ebitdaGrowth)),
@@ -108,7 +135,7 @@ export function LBOTab() {
     {
       name: "Debt\nPaydown",
       value: Math.abs(vc.debtPaydown),
-      fill: vc.debtPaydown >= 0 ? "#6EE7B7" : "#F87171",
+      fill: vc.debtPaydown >= 0 ? "#9be0c2" : "#ec7e7b",
       base:
         result.entryEquity +
         (vc.ebitdaGrowth >= 0 ? vc.ebitdaGrowth : -Math.abs(vc.ebitdaGrowth)) +
@@ -119,13 +146,21 @@ export function LBOTab() {
     {
       name: "Exit\nEquity",
       value: result.exitEquity,
-      fill: "#F59E0B",
+      fill: "#e8913a",
       base: 0,
     },
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 space-y-6">
+      {isFlagEnabled("liveData") && (
+        <LiveDataBar
+          accent="#e8913a"
+          border="#2b2d34"
+          onApply={applyLiveData}
+          hint="Auto-fills entry/exit multiple, debt rate & EBITDA growth from a real ticker"
+        />
+      )}
       {/* Educational callout */}
       <div
         className="flex gap-3 p-4 rounded-xl"
@@ -137,10 +172,10 @@ export function LBOTab() {
         <Info
           size={16}
           className="flex-shrink-0 mt-0.5"
-          style={{ color: "#F59E0B" }}
+          style={{ color: "#e8913a" }}
         />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
-          <strong style={{ color: "#F59E0B" }}>Leveraged Buyout (LBO)</strong>{" "}
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
+          <strong style={{ color: "#e8913a" }}>Leveraged Buyout (LBO)</strong>{" "}
           returns come from three sources:{" "}
           <Tooltip
             term="EBITDA Growth"
@@ -171,9 +206,9 @@ export function LBOTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
             Entry & Structure
           </h3>
           <div className="grid grid-cols-2 gap-6">
@@ -236,9 +271,9 @@ export function LBOTab() {
 
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
             Exit Assumptions
           </h3>
           <div className="grid grid-cols-2 gap-6">
@@ -278,33 +313,33 @@ export function LBOTab() {
                 label: "Entry EV",
                 value: formatMillions(result.entryEV),
                 sub: `${lbo.entryMultiple.toFixed(1)}x EBITDA`,
-                color: "#6B7280",
+                color: "#7d808a",
               },
               {
                 label: "Exit EV",
                 value: formatMillions(result.exitEV),
                 sub: `${lbo.exitMultiple.toFixed(1)}x EBITDA`,
-                color: "#34D399",
+                color: "#4bcb98",
               },
               {
                 label: "Entry Equity",
                 value: formatMillions(result.entryEquity),
                 sub: `${((1 - lbo.debtPercent) * 100).toFixed(0)}% of EV`,
-                color: "#818CF8",
+                color: "#d9be7a",
               },
               {
                 label: "Exit Equity",
                 value: formatMillions(result.exitEquity),
                 sub: `After debt repayment`,
-                color: "#6EE7B7",
+                color: "#9be0c2",
               },
             ].map((item) => (
               <div
                 key={item.label}
                 className="rounded-lg p-3"
-                style={{ background: "#0A0F1C", border: "1px solid #1F2937" }}
+                style={{ background: "#0c0d10", border: "1px solid #1b1d22" }}
               >
-                <div className="text-xs" style={{ color: "#6B7280" }}>
+                <div className="text-xs" style={{ color: "#7d808a" }}>
                   {item.label}
                 </div>
                 <div
@@ -313,7 +348,7 @@ export function LBOTab() {
                 >
                   {item.value}
                 </div>
-                <div className="text-xs mt-0.5" style={{ color: "#4B5563" }}>
+                <div className="text-xs mt-0.5" style={{ color: "#3a3d45" }}>
                   {item.sub}
                 </div>
               </div>
@@ -329,25 +364,25 @@ export function LBOTab() {
             label: "Entry EV",
             value: formatMillions(result.entryEV),
             sub: `${lbo.entryMultiple.toFixed(1)}x EBITDA`,
-            color: "#9CA3AF",
+            color: "#a6a8b0",
           },
           {
             label: "Exit EV",
             value: formatMillions(result.exitEV),
             sub: `${lbo.exitMultiple.toFixed(1)}x EBITDA`,
-            color: "#34D399",
+            color: "#4bcb98",
           },
           {
             label: "Entry Equity",
             value: formatMillions(result.entryEquity),
             sub: `${((1 - lbo.debtPercent) * 100).toFixed(0)}% of EV`,
-            color: "#818CF8",
+            color: "#d9be7a",
           },
           {
             label: "Exit Equity",
             value: formatMillions(result.exitEquity),
             sub: "After debt repayment",
-            color: "#6EE7B7",
+            color: "#9be0c2",
           },
           {
             label: "Gross MOIC",
@@ -365,15 +400,15 @@ export function LBOTab() {
           <div
             key={item.label}
             className="rounded-xl p-4"
-            style={{ background: "#111827", border: "1px solid #374151" }}
+            style={{ background: "#141519", border: "1px solid #2b2d34" }}
           >
-            <div className="text-xs mb-1" style={{ color: "#6B7280" }}>
+            <div className="text-xs mb-1" style={{ color: "#7d808a" }}>
               {item.label}
             </div>
             <div className="text-lg font-bold" style={{ color: item.color }}>
               {item.value}
             </div>
-            <div className="text-xs mt-0.5" style={{ color: "#4B5563" }}>
+            <div className="text-xs mt-0.5" style={{ color: "#3a3d45" }}>
               {item.sub}
             </div>
           </div>
@@ -389,7 +424,7 @@ export function LBOTab() {
               background: "rgba(248,113,113,0.1)",
               border: "1px solid rgba(248,113,113,0.35)",
               borderRadius: 8,
-              color: "#F87171",
+              color: "#ec7e7b",
               padding: "8px 16px",
               fontSize: 13,
               fontWeight: 600,
@@ -414,11 +449,11 @@ export function LBOTab() {
             <div>
               <h3
                 className="text-sm font-semibold"
-                style={{ color: "#F87171" }}
+                style={{ color: "#ec7e7b" }}
               >
                 Downside Stress Test
               </h3>
-              <p className="text-xs mt-0.5" style={{ color: "#9CA3AF" }}>
+              <p className="text-xs mt-0.5" style={{ color: "#a6a8b0" }}>
                 EBITDA −15% · Hold +2 yr · Exit multiple −1.0×
               </p>
             </div>
@@ -428,7 +463,7 @@ export function LBOTab() {
                 background: "rgba(248,113,113,0.1)",
                 border: "1px solid rgba(248,113,113,0.25)",
                 borderRadius: 6,
-                color: "#9CA3AF",
+                color: "#a6a8b0",
                 padding: "4px 10px",
                 fontSize: 12,
                 cursor: "pointer",
@@ -445,12 +480,12 @@ export function LBOTab() {
                 {
                   label: "Base IRR",
                   value: formatIRR(result.grossIRR),
-                  color: "#9CA3AF",
+                  color: "#a6a8b0",
                 },
                 {
                   label: "Stressed IRR",
                   value: formatIRR(stressResult.irr),
-                  color: "#F87171",
+                  color: "#ec7e7b",
                 },
                 {
                   label: "IRR Delta",
@@ -460,32 +495,32 @@ export function LBOTab() {
                       : "N/A",
                   color:
                     stressResult.irrDelta === null || stressResult.irrDelta >= 0
-                      ? "#34D399"
-                      : "#F87171",
+                      ? "#4bcb98"
+                      : "#ec7e7b",
                 },
                 {
                   label: "Base MOIC",
                   value: `${result.grossMOIC.toFixed(2)}×`,
-                  color: "#9CA3AF",
+                  color: "#a6a8b0",
                 },
                 {
                   label: "Stressed MOIC",
                   value: `${stressResult.moic.toFixed(2)}×`,
-                  color: "#F87171",
+                  color: "#ec7e7b",
                 },
                 {
                   label: "MOIC Delta",
                   value: `${stressResult.moicDelta >= 0 ? "+" : ""}${stressResult.moicDelta.toFixed(2)}×`,
-                  color: stressResult.moicDelta >= 0 ? "#34D399" : "#F87171",
+                  color: stressResult.moicDelta >= 0 ? "#4bcb98" : "#ec7e7b",
                 },
               ] as const
             ).map((cell) => (
               <div
                 key={cell.label}
                 className="rounded-lg p-3"
-                style={{ background: "#0A0F1C", border: "1px solid #1F2937" }}
+                style={{ background: "#0c0d10", border: "1px solid #1b1d22" }}
               >
-                <div className="text-xs mb-0.5" style={{ color: "#6B7280" }}>
+                <div className="text-xs mb-0.5" style={{ color: "#7d808a" }}>
                   {cell.label}
                 </div>
                 <div
@@ -504,7 +539,7 @@ export function LBOTab() {
             style={{
               background: "rgba(245,158,11,0.07)",
               border: "1px solid rgba(245,158,11,0.2)",
-              color: "#F59E0B",
+              color: "#e8913a",
             }}
           >
             <strong>Biggest driver: </strong>
@@ -556,15 +591,15 @@ export function LBOTab() {
                 sub: "−1.0× shock",
               },
             ].map((item) => (
-              <div key={item.label} style={{ color: "#6B7280" }}>
+              <div key={item.label} style={{ color: "#7d808a" }}>
                 <div>{item.label}</div>
                 <div
                   className="font-semibold mt-0.5"
-                  style={{ color: "#D1D5DB" }}
+                  style={{ color: "#cfd1d6" }}
                 >
                   {item.value}
                 </div>
-                <div style={{ color: "#4B5563" }}>{item.sub}</div>
+                <div style={{ color: "#3a3d45" }}>{item.sub}</div>
               </div>
             ))}
           </div>
@@ -620,12 +655,12 @@ export function LBOTab() {
       {/* Scenario Analysis — Bull / Base / Bear */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           EBITDA Growth Scenarios
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Bull (+5%), Base, Bear (-5%) EBITDA growth — debt sweep runs
           independently for each
         </p>
@@ -636,21 +671,21 @@ export function LBOTab() {
                 key: "bear" as const,
                 label: "Bear Case",
                 icon: "▼",
-                color: "#F87171",
+                color: "#ec7e7b",
                 bg: "rgba(248,113,113,0.07)",
               },
               {
                 key: "base" as const,
                 label: "Base Case",
                 icon: "●",
-                color: "#F59E0B",
+                color: "#e8913a",
                 bg: "rgba(245,158,11,0.07)",
               },
               {
                 key: "bull" as const,
                 label: "Bull Case",
                 icon: "▲",
-                color: "#34D399",
+                color: "#4bcb98",
                 bg: "rgba(52,211,153,0.07)",
               },
             ] as const
@@ -668,7 +703,7 @@ export function LBOTab() {
                   </span>
                   <span
                     className="text-xs font-mono"
-                    style={{ color: "#6B7280" }}
+                    style={{ color: "#7d808a" }}
                   >
                     {(s.growthRate * 100).toFixed(0)}% EBITDA/yr
                   </span>
@@ -682,7 +717,7 @@ export function LBOTab() {
                     { l: "IRR", v: fmtIRR(s.irr) },
                   ].map(({ l, v }) => (
                     <div key={l}>
-                      <div className="text-xs" style={{ color: "#6B7280" }}>
+                      <div className="text-xs" style={{ color: "#7d808a" }}>
                         {l}
                       </div>
                       <div className="text-sm font-semibold" style={{ color }}>
@@ -700,12 +735,12 @@ export function LBOTab() {
       {/* Equity Bridge Waterfall Chart */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Equity Value Bridge — Waterfall
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           From entry equity to exit equity: EBITDA growth, multiple expansion,
           and debt paydown contributions
         </p>
@@ -716,34 +751,34 @@ export function LBOTab() {
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="#1F2937"
+              stroke="#1b1d22"
               vertical={false}
             />
             <XAxis
               dataKey="name"
-              tick={{ fill: "#9CA3AF", fontSize: 11 }}
-              axisLine={{ stroke: "#374151" }}
+              tick={{ fill: "#a6a8b0", fontSize: 11 }}
+              axisLine={{ stroke: "#2b2d34" }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: "#6B7280", fontSize: 10 }}
+              tick={{ fill: "#7d808a", fontSize: 10 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => formatMillions(v)}
             />
             <RechartTooltip
               contentStyle={{
-                background: "#1F2937",
-                border: "1px solid #374151",
+                background: "#1b1d22",
+                border: "1px solid #2b2d34",
                 borderRadius: 8,
-                color: "#F9FAFB",
+                color: "#ece9e2",
                 fontSize: 12,
               }}
               // eslint-disable-next-line @typescript-eslint/no-explicit-any
               formatter={(value: any, _name: any, props: any) => [
                 formatMillions(typeof value === "number" ? value : 0),
-                props.payload?.fill === "#6B7280" ||
-                props.payload?.fill === "#F59E0B"
+                props.payload?.fill === "#7d808a" ||
+                props.payload?.fill === "#e8913a"
                   ? "Equity Value"
                   : "Contribution",
               ]}
@@ -755,21 +790,21 @@ export function LBOTab() {
                 <Cell key={idx} fill={entry.fill} />
               ))}
             </Bar>
-            <ReferenceLine y={0} stroke="#374151" />
+            <ReferenceLine y={0} stroke="#2b2d34" />
           </BarChart>
         </ResponsiveContainer>
         <div className="flex gap-4 mt-2 text-xs flex-wrap">
           {[
-            { color: "#6B7280", label: "Entry/Exit Equity" },
-            { color: "#34D399", label: "EBITDA Growth" },
-            { color: "#818CF8", label: "Multiple Expansion" },
-            { color: "#6EE7B7", label: "Debt Paydown" },
-            { color: "#F87171", label: "Negative contribution" },
+            { color: "#7d808a", label: "Entry/Exit Equity" },
+            { color: "#4bcb98", label: "EBITDA Growth" },
+            { color: "#d9be7a", label: "Multiple Expansion" },
+            { color: "#9be0c2", label: "Debt Paydown" },
+            { color: "#ec7e7b", label: "Negative contribution" },
           ].map((item) => (
             <span
               key={item.label}
               className="flex items-center gap-1"
-              style={{ color: "#6B7280" }}
+              style={{ color: "#7d808a" }}
             >
               <span
                 style={{
@@ -789,12 +824,12 @@ export function LBOTab() {
       {/* Value Creation Bridge */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Value Creation Bridge
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Equity gain of {formatMillions(vc.total)} broken down by source
         </p>
         <div className="space-y-3">
@@ -802,19 +837,19 @@ export function LBOTab() {
             {
               label: "EBITDA Growth",
               value: vc.ebitdaGrowth,
-              color: "#34D399",
+              color: "#4bcb98",
               description: `Earnings grew from ${formatMillions(lbo.entryEBITDA)} to ${formatMillions(lbo.entryEBITDA * Math.pow(1 + lbo.ebitdaGrowthRate, lbo.holdYears))} at entry multiple`,
             },
             {
               label: "Multiple Expansion",
               value: vc.multipleExpansion,
-              color: "#818CF8",
+              color: "#d9be7a",
               description: `Exit at ${lbo.exitMultiple.toFixed(1)}x vs entry at ${lbo.entryMultiple.toFixed(1)}x`,
             },
             {
               label: "Debt Paydown",
               value: vc.debtPaydown,
-              color: "#6EE7B7",
+              color: "#9be0c2",
               description: `Debt reduced from ${formatMillions(result.entryDebt)} to ${formatMillions(result.exitDebt)}`,
             },
           ].map((item) => {
@@ -826,19 +861,19 @@ export function LBOTab() {
                   <div>
                     <span
                       style={{
-                        color: isNeg ? "#F87171" : item.color,
+                        color: isNeg ? "#ec7e7b" : item.color,
                         fontWeight: 600,
                       }}
                     >
                       {item.label}
                     </span>
-                    <span className="ml-2" style={{ color: "#4B5563" }}>
+                    <span className="ml-2" style={{ color: "#3a3d45" }}>
                       {item.description}
                     </span>
                   </div>
                   <span
                     style={{
-                      color: isNeg ? "#F87171" : item.color,
+                      color: isNeg ? "#ec7e7b" : item.color,
                       fontWeight: 700,
                     }}
                   >
@@ -848,17 +883,17 @@ export function LBOTab() {
                 </div>
                 <div
                   className="w-full rounded-full h-2.5"
-                  style={{ background: "#1F2937" }}
+                  style={{ background: "#1b1d22" }}
                 >
                   <div
                     className="h-2.5 rounded-full transition-all duration-500"
                     style={{
                       width: `${pct * 100}%`,
-                      background: isNeg ? "#F87171" : item.color,
+                      background: isNeg ? "#ec7e7b" : item.color,
                     }}
                   />
                 </div>
-                <div className="text-xs" style={{ color: "#4B5563" }}>
+                <div className="text-xs" style={{ color: "#3a3d45" }}>
                   {(pct * 100).toFixed(0)}% of total value creation
                 </div>
               </div>
@@ -867,19 +902,19 @@ export function LBOTab() {
         </div>
 
         {/* Bridge totals */}
-        <div className="mt-4 pt-4 border-t border-[#1F2937] flex justify-between text-sm">
-          <span style={{ color: "#9CA3AF" }}>Entry Equity</span>
-          <span style={{ color: "#6B7280" }}>
+        <div className="mt-4 pt-4 border-t border-[#1b1d22] flex justify-between text-sm">
+          <span style={{ color: "#a6a8b0" }}>Entry Equity</span>
+          <span style={{ color: "#7d808a" }}>
             {formatMillions(result.entryEquity)}
           </span>
         </div>
         <div className="flex justify-between text-sm">
-          <span style={{ color: "#9CA3AF" }}>+ Value Created</span>
-          <span style={{ color: "#34D399" }}>+{formatMillions(vc.total)}</span>
+          <span style={{ color: "#a6a8b0" }}>+ Value Created</span>
+          <span style={{ color: "#4bcb98" }}>+{formatMillions(vc.total)}</span>
         </div>
-        <div className="flex justify-between text-sm font-bold border-t border-[#374151] pt-2 mt-1">
-          <span style={{ color: "#F9FAFB" }}>= Exit Equity</span>
-          <span style={{ color: "#34D399" }}>
+        <div className="flex justify-between text-sm font-bold border-t border-[#2b2d34] pt-2 mt-1">
+          <span style={{ color: "#ece9e2" }}>= Exit Equity</span>
+          <span style={{ color: "#4bcb98" }}>
             {formatMillions(result.exitEquity)}
           </span>
         </div>
@@ -888,15 +923,15 @@ export function LBOTab() {
       {/* Debt Schedule */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
           Debt Amortization Schedule
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #374151" }}>
+              <tr style={{ borderBottom: "1px solid #2b2d34" }}>
                 {[
                   "Year",
                   "Beg. Debt",
@@ -914,7 +949,7 @@ export function LBOTab() {
                     key={h}
                     className="pb-2 text-right first:text-left"
                     style={{
-                      color: "#6B7280",
+                      color: "#7d808a",
                       fontWeight: 600,
                       paddingRight: 12,
                     }}
@@ -928,41 +963,41 @@ export function LBOTab() {
               {result.debtSchedule.slice(0, lbo.holdYears).map((row) => (
                 <tr
                   key={row.year}
-                  style={{ borderBottom: "1px solid #1F2937" }}
+                  style={{ borderBottom: "1px solid #1b1d22" }}
                 >
                   {[
                     { v: `Year ${row.year}`, left: true },
                     { v: formatMillions(row.beginningDebt) },
                     { v: formatMillions(row.ebitda) },
-                    { v: formatMillions(row.fcf), color: "#60A5FA" },
+                    { v: formatMillions(row.fcf), color: "#7fa8de" },
                     {
                       v: `(${formatMillions(row.interest)})`,
-                      color: "#F87171",
+                      color: "#ec7e7b",
                     },
                     {
                       v: `(${formatMillions(row.amortization)})`,
-                      color: "#FCD34D",
+                      color: "#eec96a",
                     },
                     { v: formatMillions(row.endingDebt) },
                     {
                       v: `${row.debtToEBITDA.toFixed(1)}x`,
                       color:
                         row.debtToEBITDA <= 5
-                          ? "#34D399"
+                          ? "#4bcb98"
                           : row.debtToEBITDA <= 7
-                            ? "#FCD34D"
-                            : "#F87171",
+                            ? "#eec96a"
+                            : "#ec7e7b",
                     },
                     {
                       v: row.dscr >= 99 ? "—" : `${row.dscr.toFixed(2)}x`,
                       color:
                         row.dscr >= 1.5
-                          ? "#34D399"
+                          ? "#4bcb98"
                           : row.dscr >= 1.2
-                            ? "#FCD34D"
-                            : "#F87171",
+                            ? "#eec96a"
+                            : "#ec7e7b",
                     },
-                    { v: formatMillions(row.equity), color: "#818CF8" },
+                    { v: formatMillions(row.equity), color: "#d9be7a" },
                     {
                       v: `${row.moic.toFixed(2)}x`,
                       color: moicColor(row.moic),
@@ -972,7 +1007,7 @@ export function LBOTab() {
                       key={ci}
                       className={`py-2 ${cell.left ? "text-left" : "text-right"}`}
                       style={{
-                        color: cell.color ?? "#D1D5DB",
+                        color: cell.color ?? "#cfd1d6",
                         paddingRight: 12,
                       }}
                     >
@@ -989,12 +1024,12 @@ export function LBOTab() {
       {/* Sensitivity Table */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           MOIC Sensitivity
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Exit multiple (rows) × EBITDA growth rate (columns) — hold period:{" "}
           {lbo.holdYears} years
         </p>
@@ -1004,7 +1039,7 @@ export function LBOTab() {
               <tr>
                 <th
                   className="pb-2 pr-3 text-left"
-                  style={{ color: "#6B7280" }}
+                  style={{ color: "#7d808a" }}
                 >
                   Exit × \ Growth
                 </th>
@@ -1012,7 +1047,7 @@ export function LBOTab() {
                   <th
                     key={gr}
                     className="pb-2 px-3 text-center"
-                    style={{ color: "#6B7280" }}
+                    style={{ color: "#7d808a" }}
                   >
                     {(gr * 100).toFixed(0)}%
                   </th>
@@ -1024,7 +1059,7 @@ export function LBOTab() {
                 <tr key={em}>
                   <td
                     className="py-1.5 pr-3 font-semibold"
-                    style={{ color: "#9CA3AF" }}
+                    style={{ color: "#a6a8b0" }}
                   >
                     {em}x
                   </td>
@@ -1046,10 +1081,10 @@ export function LBOTab() {
                           color: moicColor(m),
                           fontWeight: isTarget ? 800 : 500,
                           background: isTarget
-                            ? "rgba(99,102,241,0.15)"
+                            ? "rgba(198, 161, 75,0.15)"
                             : "transparent",
                           border: isTarget
-                            ? "1px solid rgba(99,102,241,0.4)"
+                            ? "1px solid rgba(198, 161, 75,0.4)"
                             : "1px solid transparent",
                         }}
                       >
@@ -1064,11 +1099,11 @@ export function LBOTab() {
         </div>
         <div className="mt-3 flex gap-4 text-xs">
           {[
-            { color: "#34D399", label: "≥3x" },
-            { color: "#818CF8", label: "2–3x" },
-            { color: "#FCD34D", label: "1.5–2x" },
-            { color: "#9CA3AF", label: "1–1.5x" },
-            { color: "#F87171", label: "<1x (loss)" },
+            { color: "#4bcb98", label: "≥3x" },
+            { color: "#d9be7a", label: "2–3x" },
+            { color: "#eec96a", label: "1.5–2x" },
+            { color: "#a6a8b0", label: "1–1.5x" },
+            { color: "#ec7e7b", label: "<1x (loss)" },
           ].map((item) => (
             <span
               key={item.label}
@@ -1093,12 +1128,12 @@ export function LBOTab() {
       {/* Entry Multiple × Exit Multiple → IRR Sensitivity Heatmap */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           IRR Sensitivity: Entry Multiple × Exit Multiple
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Gross IRR (%) across entry and exit EV/EBITDA multiples — hold period:{" "}
           {lbo.holdYears} years, EBITDA growth:{" "}
           {(lbo.ebitdaGrowthRate * 100).toFixed(0)}%/yr
@@ -1109,7 +1144,7 @@ export function LBOTab() {
               <tr>
                 <th
                   className="pb-2 pr-4 text-left"
-                  style={{ color: "#6B7280", minWidth: 80 }}
+                  style={{ color: "#7d808a", minWidth: 80 }}
                 >
                   Entry × \ Exit ×
                 </th>
@@ -1117,7 +1152,7 @@ export function LBOTab() {
                   <th
                     key={xm}
                     className="pb-2 px-3 text-center"
-                    style={{ color: "#6B7280", minWidth: 64 }}
+                    style={{ color: "#7d808a", minWidth: 64 }}
                   >
                     {xm.toFixed(1)}x
                   </th>
@@ -1129,7 +1164,7 @@ export function LBOTab() {
                 <tr key={row.entryMult}>
                   <td
                     className="py-1.5 pr-4 font-semibold"
-                    style={{ color: "#9CA3AF" }}
+                    style={{ color: "#a6a8b0" }}
                   >
                     {row.entryMult.toFixed(1)}x
                   </td>
@@ -1145,10 +1180,10 @@ export function LBOTab() {
                           color: irrColor(irr),
                           fontWeight: isBase ? 800 : 500,
                           background: isBase
-                            ? "rgba(99,102,241,0.15)"
+                            ? "rgba(198, 161, 75,0.15)"
                             : "transparent",
                           border: isBase
-                            ? "1px solid rgba(99,102,241,0.4)"
+                            ? "1px solid rgba(198, 161, 75,0.4)"
                             : "1px solid transparent",
                         }}
                       >
@@ -1163,11 +1198,11 @@ export function LBOTab() {
         </div>
         <div className="mt-3 flex gap-4 text-xs">
           {[
-            { color: "#34D399", label: "≥25% IRR" },
-            { color: "#818CF8", label: "20–25%" },
-            { color: "#FCD34D", label: "15–20%" },
-            { color: "#9CA3AF", label: "10–15%" },
-            { color: "#F87171", label: "<10%" },
+            { color: "#4bcb98", label: "≥25% IRR" },
+            { color: "#d9be7a", label: "20–25%" },
+            { color: "#eec96a", label: "15–20%" },
+            { color: "#a6a8b0", label: "10–15%" },
+            { color: "#ec7e7b", label: "<10%" },
           ].map((item) => (
             <span
               key={item.label}

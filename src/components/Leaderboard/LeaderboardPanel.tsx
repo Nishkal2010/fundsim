@@ -62,9 +62,9 @@ function timeAgo(isoStr: string): string {
 const SIM_COLORS: Record<string, { bg: string; text: string; border: string }> =
   {
     pe: {
-      bg: "rgba(99,102,241,0.15)",
-      text: "#818CF8",
-      border: "rgba(99,102,241,0.3)",
+      bg: "rgba(198, 161, 75,0.15)",
+      text: "#d9be7a",
+      border: "rgba(198, 161, 75,0.3)",
     },
     vc: {
       bg: "rgba(168,85,247,0.15)",
@@ -72,15 +72,15 @@ const SIM_COLORS: Record<string, { bg: string; text: string; border: string }> =
       border: "rgba(168,85,247,0.3)",
     },
     ib: {
-      bg: "rgba(16,185,129,0.15)",
-      text: "#34D399",
-      border: "rgba(16,185,129,0.3)",
+      bg: "rgba(31, 169, 113,0.15)",
+      text: "#4bcb98",
+      border: "rgba(31, 169, 113,0.3)",
     },
   };
 
 const RANK_STYLES: Record<number, { color: string; label: string }> = {
-  1: { color: "#F59E0B", label: "1st" },
-  2: { color: "#9CA3AF", label: "2nd" },
+  1: { color: "#e8913a", label: "1st" },
+  2: { color: "#a6a8b0", label: "2nd" },
   3: { color: "#B45309", label: "3rd" },
 };
 
@@ -88,12 +88,12 @@ function SkeletonRow() {
   return (
     <div
       className="flex items-center gap-3 px-4 py-3"
-      style={{ borderBottom: "1px solid #1F2937" }}
+      style={{ borderBottom: "1px solid #1b1d22" }}
     >
-      <div className="w-6 h-4 rounded" style={{ background: "#374151" }} />
-      <div className="flex-1 h-4 rounded" style={{ background: "#374151" }} />
-      <div className="w-24 h-4 rounded" style={{ background: "#374151" }} />
-      <div className="w-16 h-4 rounded" style={{ background: "#374151" }} />
+      <div className="w-6 h-4 rounded" style={{ background: "#2b2d34" }} />
+      <div className="flex-1 h-4 rounded" style={{ background: "#2b2d34" }} />
+      <div className="w-24 h-4 rounded" style={{ background: "#2b2d34" }} />
+      <div className="w-16 h-4 rounded" style={{ background: "#2b2d34" }} />
     </div>
   );
 }
@@ -176,8 +176,8 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
     >
       <div
         style={{
-          background: "#0F172A",
-          border: "1px solid #1E293B",
+          background: "#101216",
+          border: "1px solid #1b1d22",
           borderRadius: 12,
           width: "100%",
           maxWidth: 680,
@@ -194,15 +194,15 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "16px 20px",
-            borderBottom: "1px solid #1E293B",
+            borderBottom: "1px solid #1b1d22",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Trophy size={18} color="#F59E0B" />
-            <span style={{ color: "#F9FAFB", fontWeight: 600, fontSize: 16 }}>
+            <Trophy size={18} color="#e8913a" />
+            <span style={{ color: "#ece9e2", fontWeight: 600, fontSize: 16 }}>
               Deal Challenge Leaderboard
             </span>
-            <span style={{ color: "#6B7280", fontSize: 12 }}>
+            <span style={{ color: "#7d808a", fontSize: 12 }}>
               {WEEKLY_SCENARIO.weekId}
             </span>
           </div>
@@ -213,7 +213,7 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#6B7280",
+              color: "#7d808a",
               padding: 4,
               borderRadius: 6,
             }}
@@ -228,8 +228,8 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
             display: "grid",
             gridTemplateColumns: "40px 1fr 160px 80px",
             padding: "8px 20px",
-            borderBottom: "1px solid #1E293B",
-            color: "#6B7280",
+            borderBottom: "1px solid #1b1d22",
+            color: "#7d808a",
             fontSize: 11,
             fontWeight: 600,
             textTransform: "uppercase",
@@ -261,11 +261,11 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
                 justifyContent: "center",
                 gap: 8,
                 padding: "48px 20px",
-                color: "#6B7280",
+                color: "#7d808a",
                 fontSize: 14,
               }}
             >
-              <Trophy size={36} color="#374151" />
+              <Trophy size={36} color="#2b2d34" />
               <span>No deals shared this week yet — be the first!</span>
             </div>
           )}
@@ -284,7 +284,7 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
                     gridTemplateColumns: "40px 1fr 160px 80px",
                     alignItems: "center",
                     padding: "10px 20px",
-                    borderBottom: "1px solid #1E293B",
+                    borderBottom: "1px solid #1b1d22",
                     background:
                       rank <= 3 ? "rgba(245,158,11,0.03)" : "transparent",
                   }}
@@ -294,7 +294,7 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
                     style={{
                       fontWeight: 700,
                       fontSize: rank <= 3 ? 14 : 13,
-                      color: rankStyle?.color ?? "#4B5563",
+                      color: rankStyle?.color ?? "#3a3d45",
                       fontFamily: "monospace",
                     }}
                   >
@@ -320,7 +320,7 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
                     >
                       {row.simulator}
                     </span>
-                    <span style={{ color: "#D1D5DB", fontSize: 13 }}>
+                    <span style={{ color: "#cfd1d6", fontSize: 13 }}>
                       {tabLabel(row.simulator, row.tab)}
                     </span>
                   </div>
@@ -331,14 +331,14 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
                   >
                     <span
                       style={{
-                        color: "#F9FAFB",
+                        color: "#ece9e2",
                         fontSize: 13,
                         fontWeight: 600,
                       }}
                     >
                       {row.keyMetricValue}
                     </span>
-                    <span style={{ color: "#6B7280", fontSize: 11 }}>
+                    <span style={{ color: "#7d808a", fontSize: 11 }}>
                       {row.keyMetricLabel}
                     </span>
                   </div>
@@ -346,7 +346,7 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
                   {/* Time */}
                   <span
                     style={{
-                      color: "#6B7280",
+                      color: "#7d808a",
                       fontSize: 12,
                       textAlign: "right",
                     }}
@@ -362,7 +362,7 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
         <div
           style={{
             padding: "12px 20px",
-            borderTop: "1px solid #1E293B",
+            borderTop: "1px solid #1b1d22",
             display: "flex",
             justifyContent: "flex-end",
           }}
@@ -375,9 +375,9 @@ export function LeaderboardPanel({ onClose }: { onClose: () => void }) {
               gap: 6,
               padding: "7px 16px",
               borderRadius: 8,
-              background: "rgba(99,102,241,0.15)",
-              border: "1px solid rgba(99,102,241,0.35)",
-              color: "#818CF8",
+              background: "rgba(198, 161, 75,0.15)",
+              border: "1px solid rgba(198, 161, 75,0.35)",
+              color: "#d9be7a",
               fontSize: 13,
               fontWeight: 500,
               cursor: "pointer",

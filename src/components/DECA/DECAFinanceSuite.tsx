@@ -539,7 +539,7 @@ export function DECAFinanceSuite() {
       <div
         className="min-h-screen"
         style={{
-          background: "#0a0f1e",
+          background: "#0c0d10",
           fontFamily: "'IBM Plex Sans', 'DM Sans', sans-serif",
         }}
       >

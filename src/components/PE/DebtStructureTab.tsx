@@ -24,7 +24,7 @@ const DEFAULT_TRANCHES: Tranche[] = [
     id: "rcf",
     name: "Revolving Credit Facility",
     abbrev: "RCF",
-    color: "#374151",
+    color: "#2b2d34",
     sizeMult: 0.5,
     rate: 6.5,
     maturity: 5,
@@ -37,7 +37,7 @@ const DEFAULT_TRANCHES: Tranche[] = [
     id: "tla",
     name: "Term Loan A (Institutional)",
     abbrev: "TLA",
-    color: "#818CF8",
+    color: "#d9be7a",
     sizeMult: 3.0,
     rate: 7.0,
     maturity: 7,
@@ -51,7 +51,7 @@ const DEFAULT_TRANCHES: Tranche[] = [
     id: "sl",
     name: "Second Lien / Unitranche",
     abbrev: "2L",
-    color: "#A78BFA",
+    color: "#d9be7a",
     sizeMult: 1.5,
     rate: 10.5,
     maturity: 8,
@@ -65,7 +65,7 @@ const DEFAULT_TRANCHES: Tranche[] = [
     id: "mezz",
     name: "Mezzanine / Subordinated",
     abbrev: "MEZZ",
-    color: "#F59E0B",
+    color: "#e8913a",
     sizeMult: 1.0,
     rate: 13.0,
     maturity: 10,
@@ -164,10 +164,10 @@ export function DebtStructureTab() {
         <Info
           size={16}
           className="flex-shrink-0 mt-0.5"
-          style={{ color: "#F59E0B" }}
+          style={{ color: "#e8913a" }}
         />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
-          <strong style={{ color: "#F59E0B" }}>Debt Structure</strong> — PE
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
+          <strong style={{ color: "#e8913a" }}>Debt Structure</strong> — PE
           firms use a{" "}
           <Tooltip
             term="Capital Stack"
@@ -205,9 +205,9 @@ export function DebtStructureTab() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
             Transaction Parameters
           </h3>
           <div className="grid grid-cols-2 gap-5">
@@ -239,13 +239,13 @@ export function DebtStructureTab() {
               onChange={setEquityPct}
             />
             <div className="flex flex-col gap-1">
-              <div className="text-xs text-[#9CA3AF] uppercase tracking-wide font-medium">
+              <div className="text-xs text-[#a6a8b0] uppercase tracking-wide font-medium">
                 Enterprise Value
               </div>
-              <div className="text-lg font-bold" style={{ color: "#818CF8" }}>
+              <div className="text-lg font-bold" style={{ color: "#d9be7a" }}>
                 {formatMillions(enterpriseValue)}
               </div>
-              <div className="text-xs" style={{ color: "#4B5563" }}>
+              <div className="text-xs" style={{ color: "#3a3d45" }}>
                 {entryMultiple.toFixed(1)}x × {formatMillions(ebitda)}
               </div>
             </div>
@@ -254,45 +254,45 @@ export function DebtStructureTab() {
 
         <div
           className="rounded-xl p-5"
-          style={{ background: "#111827", border: "1px solid #374151" }}
+          style={{ background: "#141519", border: "1px solid #2b2d34" }}
         >
-          <h3 className="text-sm font-semibold text-[#F9FAFB] mb-3">
+          <h3 className="text-sm font-semibold text-[#ece9e2] mb-3">
             Sources & Uses
           </h3>
           <div className="space-y-2 text-xs">
-            <div className="font-bold text-[#9CA3AF] uppercase tracking-wide pb-1 border-b border-[#374151]">
+            <div className="font-bold text-[#a6a8b0] uppercase tracking-wide pb-1 border-b border-[#2b2d34]">
               USES
             </div>
             {[
               {
                 label: "Purchase Price (EV)",
                 value: enterpriseValue,
-                color: "#F9FAFB",
+                color: "#ece9e2",
               },
               {
                 label: "Transaction Fees (~1.5%)",
                 value: enterpriseValue * 0.015,
-                color: "#F87171",
+                color: "#ec7e7b",
               },
               {
                 label: "OID & Financing Fees (~1%)",
                 value: totalDebt * 0.01,
-                color: "#F87171",
+                color: "#ec7e7b",
               },
               {
                 label: "Total Uses",
                 value:
                   enterpriseValue + enterpriseValue * 0.015 + totalDebt * 0.01,
-                color: "#34D399",
+                color: "#4bcb98",
                 bold: true,
               },
             ].map((row) => (
               <div
                 key={row.label}
                 className="flex justify-between py-0.5"
-                style={{ borderBottom: "1px solid #1F2937" }}
+                style={{ borderBottom: "1px solid #1b1d22" }}
               >
-                <span style={{ color: "#6B7280" }}>{row.label}</span>
+                <span style={{ color: "#7d808a" }}>{row.label}</span>
                 <span
                   style={{
                     color: row.color,
@@ -303,33 +303,33 @@ export function DebtStructureTab() {
                 </span>
               </div>
             ))}
-            <div className="font-bold text-[#9CA3AF] uppercase tracking-wide pt-2 pb-1 border-b border-[#374151]">
+            <div className="font-bold text-[#a6a8b0] uppercase tracking-wide pt-2 pb-1 border-b border-[#2b2d34]">
               SOURCES
             </div>
             {[
-              { label: "Sponsor Equity", value: equityValue, color: "#818CF8" },
+              { label: "Sponsor Equity", value: equityValue, color: "#d9be7a" },
               {
                 label: "Senior Debt (TLA)",
                 value: tranches.find((t) => t.id === "tla")!.sizeMult * ebitda,
-                color: "#818CF8",
+                color: "#d9be7a",
               },
               {
                 label: "Second Lien",
                 value: tranches.find((t) => t.id === "sl")!.sizeMult * ebitda,
-                color: "#A78BFA",
+                color: "#d9be7a",
               },
               {
                 label: "Mezzanine",
                 value: tranches.find((t) => t.id === "mezz")!.sizeMult * ebitda,
-                color: "#F59E0B",
+                color: "#e8913a",
               },
             ].map((row) => (
               <div
                 key={row.label}
                 className="flex justify-between py-0.5"
-                style={{ borderBottom: "1px solid #1F2937" }}
+                style={{ borderBottom: "1px solid #1b1d22" }}
               >
-                <span style={{ color: "#6B7280" }}>{row.label}</span>
+                <span style={{ color: "#7d808a" }}>{row.label}</span>
                 <span style={{ color: row.color }}>
                   {formatMillions(row.value)}
                 </span>
@@ -388,18 +388,18 @@ export function DebtStructureTab() {
       {/* Tranche Configuration */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Debt Tranche Configuration
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Adjust sizing and pricing for each tranche in the capital stack
         </p>
 
         {/* Visual stack */}
         <div className="flex items-end gap-2 mb-6 h-32">
-          <div className="text-xs text-[#4B5563] mr-2 flex flex-col justify-between h-full py-1">
+          <div className="text-xs text-[#3a3d45] mr-2 flex flex-col justify-between h-full py-1">
             <span>Senior</span>
             <span>Junior</span>
           </div>
@@ -407,7 +407,7 @@ export function DebtStructureTab() {
             {
               label: "Equity",
               value: equityValue,
-              color: "#34D399",
+              color: "#4bcb98",
               pct: equityValue / enterpriseValue,
             },
             ...result.sized.map((t) => ({
@@ -428,13 +428,13 @@ export function DebtStructureTab() {
                   style={{
                     height: `${Math.max(item.pct * 120, 20)}px`,
                     background: item.color,
-                    color: "#0A0F1C",
+                    color: "#0c0d10",
                     opacity: 0.85,
                   }}
                 >
                   {item.label}
                 </div>
-                <span className="text-xs" style={{ color: "#6B7280" }}>
+                <span className="text-xs" style={{ color: "#7d808a" }}>
                   {formatMillions(item.value)}
                 </span>
               </div>
@@ -449,7 +449,7 @@ export function DebtStructureTab() {
               key={t.id}
               className="rounded-lg p-4 mb-3"
               style={{
-                background: "#0A0F1C",
+                background: "#0c0d10",
                 border: `1px solid ${t.color}30`,
               }}
             >
@@ -463,12 +463,12 @@ export function DebtStructureTab() {
                   </span>
                   <span
                     className="text-sm font-semibold"
-                    style={{ color: "#F9FAFB" }}
+                    style={{ color: "#ece9e2" }}
                   >
                     {t.name}
                   </span>
                 </div>
-                <div className="text-xs" style={{ color: "#6B7280" }}>
+                <div className="text-xs" style={{ color: "#7d808a" }}>
                   {formatMillions(t.sizeMult * ebitda)} ·{" "}
                   {t.sizeMult.toFixed(1)}x EBITDA
                 </div>
@@ -502,7 +502,7 @@ export function DebtStructureTab() {
                   onChange={(v) => setTranche(t.id, "amortPct", v)}
                 />
               </div>
-              <div className="flex gap-4 text-xs" style={{ color: "#4B5563" }}>
+              <div className="flex gap-4 text-xs" style={{ color: "#3a3d45" }}>
                 <span>Maturity: {t.maturity}yr</span>
                 <span>
                   Annual Interest:{" "}
@@ -517,19 +517,19 @@ export function DebtStructureTab() {
       {/* Debt Capacity Analysis */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Debt Capacity Analysis
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Maximum leverage lenders will underwrite — DSCR and coverage
           requirements at different debt loads
         </p>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #374151" }}>
+              <tr style={{ borderBottom: "1px solid #2b2d34" }}>
                 {[
                   "Leverage",
                   "Total Debt",
@@ -542,7 +542,7 @@ export function DebtStructureTab() {
                     key={h}
                     className="pb-2 text-right first:text-left"
                     style={{
-                      color: "#6B7280",
+                      color: "#7d808a",
                       fontWeight: 600,
                       paddingRight: 12,
                     }}
@@ -565,27 +565,27 @@ export function DebtStructureTab() {
                   <tr
                     key={row.mult}
                     style={{
-                      borderBottom: "1px solid #1F2937",
+                      borderBottom: "1px solid #1b1d22",
                       background: isTarget
-                        ? "rgba(99,102,241,0.06)"
+                        ? "rgba(198, 161, 75,0.06)"
                         : "transparent",
                     }}
                   >
                     <td
                       className="py-2 text-left font-semibold"
-                      style={{ color: "#D1D5DB", paddingRight: 12 }}
+                      style={{ color: "#cfd1d6", paddingRight: 12 }}
                     >
                       {row.mult.toFixed(0)}x {isTarget && "◀"}
                     </td>
                     <td
                       className="py-2 text-right"
-                      style={{ color: "#9CA3AF", paddingRight: 12 }}
+                      style={{ color: "#a6a8b0", paddingRight: 12 }}
                     >
                       {formatMillions(row.debt)}
                     </td>
                     <td
                       className="py-2 text-right"
-                      style={{ color: "#F87171", paddingRight: 12 }}
+                      style={{ color: "#ec7e7b", paddingRight: 12 }}
                     >
                       {formatMillions(row.interest)}
                     </td>
@@ -594,10 +594,10 @@ export function DebtStructureTab() {
                       style={{
                         color:
                           row.dscr >= 1.2
-                            ? "#34D399"
+                            ? "#4bcb98"
                             : row.dscr >= 1.0
-                              ? "#F59E0B"
-                              : "#F87171",
+                              ? "#e8913a"
+                              : "#ec7e7b",
                         paddingRight: 12,
                       }}
                     >
@@ -608,10 +608,10 @@ export function DebtStructureTab() {
                       style={{
                         color:
                           row.coverage >= 2.0
-                            ? "#34D399"
+                            ? "#4bcb98"
                             : row.coverage >= 1.5
-                              ? "#F59E0B"
-                              : "#F87171",
+                              ? "#e8913a"
+                              : "#ec7e7b",
                         paddingRight: 12,
                       }}
                     >
@@ -622,10 +622,10 @@ export function DebtStructureTab() {
                       style={{
                         color:
                           status === "Bankable"
-                            ? "#34D399"
+                            ? "#4bcb98"
                             : status === "Tight"
-                              ? "#F59E0B"
-                              : "#F87171",
+                              ? "#e8913a"
+                              : "#ec7e7b",
                         paddingRight: 12,
                         fontWeight: 600,
                       }}
@@ -671,15 +671,15 @@ export function DebtStructureTab() {
             <div
               key={box.label}
               className="p-3 rounded-lg"
-              style={{ background: "#0A0F1C", border: "1px solid #1F2937" }}
+              style={{ background: "#0c0d10", border: "1px solid #1b1d22" }}
             >
-              <div className="font-bold mb-2" style={{ color: "#F59E0B" }}>
+              <div className="font-bold mb-2" style={{ color: "#e8913a" }}>
                 {box.label}
               </div>
               {box.items.map((item) => (
                 <div key={item} className="flex items-start gap-1.5 py-0.5">
-                  <span style={{ color: "#374151" }}>·</span>
-                  <span style={{ color: "#6B7280" }}>{item}</span>
+                  <span style={{ color: "#2b2d34" }}>·</span>
+                  <span style={{ color: "#7d808a" }}>{item}</span>
                 </div>
               ))}
             </div>

@@ -21,32 +21,32 @@ export function DistributionTable({ data, inputs }: DistributionTableProps) {
   return (
     <div
       className="rounded-xl overflow-hidden"
-      style={{ border: "1px solid #374151" }}
+      style={{ border: "1px solid #2b2d34" }}
     >
       <div
         className="px-5 py-3"
-        style={{ background: "#1F2937", borderBottom: "1px solid #374151" }}
+        style={{ background: "#1b1d22", borderBottom: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB]">
+        <h3 className="text-sm font-semibold text-[#ece9e2]">
           LP vs GP Summary
         </h3>
       </div>
-      <div style={{ background: "#111827" }}>
+      <div style={{ background: "#141519" }}>
         <table className="w-full text-xs">
           <thead>
-            <tr style={{ borderBottom: "1px solid #374151" }}>
-              <th className="px-5 py-3 text-left text-[10px] uppercase tracking-wider font-semibold text-[#6B7280]">
+            <tr style={{ borderBottom: "1px solid #2b2d34" }}>
+              <th className="px-5 py-3 text-left text-[10px] uppercase tracking-wider font-semibold text-[#7d808a]">
                 Metric
               </th>
               <th
                 className="px-5 py-3 text-right text-[10px] uppercase tracking-wider font-semibold"
-                style={{ color: "#10B981" }}
+                style={{ color: "#1fa971" }}
               >
                 Limited Partners
               </th>
               <th
                 className="px-5 py-3 text-right text-[10px] uppercase tracking-wider font-semibold"
-                style={{ color: "#818CF8" }}
+                style={{ color: "#d9be7a" }}
               >
                 General Partner
               </th>
@@ -110,20 +110,20 @@ export function DistributionTable({ data, inputs }: DistributionTableProps) {
               <tr
                 key={row.label}
                 style={{
-                  background: i % 2 === 0 ? "#111827" : "#0D1420",
-                  borderBottom: "1px solid #1F2937",
+                  background: i % 2 === 0 ? "#141519" : "#0e1014",
+                  borderBottom: "1px solid #1b1d22",
                 }}
               >
-                <td className="px-5 py-2.5 text-[#9CA3AF]">{row.label}</td>
+                <td className="px-5 py-2.5 text-[#a6a8b0]">{row.label}</td>
                 <td
                   className="px-5 py-2.5 text-right tabular-nums"
-                  style={{ color: "#10B981" }}
+                  style={{ color: "#1fa971" }}
                 >
                   {row.lp}
                 </td>
                 <td
                   className="px-5 py-2.5 text-right tabular-nums"
-                  style={{ color: "#818CF8" }}
+                  style={{ color: "#d9be7a" }}
                 >
                   {row.gp}
                 </td>

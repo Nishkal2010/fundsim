@@ -127,7 +127,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex" style={{ background: "#0A0F1C" }}>
+    <div className="min-h-screen flex" style={{ background: "#0c0d10" }}>
       {/* Left branding panel */}
       <motion.div
         initial={{ opacity: 0, x: -40 }}
@@ -136,12 +136,12 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
         className="hidden lg:flex flex-col justify-between w-1/2 p-12"
         style={{
           background:
-            "linear-gradient(135deg, #111827 0%, #0A0F1C 60%, #0f1729 100%)",
+            "linear-gradient(135deg, #141519 0%, #0c0d10 60%, #0f1729 100%)",
         }}
       >
         <div className="flex items-center gap-3">
           <FundSimLogo size={36} />
-          <span className="font-serif text-2xl" style={{ color: "#F9FAFB" }}>
+          <span className="font-serif text-2xl" style={{ color: "#ece9e2" }}>
             FundSim
           </span>
         </div>
@@ -152,7 +152,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
             className="font-serif mb-6 leading-tight"
-            style={{ fontSize: "42px", color: "#F9FAFB" }}
+            style={{ fontSize: "42px", color: "#ece9e2" }}
           >
             Model the entire lifecycle of a PE/VC fund.
           </motion.h1>
@@ -160,7 +160,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.6 }}
-            style={{ fontSize: "16px", color: "#9CA3AF", lineHeight: "1.7" }}
+            style={{ fontSize: "16px", color: "#a6a8b0", lineHeight: "1.7" }}
           >
             From capital calls to carried interest — simulate waterfall
             distributions, visualize the J-curve, and calculate real fund
@@ -183,21 +183,21 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                 <div
                   className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
                   style={{
-                    background: "rgba(99,102,241,0.2)",
-                    border: "1px solid #6366F1",
+                    background: "rgba(198, 161, 75,0.2)",
+                    border: "1px solid #c6a14b",
                   }}
                 >
                   <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                     <path
                       d="M1 4L3.5 6.5L9 1"
-                      stroke="#6366F1"
+                      stroke="#c6a14b"
                       strokeWidth="1.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                   </svg>
                 </div>
-                <span style={{ fontSize: "14px", color: "#9CA3AF" }}>{f}</span>
+                <span style={{ fontSize: "14px", color: "#a6a8b0" }}>{f}</span>
               </li>
             ))}
           </motion.ul>
@@ -206,14 +206,14 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
         <div
           className="p-6 rounded-xl"
           style={{
-            background: "rgba(99,102,241,0.08)",
-            border: "1px solid rgba(99,102,241,0.2)",
+            background: "rgba(198, 161, 75,0.08)",
+            border: "1px solid rgba(198, 161, 75,0.2)",
           }}
         >
           <p
             style={{
               fontSize: "14px",
-              color: "#9CA3AF",
+              color: "#a6a8b0",
               fontStyle: "italic",
               lineHeight: "1.6",
             }}
@@ -225,7 +225,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
             className="mt-3"
             style={{
               fontSize: "12px",
-              color: "#6B7280",
+              color: "#7d808a",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
             }}
@@ -246,7 +246,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
           {/* Mobile logo */}
           <div className="flex items-center gap-3 mb-10 lg:hidden">
             <FundSimLogo size={32} />
-            <span className="font-serif text-xl" style={{ color: "#F9FAFB" }}>
+            <span className="font-serif text-xl" style={{ color: "#ece9e2" }}>
               FundSim
             </span>
           </div>
@@ -254,11 +254,11 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
           <div className="mb-8">
             <h2
               className="font-serif mb-2"
-              style={{ fontSize: "32px", color: "#F9FAFB" }}
+              style={{ fontSize: "32px", color: "#ece9e2" }}
             >
               {mode === "login" ? "Welcome back." : "Create your account."}
             </h2>
-            <p style={{ fontSize: "14px", color: "#9CA3AF" }}>
+            <p style={{ fontSize: "14px", color: "#a6a8b0" }}>
               {mode === "login"
                 ? "Sign in to restore your saved progress."
                 : "Start modeling PE/VC fund economics for free."}
@@ -271,7 +271,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
             className="w-full flex items-center justify-center gap-3 py-3 rounded-xl font-medium transition-all mb-4"
             style={{
               background: "#ffffff",
-              color: "#1F2937",
+              color: "#1b1d22",
               fontSize: "14px",
               border: "none",
               cursor: "pointer",
@@ -285,11 +285,11 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
 
           {/* Divider */}
           <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px" style={{ background: "#374151" }} />
-            <span style={{ fontSize: "12px", color: "#6B7280" }}>
+            <div className="flex-1 h-px" style={{ background: "#2b2d34" }} />
+            <span style={{ fontSize: "12px", color: "#7d808a" }}>
               or continue with email
             </span>
-            <div className="flex-1 h-px" style={{ background: "#374151" }} />
+            <div className="flex-1 h-px" style={{ background: "#2b2d34" }} />
           </div>
 
           {/* Success message */}
@@ -303,8 +303,8 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                 border: "1px solid rgba(34,197,94,0.3)",
               }}
             >
-              <CheckCircle size={15} color="#22C55E" />
-              <span style={{ fontSize: "13px", color: "#22C55E" }}>
+              <CheckCircle size={15} color="#3cb371" />
+              <span style={{ fontSize: "13px", color: "#3cb371" }}>
                 {success}
               </span>
             </motion.div>
@@ -317,12 +317,12 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
               animate={{ opacity: 1, y: 0 }}
               className="flex items-center gap-2 mb-5 p-3 rounded-lg"
               style={{
-                background: "rgba(239,68,68,0.1)",
-                border: "1px solid rgba(239,68,68,0.3)",
+                background: "rgba(224, 82, 79,0.1)",
+                border: "1px solid rgba(224, 82, 79,0.3)",
               }}
             >
-              <AlertCircle size={15} color="#EF4444" />
-              <span style={{ fontSize: "13px", color: "#EF4444" }}>
+              <AlertCircle size={15} color="#e0524f" />
+              <span style={{ fontSize: "13px", color: "#e0524f" }}>
                 {error}
               </span>
             </motion.div>
@@ -336,7 +336,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                   className="block mb-1.5"
                   style={{
                     fontSize: "12px",
-                    color: "#6B7280",
+                    color: "#7d808a",
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
                     fontWeight: 500,
@@ -351,13 +351,13 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                   placeholder="Your name"
                   className="w-full px-4 py-3 rounded-xl outline-none transition-all"
                   style={{
-                    background: "#1F2937",
-                    border: "1px solid #374151",
-                    color: "#F9FAFB",
+                    background: "#1b1d22",
+                    border: "1px solid #2b2d34",
+                    color: "#ece9e2",
                     fontSize: "14px",
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = "#6366F1")}
-                  onBlur={(e) => (e.target.style.borderColor = "#374151")}
+                  onFocus={(e) => (e.target.style.borderColor = "#c6a14b")}
+                  onBlur={(e) => (e.target.style.borderColor = "#2b2d34")}
                 />
               </div>
             )}
@@ -367,7 +367,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                 className="block mb-1.5"
                 style={{
                   fontSize: "12px",
-                  color: "#6B7280",
+                  color: "#7d808a",
                   textTransform: "uppercase",
                   letterSpacing: "0.05em",
                   fontWeight: 500,
@@ -378,7 +378,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
               <div className="relative">
                 <Mail
                   size={15}
-                  color="#6B7280"
+                  color="#7d808a"
                   style={{
                     position: "absolute",
                     left: "14px",
@@ -394,13 +394,13 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                   placeholder="you@example.com"
                   className="w-full pl-10 pr-4 py-3 rounded-xl outline-none transition-all"
                   style={{
-                    background: "#1F2937",
-                    border: "1px solid #374151",
-                    color: "#F9FAFB",
+                    background: "#1b1d22",
+                    border: "1px solid #2b2d34",
+                    color: "#ece9e2",
                     fontSize: "14px",
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = "#6366F1")}
-                  onBlur={(e) => (e.target.style.borderColor = "#374151")}
+                  onFocus={(e) => (e.target.style.borderColor = "#c6a14b")}
+                  onBlur={(e) => (e.target.style.borderColor = "#2b2d34")}
                 />
               </div>
             </div>
@@ -410,7 +410,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                 className="block mb-1.5"
                 style={{
                   fontSize: "12px",
-                  color: "#6B7280",
+                  color: "#7d808a",
                   textTransform: "uppercase",
                   letterSpacing: "0.05em",
                   fontWeight: 500,
@@ -421,7 +421,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
               <div className="relative">
                 <Lock
                   size={15}
-                  color="#6B7280"
+                  color="#7d808a"
                   style={{
                     position: "absolute",
                     left: "14px",
@@ -439,13 +439,13 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                   }
                   className="w-full pl-10 pr-10 py-3 rounded-xl outline-none transition-all"
                   style={{
-                    background: "#1F2937",
-                    border: "1px solid #374151",
-                    color: "#F9FAFB",
+                    background: "#1b1d22",
+                    border: "1px solid #2b2d34",
+                    color: "#ece9e2",
                     fontSize: "14px",
                   }}
-                  onFocus={(e) => (e.target.style.borderColor = "#6366F1")}
-                  onBlur={(e) => (e.target.style.borderColor = "#374151")}
+                  onFocus={(e) => (e.target.style.borderColor = "#c6a14b")}
+                  onBlur={(e) => (e.target.style.borderColor = "#2b2d34")}
                 />
                 <button
                   type="button"
@@ -462,9 +462,9 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                   }}
                 >
                   {showPassword ? (
-                    <EyeOff size={15} color="#6B7280" />
+                    <EyeOff size={15} color="#7d808a" />
                   ) : (
-                    <Eye size={15} color="#6B7280" />
+                    <Eye size={15} color="#7d808a" />
                   )}
                 </button>
               </div>
@@ -475,7 +475,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
               disabled={loading}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-medium transition-all"
               style={{
-                background: "linear-gradient(135deg, #6366F1, #8B5CF6)",
+                background: "linear-gradient(135deg, #c6a14b, #c6a14b)",
                 color: "white",
                 fontSize: "15px",
                 cursor: loading ? "not-allowed" : "pointer",
@@ -510,9 +510,9 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
 
           {/* Demo access */}
           <div className="flex items-center gap-3 my-4">
-            <div className="flex-1 h-px" style={{ background: "#374151" }} />
-            <span style={{ fontSize: "12px", color: "#6B7280" }}>or</span>
-            <div className="flex-1 h-px" style={{ background: "#374151" }} />
+            <div className="flex-1 h-px" style={{ background: "#2b2d34" }} />
+            <span style={{ fontSize: "12px", color: "#7d808a" }}>or</span>
+            <div className="flex-1 h-px" style={{ background: "#2b2d34" }} />
           </div>
 
           <button
@@ -521,20 +521,20 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
             className="w-full py-3 rounded-xl font-medium transition-all"
             style={{
               background: "transparent",
-              border: "1px solid #374151",
-              color: "#9CA3AF",
+              border: "1px solid #2b2d34",
+              color: "#a6a8b0",
               fontSize: "14px",
               cursor: loading ? "not-allowed" : "pointer",
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLButtonElement).style.borderColor =
-                "#6366F1";
-              (e.currentTarget as HTMLButtonElement).style.color = "#F9FAFB";
+                "#c6a14b";
+              (e.currentTarget as HTMLButtonElement).style.color = "#ece9e2";
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLButtonElement).style.borderColor =
-                "#374151";
-              (e.currentTarget as HTMLButtonElement).style.color = "#9CA3AF";
+                "#2b2d34";
+              (e.currentTarget as HTMLButtonElement).style.color = "#a6a8b0";
             }}
           >
             Continue with demo access
@@ -542,7 +542,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
 
           <p
             className="text-center mt-5"
-            style={{ fontSize: "14px", color: "#6B7280" }}
+            style={{ fontSize: "14px", color: "#7d808a" }}
           >
             {mode === "login"
               ? "Don't have an account? "
@@ -554,7 +554,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
                 setSuccess("");
               }}
               style={{
-                color: "#818CF8",
+                color: "#d9be7a",
                 background: "none",
                 border: "none",
                 cursor: "pointer",
@@ -568,7 +568,7 @@ export function LoginPage({ onDemoLogin }: LoginPageProps) {
 
           <p
             className="text-center mt-8"
-            style={{ fontSize: "11px", color: "#4B5563", lineHeight: "1.5" }}
+            style={{ fontSize: "11px", color: "#3a3d45", lineHeight: "1.5" }}
           >
             This tool is for educational purposes only.
             <br />

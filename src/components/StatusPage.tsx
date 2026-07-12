@@ -34,18 +34,18 @@ const services = [
 const styles = {
   page: {
     minHeight: "100vh",
-    background: "#0A0F1C",
-    color: "#F9FAFB",
+    background: "#0c0d10",
+    color: "#ece9e2",
     fontFamily: "inherit",
   } as React.CSSProperties,
   nav: {
     padding: "16px 24px",
-    borderBottom: "1px solid #1F2937",
+    borderBottom: "1px solid #1b1d22",
     display: "flex",
     alignItems: "center",
   } as React.CSSProperties,
   backLink: {
-    color: "#818CF8",
+    color: "#d9be7a",
     textDecoration: "none",
     fontSize: "14px",
     display: "flex",
@@ -58,8 +58,8 @@ const styles = {
     padding: "48px 24px",
   } as React.CSSProperties,
   banner: {
-    background: "#111827",
-    border: "1px solid #1F2937",
+    background: "#141519",
+    border: "1px solid #1b1d22",
     borderRadius: "12px",
     padding: "28px 32px",
     display: "flex",
@@ -71,32 +71,32 @@ const styles = {
     width: "20px",
     height: "20px",
     borderRadius: "50%",
-    background: "#34D399",
+    background: "#4bcb98",
     flexShrink: 0,
-    boxShadow: "0 0 10px #34D39966",
+    boxShadow: "0 0 10px #4bcb9866",
   } as React.CSSProperties,
   bannerTitle: {
     fontSize: "22px",
     fontWeight: 600,
-    color: "#34D399",
+    color: "#4bcb98",
     margin: 0,
   } as React.CSSProperties,
   bannerSub: {
     fontSize: "13px",
-    color: "#6B7280",
+    color: "#7d808a",
     marginTop: "4px",
   } as React.CSSProperties,
   sectionTitle: {
     fontSize: "11px",
     fontWeight: 600,
-    color: "#9CA3AF",
+    color: "#a6a8b0",
     textTransform: "uppercase" as const,
     letterSpacing: "0.08em",
     marginBottom: "12px",
   } as React.CSSProperties,
   card: {
-    background: "#111827",
-    border: "1px solid #1F2937",
+    background: "#141519",
+    border: "1px solid #1b1d22",
     borderRadius: "10px",
     overflow: "hidden",
     marginBottom: "32px",
@@ -106,7 +106,7 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     padding: "14px 20px",
-    borderBottom: "1px solid #1F2937",
+    borderBottom: "1px solid #1b1d22",
   } as React.CSSProperties,
   serviceRowLast: {
     display: "flex",
@@ -123,22 +123,22 @@ const styles = {
     width: "10px",
     height: "10px",
     borderRadius: "50%",
-    background: "#34D399",
+    background: "#4bcb98",
     flexShrink: 0,
   } as React.CSSProperties,
   serviceName: {
     fontSize: "14px",
-    color: "#F9FAFB",
+    color: "#ece9e2",
     fontWeight: 500,
   } as React.CSSProperties,
   serviceDesc: {
     fontSize: "12px",
-    color: "#6B7280",
+    color: "#7d808a",
     marginTop: "1px",
   } as React.CSSProperties,
   statusBadge: {
     fontSize: "12px",
-    color: "#34D399",
+    color: "#4bcb98",
     fontWeight: 500,
   } as React.CSSProperties,
   mathRow: {
@@ -146,23 +146,23 @@ const styles = {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    background: "#111827",
-    border: "1px solid #1F2937",
+    background: "#141519",
+    border: "1px solid #1b1d22",
     borderRadius: "10px",
     marginBottom: "32px",
   } as React.CSSProperties,
   mathLabel: {
     fontSize: "14px",
-    color: "#F9FAFB",
+    color: "#ece9e2",
     fontWeight: 500,
   } as React.CSSProperties,
   mathValue: {
     fontSize: "13px",
-    color: "#818CF8",
+    color: "#d9be7a",
   } as React.CSSProperties,
   incidentCard: {
-    background: "#111827",
-    border: "1px solid #1F2937",
+    background: "#141519",
+    border: "1px solid #1b1d22",
     borderRadius: "10px",
     padding: "16px 20px",
     display: "flex",
@@ -173,22 +173,22 @@ const styles = {
     width: "8px",
     height: "8px",
     borderRadius: "50%",
-    background: "#34D399",
+    background: "#4bcb98",
     flexShrink: 0,
     marginTop: "5px",
   } as React.CSSProperties,
   incidentTitle: {
     fontSize: "14px",
-    color: "#9CA3AF",
+    color: "#a6a8b0",
   } as React.CSSProperties,
   incidentDate: {
     fontSize: "12px",
-    color: "#4B5563",
+    color: "#3a3d45",
     marginTop: "2px",
   } as React.CSSProperties,
   maintainerCard: {
-    background: "#111827",
-    border: "1px solid #F59E0B44",
+    background: "#141519",
+    border: "1px solid #e8913a44",
     borderRadius: "10px",
     padding: "20px 24px",
     marginBottom: "32px",
@@ -196,25 +196,25 @@ const styles = {
   maintainerTitle: {
     fontSize: "13px",
     fontWeight: 600,
-    color: "#F59E0B",
+    color: "#e8913a",
     marginBottom: "12px",
     textTransform: "uppercase" as const,
     letterSpacing: "0.06em",
   } as React.CSSProperties,
   maintainerName: {
     fontSize: "15px",
-    color: "#F9FAFB",
+    color: "#ece9e2",
     fontWeight: 500,
     marginBottom: "4px",
   } as React.CSSProperties,
   maintainerRole: {
     fontSize: "12px",
-    color: "#6B7280",
+    color: "#7d808a",
     marginBottom: "12px",
   } as React.CSSProperties,
   maintainerLink: {
     fontSize: "13px",
-    color: "#818CF8",
+    color: "#d9be7a",
     textDecoration: "none",
   } as React.CSSProperties,
   footer: {
@@ -222,16 +222,16 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     paddingTop: "16px",
-    borderTop: "1px solid #1F2937",
+    borderTop: "1px solid #1b1d22",
     marginTop: "8px",
   } as React.CSSProperties,
   footerText: {
     fontSize: "12px",
-    color: "#4B5563",
+    color: "#3a3d45",
   } as React.CSSProperties,
   footerLink: {
     fontSize: "12px",
-    color: "#818CF8",
+    color: "#d9be7a",
     textDecoration: "none",
   } as React.CSSProperties,
 };
@@ -312,13 +312,13 @@ export function StatusPage() {
             style={{
               marginTop: "12px",
               paddingTop: "12px",
-              borderTop: "1px solid #1F2937",
+              borderTop: "1px solid #1b1d22",
             }}
           >
             <div style={{ ...styles.maintainerRole, marginBottom: "2px" }}>
               Backup: [Name] · [email@university.edu]
             </div>
-            <div style={{ fontSize: "11px", color: "#4B5563" }}>
+            <div style={{ fontSize: "11px", color: "#3a3d45" }}>
               Fill in a faculty advisor or co-builder before distributing to
               classes.
             </div>

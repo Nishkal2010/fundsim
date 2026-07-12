@@ -88,8 +88,8 @@ export function Logo({ size = 26 }: { size?: number }) {
       >
         <defs>
           <linearGradient id="fs-g" x1="0" y1="0" x2="32" y2="32">
-            <stop offset="0" stopColor="#818CF8" />
-            <stop offset="1" stopColor="#6366F1" />
+            <stop offset="0" stopColor="#d9be7a" />
+            <stop offset="1" stopColor="#c6a14b" />
           </linearGradient>
         </defs>
         <rect
@@ -110,7 +110,7 @@ export function Logo({ size = 26 }: { size?: number }) {
         />
         <path
           d="M19 11l4 10 0-10"
-          stroke="#34D399"
+          stroke="#4bcb98"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -118,9 +118,9 @@ export function Logo({ size = 26 }: { size?: number }) {
       </svg>
       <span
         className="font-serif tracking-tight"
-        style={{ fontSize: size * 0.78, color: "#F9FAFB", lineHeight: 1 }}
+        style={{ fontSize: size * 0.78, color: "#ece9e2", lineHeight: 1 }}
       >
-        Fund<span style={{ fontStyle: "italic", color: "#818CF8" }}>Sim</span>
+        Fund<span style={{ fontStyle: "italic", color: "#d9be7a" }}>Sim</span>
       </span>
     </span>
   );
@@ -129,7 +129,7 @@ export function Logo({ size = 26 }: { size?: number }) {
 // Hairline pill / eyebrow.
 export function Eyebrow({
   children,
-  accent = "#818CF8",
+  accent = "#d9be7a",
 }: {
   children: React.ReactNode;
   accent?: string;

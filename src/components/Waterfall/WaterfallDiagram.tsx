@@ -21,29 +21,29 @@ export function WaterfallDiagram({ data, totalProceeds }: WaterfallDiagramProps)
   const scale = (v: number) => (v / totalProceeds) * maxBarWidth;
 
   const tierColors = [
-    { lp: '#10B981', gp: '#6366F1' },
+    { lp: '#1fa971', gp: '#c6a14b' },
     { lp: '#059669', gp: '#4F46E5' },
-    { lp: '#34D399', gp: '#818CF8' },
-    { lp: '#6EE7B7', gp: '#A5B4FC' },
+    { lp: '#4bcb98', gp: '#d9be7a' },
+    { lp: '#9be0c2', gp: '#e4ce97' },
   ];
 
   return (
     <div
       className="rounded-xl p-4 overflow-x-auto"
-      style={{ background: '#111827', border: '1px solid #374151' }}
+      style={{ background: '#141519', border: '1px solid #2b2d34' }}
     >
       <div className="mb-4">
-        <h3 className="text-sm font-semibold text-[#F9FAFB]">Waterfall Distribution Cascade</h3>
-        <p className="text-xs text-[#6B7280] mt-0.5">
+        <h3 className="text-sm font-semibold text-[#ece9e2]">Waterfall Distribution Cascade</h3>
+        <p className="text-xs text-[#7d808a] mt-0.5">
           Total Proceeds: {formatMillions(totalProceeds)}
         </p>
         <div className="flex gap-4 mt-2">
-          <span className="flex items-center gap-1.5 text-xs text-[#9CA3AF]">
-            <span className="w-3 h-3 rounded-sm inline-block" style={{ background: '#10B981' }} />
+          <span className="flex items-center gap-1.5 text-xs text-[#a6a8b0]">
+            <span className="w-3 h-3 rounded-sm inline-block" style={{ background: '#1fa971' }} />
             LP Distributions
           </span>
-          <span className="flex items-center gap-1.5 text-xs text-[#9CA3AF]">
-            <span className="w-3 h-3 rounded-sm inline-block" style={{ background: '#6366F1' }} />
+          <span className="flex items-center gap-1.5 text-xs text-[#a6a8b0]">
+            <span className="w-3 h-3 rounded-sm inline-block" style={{ background: '#c6a14b' }} />
             GP Distributions
           </span>
         </div>
@@ -59,11 +59,11 @@ export function WaterfallDiagram({ data, totalProceeds }: WaterfallDiagramProps)
           y={10}
           height={24}
           rx={4}
-          fill="rgba(99,102,241,0.15)"
-          stroke="#6366F1"
+          fill="rgba(198, 161, 75,0.15)"
+          stroke="#c6a14b"
           strokeWidth={1}
         />
-        <text x={startX + 8} y={26} fill="#818CF8" fontSize={11} fontWeight="600">
+        <text x={startX + 8} y={26} fill="#d9be7a" fontSize={11} fontWeight="600">
           Total Proceeds: {formatMillions(totalProceeds)}
         </text>
 
@@ -73,7 +73,7 @@ export function WaterfallDiagram({ data, totalProceeds }: WaterfallDiagramProps)
           y1={34}
           x2={startX + maxBarWidth / 2}
           y2={startY}
-          stroke="#374151"
+          stroke="#2b2d34"
           strokeWidth={1}
           strokeDasharray="4 3"
         />
@@ -89,7 +89,7 @@ export function WaterfallDiagram({ data, totalProceeds }: WaterfallDiagramProps)
           return (
             <g key={tier.name}>
               {/* Tier label */}
-              <text x={startX} y={y - 6} fill="#9CA3AF" fontSize={10} fontWeight="600" textAnchor="start">
+              <text x={startX} y={y - 6} fill="#a6a8b0" fontSize={10} fontWeight="600" textAnchor="start">
                 {i + 1}. {tier.name}
               </text>
 
@@ -165,7 +165,7 @@ export function WaterfallDiagram({ data, totalProceeds }: WaterfallDiagramProps)
               <text
                 x={startX + maxBarWidth + 8}
                 y={y + 26}
-                fill="#6B7280"
+                fill="#7d808a"
                 fontSize={9}
               >
                 {formatPercent((tier.lpAmount + tier.gpAmount) / totalProceeds, 0)}
@@ -178,7 +178,7 @@ export function WaterfallDiagram({ data, totalProceeds }: WaterfallDiagramProps)
                   y1={y + barHeight}
                   x2={startX + maxBarWidth / 2}
                   y2={y + tierGap}
-                  stroke="#374151"
+                  stroke="#2b2d34"
                   strokeWidth={1}
                   strokeDasharray="4 3"
                 />
@@ -189,20 +189,20 @@ export function WaterfallDiagram({ data, totalProceeds }: WaterfallDiagramProps)
 
         {/* Summary totals */}
         <g transform={`translate(${startX}, ${startY + data.tiers.length * tierGap})`}>
-          <text y={8} fill="#6B7280" fontSize={10} fontWeight="600">
+          <text y={8} fill="#7d808a" fontSize={10} fontWeight="600">
             TOTALS
           </text>
-          <rect x={0} y={14} width={120} height={32} rx={4} fill="rgba(16,185,129,0.12)" stroke="#10B981" strokeWidth={1} />
-          <text x={8} y={28} fill="#10B981" fontSize={9} fontWeight="600">LP Total</text>
-          <text x={8} y={40} fill="#10B981" fontSize={10} fontWeight="700">{formatMillions(data.totalLP)}</text>
+          <rect x={0} y={14} width={120} height={32} rx={4} fill="rgba(31, 169, 113,0.12)" stroke="#1fa971" strokeWidth={1} />
+          <text x={8} y={28} fill="#1fa971" fontSize={9} fontWeight="600">LP Total</text>
+          <text x={8} y={40} fill="#1fa971" fontSize={10} fontWeight="700">{formatMillions(data.totalLP)}</text>
 
-          <rect x={130} y={14} width={120} height={32} rx={4} fill="rgba(99,102,241,0.12)" stroke="#6366F1" strokeWidth={1} />
-          <text x={138} y={28} fill="#818CF8" fontSize={9} fontWeight="600">GP Total</text>
-          <text x={138} y={40} fill="#818CF8" fontSize={10} fontWeight="700">{formatMillions(data.totalGP)}</text>
+          <rect x={130} y={14} width={120} height={32} rx={4} fill="rgba(198, 161, 75,0.12)" stroke="#c6a14b" strokeWidth={1} />
+          <text x={138} y={28} fill="#d9be7a" fontSize={9} fontWeight="600">GP Total</text>
+          <text x={138} y={40} fill="#d9be7a" fontSize={10} fontWeight="700">{formatMillions(data.totalGP)}</text>
 
-          <rect x={260} y={14} width={140} height={32} rx={4} fill="rgba(99,102,241,0.08)" stroke="#374151" strokeWidth={1} />
-          <text x={268} y={28} fill="#9CA3AF" fontSize={9} fontWeight="600">Effective Carry</text>
-          <text x={268} y={40} fill="#9CA3AF" fontSize={10} fontWeight="700">
+          <rect x={260} y={14} width={140} height={32} rx={4} fill="rgba(198, 161, 75,0.08)" stroke="#2b2d34" strokeWidth={1} />
+          <text x={268} y={28} fill="#a6a8b0" fontSize={9} fontWeight="600">Effective Carry</text>
+          <text x={268} y={40} fill="#a6a8b0" fontSize={10} fontWeight="700">
             {formatPercent(data.effectiveCarryPct, 1)}
           </text>
         </g>

@@ -30,7 +30,7 @@ export function ShareView({ id }: ShareViewProps) {
     return (
       <div
         className="min-h-screen flex items-center justify-center"
-        style={{ background: "#0A0F1C" }}
+        style={{ background: "#0c0d10" }}
       >
         <Loader2 className="animate-spin text-indigo-400" size={32} />
       </div>
@@ -41,7 +41,7 @@ export function ShareView({ id }: ShareViewProps) {
     return (
       <div
         className="min-h-screen flex flex-col items-center justify-center gap-4"
-        style={{ background: "#0A0F1C" }}
+        style={{ background: "#0c0d10" }}
       >
         <AlertCircle size={40} className="text-red-400" />
         <p className="text-gray-300 text-lg">
@@ -66,12 +66,12 @@ export function ShareView({ id }: ShareViewProps) {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#0A0F1C" }}
+      style={{ background: "#0c0d10" }}
     >
       {/* Header */}
       <div className="border-b border-gray-800 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <TrendingUp size={20} style={{ color: "#6366F1" }} />
+          <TrendingUp size={20} style={{ color: "#c6a14b" }} />
           <span className="font-bold text-white text-lg">FundSim</span>
         </div>
         <a
@@ -95,7 +95,7 @@ export function ShareView({ id }: ShareViewProps) {
           <div className="mb-4">
             <span
               className="text-xs font-semibold px-3 py-1 rounded-full"
-              style={{ background: "#1F2937", color: "#9CA3AF" }}
+              style={{ background: "#1b1d22", color: "#a6a8b0" }}
             >
               {SIMULATOR_LABELS[simulator] ?? "Deal Model"}
             </span>
@@ -123,11 +123,11 @@ export function ShareView({ id }: ShareViewProps) {
                 <div
                   key={m.label}
                   className="rounded-xl p-5 text-center"
-                  style={{ background: "#111827", border: "1px solid #1F2937" }}
+                  style={{ background: "#141519", border: "1px solid #1b1d22" }}
                 >
                   <div
                     className="text-3xl font-bold mb-1"
-                    style={{ color: "#6366F1" }}
+                    style={{ color: "#c6a14b" }}
                   >
                     {m.value}
                   </div>
@@ -143,7 +143,7 @@ export function ShareView({ id }: ShareViewProps) {
           {otherMetrics.length > 0 && (
             <div
               className="rounded-xl p-5 mb-8"
-              style={{ background: "#111827", border: "1px solid #1F2937" }}
+              style={{ background: "#141519", border: "1px solid #1b1d22" }}
             >
               <div className="grid grid-cols-2 gap-4">
                 {otherMetrics.map((m) => (
@@ -169,8 +169,8 @@ export function ShareView({ id }: ShareViewProps) {
             className="rounded-xl p-6 text-center"
             style={{
               background:
-                "linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.15))",
-              border: "1px solid rgba(99,102,241,0.3)",
+                "linear-gradient(135deg, rgba(198, 161, 75,0.15), rgba(139,92,246,0.15))",
+              border: "1px solid rgba(198, 161, 75,0.3)",
             }}
           >
             <p className="text-gray-300 mb-4 text-sm">
@@ -181,7 +181,7 @@ export function ShareView({ id }: ShareViewProps) {
               href="/"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-white text-sm transition-opacity hover:opacity-90"
               style={{
-                background: "linear-gradient(135deg, #6366F1, #8B5CF6)",
+                background: "linear-gradient(135deg, #c6a14b, #c6a14b)",
               }}
             >
               Try it on FundSim — free

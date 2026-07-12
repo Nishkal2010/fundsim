@@ -13,9 +13,9 @@ import {
 import { formatMillions, formatPercent } from "../../utils/formatting";
 import type { VCRoundInput } from "../../types/fund";
 
-const ROUND_COLORS = ["#818CF8", "#34D399", "#F59E0B", "#F87171", "#A78BFA"];
-const FOUNDER_COLOR = "#6EE7B7";
-const ESOP_COLOR = "#374151";
+const ROUND_COLORS = ["#d9be7a", "#4bcb98", "#e8913a", "#ec7e7b", "#d9be7a"];
+const FOUNDER_COLOR = "#9be0c2";
+const ESOP_COLOR = "#2b2d34";
 
 export function VCTab() {
   const [founderShares, setFounderShares] = useState(DEFAULT_VC_FOUNDER_SHARES);
@@ -59,10 +59,10 @@ export function VCTab() {
         <Info
           size={16}
           className="flex-shrink-0 mt-0.5"
-          style={{ color: "#A78BFA" }}
+          style={{ color: "#d9be7a" }}
         />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
-          <strong style={{ color: "#A78BFA" }}>VC Cap Table</strong> models how
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
+          <strong style={{ color: "#d9be7a" }}>VC Cap Table</strong> models how
           founder ownership is diluted across financing rounds. Each round
           issues new shares at a{" "}
           <Tooltip
@@ -94,9 +94,9 @@ export function VCTab() {
       <div
         className="rounded-xl p-5"
         data-finfox="valuation"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
           Founding Structure
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
@@ -125,9 +125,9 @@ export function VCTab() {
       <div
         className="rounded-xl p-5"
         data-finfox="check-size"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
           Financing Rounds
         </h3>
         <div className="space-y-4">
@@ -136,8 +136,8 @@ export function VCTab() {
               key={idx}
               className="rounded-lg p-4"
               style={{
-                background: round.enabled ? "#0A0F1C" : "#1F2937",
-                border: `1px solid ${round.enabled ? ROUND_COLORS[idx % ROUND_COLORS.length] + "40" : "#374151"}`,
+                background: round.enabled ? "#0c0d10" : "#1b1d22",
+                border: `1px solid ${round.enabled ? ROUND_COLORS[idx % ROUND_COLORS.length] + "40" : "#2b2d34"}`,
                 opacity: round.enabled ? 1 : 0.5,
               }}
             >
@@ -157,7 +157,7 @@ export function VCTab() {
                     snapshots[
                       enabledRounds.findIndex((r) => r.name === round.name)
                     ] && (
-                      <span className="text-xs" style={{ color: "#6B7280" }}>
+                      <span className="text-xs" style={{ color: "#7d808a" }}>
                         Post: {formatMillions(round.preMoney + round.raise)} ·
                         Price: $
                         {snapshots[
@@ -173,7 +173,7 @@ export function VCTab() {
                     background: "none",
                     border: "none",
                     cursor: "pointer",
-                    color: round.enabled ? "#34D399" : "#4B5563",
+                    color: round.enabled ? "#4bcb98" : "#3a3d45",
                   }}
                 >
                   {round.enabled ? (
@@ -222,7 +222,7 @@ export function VCTab() {
                     onChange={(v) => setRound(idx, "liquidationPref", v)}
                   />
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs text-[#9CA3AF] font-medium uppercase tracking-wide">
+                    <label className="text-xs text-[#a6a8b0] font-medium uppercase tracking-wide">
                       Structure
                     </label>
                     <button
@@ -233,9 +233,9 @@ export function VCTab() {
                       style={{
                         background: round.participating
                           ? "rgba(245,158,11,0.15)"
-                          : "#1F2937",
-                        color: round.participating ? "#F59E0B" : "#6B7280",
-                        border: `1px solid ${round.participating ? "rgba(245,158,11,0.3)" : "#374151"}`,
+                          : "#1b1d22",
+                        color: round.participating ? "#e8913a" : "#7d808a",
+                        border: `1px solid ${round.participating ? "rgba(245,158,11,0.3)" : "#2b2d34"}`,
                         cursor: "pointer",
                       }}
                     >
@@ -291,12 +291,12 @@ export function VCTab() {
       {/* Dilution Chart */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Ownership Dilution Over Rounds
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Stacked ownership % at each financing round
         </p>
         <div className="flex items-end gap-4">
@@ -311,7 +311,7 @@ export function VCTab() {
                 style={{ flex: 1 - foundingESOPPct, background: FOUNDER_COLOR }}
               />
             </div>
-            <span className="text-xs" style={{ color: "#6B7280" }}>
+            <span className="text-xs" style={{ color: "#7d808a" }}>
               Founding
             </span>
           </div>
@@ -338,7 +338,7 @@ export function VCTab() {
                   <div
                     style={{
                       flex: prevInvestorsBar,
-                      background: "rgba(99,102,241,0.4)",
+                      background: "rgba(198, 161, 75,0.4)",
                     }}
                   />
                   {/* Founder */}
@@ -349,7 +349,7 @@ export function VCTab() {
                     }}
                   />
                 </div>
-                <span className="text-xs" style={{ color: "#6B7280" }}>
+                <span className="text-xs" style={{ color: "#7d808a" }}>
                   {snap.roundName}
                 </span>
               </div>
@@ -375,7 +375,7 @@ export function VCTab() {
           </span>
           <span
             className="flex items-center gap-1 text-xs"
-            style={{ color: "#6B7280" }}
+            style={{ color: "#7d808a" }}
           >
             <span
               style={{
@@ -412,15 +412,15 @@ export function VCTab() {
       {/* Cap Table Snapshot */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">
           Cap Table Snapshots
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #374151" }}>
+              <tr style={{ borderBottom: "1px solid #2b2d34" }}>
                 {[
                   "Round",
                   "Pre-Money",
@@ -437,7 +437,7 @@ export function VCTab() {
                     key={h}
                     className="pb-2 text-right first:text-left"
                     style={{
-                      color: "#6B7280",
+                      color: "#7d808a",
                       fontWeight: 600,
                       paddingRight: 10,
                       whiteSpace: "nowrap",
@@ -452,7 +452,7 @@ export function VCTab() {
               {snapshots.map((snap, idx) => (
                 <tr
                   key={snap.roundName}
-                  style={{ borderBottom: "1px solid #1F2937" }}
+                  style={{ borderBottom: "1px solid #1b1d22" }}
                 >
                   <td
                     className="py-2 text-left"
@@ -466,31 +466,31 @@ export function VCTab() {
                   </td>
                   <td
                     className="py-2 text-right"
-                    style={{ color: "#D1D5DB", paddingRight: 10 }}
+                    style={{ color: "#cfd1d6", paddingRight: 10 }}
                   >
                     {formatMillions(snap.preMoneyValuation)}
                   </td>
                   <td
                     className="py-2 text-right"
-                    style={{ color: "#34D399", paddingRight: 10 }}
+                    style={{ color: "#4bcb98", paddingRight: 10 }}
                   >
                     {formatMillions(snap.newInvestment)}
                   </td>
                   <td
                     className="py-2 text-right"
-                    style={{ color: "#D1D5DB", paddingRight: 10 }}
+                    style={{ color: "#cfd1d6", paddingRight: 10 }}
                   >
                     {formatMillions(snap.postMoneyValuation)}
                   </td>
                   <td
                     className="py-2 text-right"
-                    style={{ color: "#9CA3AF", paddingRight: 10 }}
+                    style={{ color: "#a6a8b0", paddingRight: 10 }}
                   >
                     ${snap.pricePerShare.toFixed(3)}
                   </td>
                   <td
                     className="py-2 text-right"
-                    style={{ color: "#9CA3AF", paddingRight: 10 }}
+                    style={{ color: "#a6a8b0", paddingRight: 10 }}
                   >
                     {(snap.newSharesIssued / 1000).toFixed(0)}K
                   </td>
@@ -519,7 +519,7 @@ export function VCTab() {
                   </td>
                   <td
                     className="py-2 text-right"
-                    style={{ color: "#6B7280", paddingRight: 10 }}
+                    style={{ color: "#7d808a", paddingRight: 10 }}
                   >
                     {formatMillions(snap.cumulativeRaised)}
                   </td>
@@ -533,12 +533,12 @@ export function VCTab() {
       {/* Exit Scenario Analysis */}
       <div
         className="rounded-xl p-5"
-        style={{ background: "#111827", border: "1px solid #374151" }}
+        style={{ background: "#141519", border: "1px solid #2b2d34" }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-1">
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-1">
           Exit Scenario Analysis
         </h3>
-        <p className="text-xs text-[#6B7280] mb-4">
+        <p className="text-xs text-[#7d808a] mb-4">
           Proceeds to each stakeholder at various exit valuations — total
           raised: {formatMillions(result.currentTotalRaised)} · liquidation
           preferences apply
@@ -546,11 +546,11 @@ export function VCTab() {
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr style={{ borderBottom: "1px solid #374151" }}>
+              <tr style={{ borderBottom: "1px solid #2b2d34" }}>
                 <th
                   className="pb-2 text-left"
                   style={{
-                    color: "#6B7280",
+                    color: "#7d808a",
                     fontWeight: 600,
                     paddingRight: 10,
                   }}
@@ -570,7 +570,7 @@ export function VCTab() {
                 <th
                   className="pb-2 text-right"
                   style={{
-                    color: "#6B7280",
+                    color: "#7d808a",
                     fontWeight: 600,
                     paddingRight: 10,
                   }}
@@ -606,7 +606,7 @@ export function VCTab() {
                 <th
                   className="pb-2 text-right"
                   style={{
-                    color: "#9CA3AF",
+                    color: "#a6a8b0",
                     fontWeight: 600,
                     paddingRight: 10,
                   }}
@@ -622,12 +622,12 @@ export function VCTab() {
                 return (
                   <tr
                     key={scenario.exitValuation}
-                    style={{ borderBottom: "1px solid #1F2937" }}
+                    style={{ borderBottom: "1px solid #1b1d22" }}
                   >
                     <td
                       className="py-2 text-left font-semibold"
                       style={{
-                        color: isGood ? "#34D399" : "#D1D5DB",
+                        color: isGood ? "#4bcb98" : "#cfd1d6",
                         paddingRight: 10,
                       }}
                     >
@@ -641,7 +641,7 @@ export function VCTab() {
                     </td>
                     <td
                       className="py-2 text-right"
-                      style={{ color: "#6B7280", paddingRight: 10 }}
+                      style={{ color: "#7d808a", paddingRight: 10 }}
                     >
                       {formatMillions(scenario.esopProceeds)}
                     </td>
@@ -674,10 +674,10 @@ export function VCTab() {
                           style={{
                             color:
                               moic >= 3
-                                ? "#34D399"
+                                ? "#4bcb98"
                                 : moic >= 1
-                                  ? "#818CF8"
-                                  : "#F87171",
+                                  ? "#d9be7a"
+                                  : "#ec7e7b",
                             fontWeight: 600,
                             paddingRight: 10,
                           }}
@@ -688,7 +688,7 @@ export function VCTab() {
                     })}
                     <td
                       className="py-2 text-right font-semibold"
-                      style={{ color: "#9CA3AF", paddingRight: 10 }}
+                      style={{ color: "#a6a8b0", paddingRight: 10 }}
                     >
                       {formatMillions(scenario.totalInvestorProceeds)}
                     </td>
@@ -705,8 +705,8 @@ export function VCTab() {
             border: "1px solid rgba(167,139,250,0.15)",
           }}
         >
-          <strong style={{ color: "#A78BFA" }}>Note:</strong>
-          <span style={{ color: "#6B7280" }}>
+          <strong style={{ color: "#d9be7a" }}>Note:</strong>
+          <span style={{ color: "#7d808a" }}>
             {" "}
             Non-participating investors choose max(liquidation preference,
             pro-rata share of total exit). Participating investors receive their

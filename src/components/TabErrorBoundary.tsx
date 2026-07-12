@@ -31,7 +31,7 @@ export class TabErrorBoundary extends React.Component<
             alignItems: "center",
             justifyContent: "center",
             gap: 16,
-            color: "#9CA3AF",
+            color: "#a6a8b0",
           }}
         >
           <div style={{ fontSize: 13 }}>
@@ -40,11 +40,11 @@ export class TabErrorBoundary extends React.Component<
           <button
             onClick={() => this.setState({ error: null })}
             style={{
-              background: "#1F2937",
-              border: "1px solid #374151",
+              background: "#1b1d22",
+              border: "1px solid #2b2d34",
               borderRadius: 8,
               padding: "8px 18px",
-              color: "#F9FAFB",
+              color: "#ece9e2",
               fontSize: 12,
               cursor: "pointer",
             }}

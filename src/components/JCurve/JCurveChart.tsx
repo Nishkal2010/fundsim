@@ -34,12 +34,12 @@ const CustomTooltip = ({
       <div
         className="px-3 py-2 rounded-lg text-xs"
         style={{
-          background: "#1F2937",
-          border: "1px solid #374151",
-          color: "#F9FAFB",
+          background: "#1b1d22",
+          border: "1px solid #2b2d34",
+          color: "#ece9e2",
         }}
       >
-        <div className="font-semibold mb-1 text-[#9CA3AF]">Year {label}</div>
+        <div className="font-semibold mb-1 text-[#a6a8b0]">Year {label}</div>
         {payload.map((p) => (
           <div
             key={p.name}
@@ -93,13 +93,13 @@ export function JCurveChart({
   return (
     <div
       className="rounded-xl p-4"
-      style={{ background: "#111827", border: "1px solid #374151" }}
+      style={{ background: "#141519", border: "1px solid #2b2d34" }}
     >
       <div className="mb-4">
-        <h3 className="text-sm font-semibold text-[#F9FAFB]">
+        <h3 className="text-sm font-semibold text-[#ece9e2]">
           J-Curve: Net Cash Flow & NAV
         </h3>
-        <p className="text-xs text-[#6B7280] mt-0.5">
+        <p className="text-xs text-[#7d808a] mt-0.5">
           As % of committed capital
         </p>
       </div>
@@ -110,38 +110,38 @@ export function JCurveChart({
         >
           <defs>
             <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#EF4444" stopOpacity={0.15} />
-              <stop offset="95%" stopColor="#EF4444" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#e0524f" stopOpacity={0.15} />
+              <stop offset="95%" stopColor="#e0524f" stopOpacity={0.02} />
             </linearGradient>
             <linearGradient id="greenGrad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="5%" stopColor="#10B981" stopOpacity={0.15} />
-              <stop offset="95%" stopColor="#10B981" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#1fa971" stopOpacity={0.15} />
+              <stop offset="95%" stopColor="#1fa971" stopOpacity={0.02} />
             </linearGradient>
           </defs>
 
-          <CartesianGrid strokeDasharray="3 3" stroke="#1F2937" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#1b1d22" />
           <XAxis
             dataKey="year"
-            tick={{ fill: "#6B7280", fontSize: 11 }}
+            tick={{ fill: "#7d808a", fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             label={{
               value: "Year",
               position: "insideBottomRight",
               offset: -5,
-              fill: "#6B7280",
+              fill: "#7d808a",
               fontSize: 11,
             }}
           />
           <YAxis
-            tick={{ fill: "#6B7280", fontSize: 11 }}
+            tick={{ fill: "#7d808a", fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => `${v}%`}
             domain={[minValue, maxValue]}
           />
           <Tooltip content={<CustomTooltip />} />
-          <Legend wrapperStyle={{ fontSize: "12px", color: "#9CA3AF" }} />
+          <Legend wrapperStyle={{ fontSize: "12px", color: "#a6a8b0" }} />
 
           {/* Shaded zones */}
           <ReferenceArea y1={minValue} y2={0} fill="url(#redGrad)" />
@@ -150,12 +150,12 @@ export function JCurveChart({
           {/* Zero line */}
           <ReferenceLine
             y={0}
-            stroke="#374151"
+            stroke="#2b2d34"
             strokeWidth={2}
             label={{
               value: "0%",
               position: "right",
-              fill: "#6B7280",
+              fill: "#7d808a",
               fontSize: 10,
             }}
           />
@@ -163,13 +163,13 @@ export function JCurveChart({
           {/* Trough annotation */}
           <ReferenceLine
             x={troughYear}
-            stroke="#EF4444"
+            stroke="#e0524f"
             strokeDasharray="4 4"
             strokeWidth={1.5}
             label={{
               value: "Trough",
               position: "top",
-              fill: "#EF4444",
+              fill: "#e0524f",
               fontSize: 10,
             }}
           />
@@ -178,13 +178,13 @@ export function JCurveChart({
           {breakevenYear && (
             <ReferenceLine
               x={breakevenYear}
-              stroke="#10B981"
+              stroke="#1fa971"
               strokeDasharray="4 4"
               strokeWidth={1.5}
               label={{
                 value: "Breakeven",
                 position: "top",
-                fill: "#10B981",
+                fill: "#1fa971",
                 fontSize: 10,
               }}
             />
@@ -193,30 +193,30 @@ export function JCurveChart({
           <Line
             type="monotone"
             dataKey="NAV + Net"
-            stroke="#3B82F6"
+            stroke="#4e83d6"
             strokeWidth={2}
             strokeDasharray="6 3"
             dot={false}
-            activeDot={{ r: 4, fill: "#3B82F6" }}
+            activeDot={{ r: 4, fill: "#4e83d6" }}
             opacity={0.7}
           />
           <Line
             type="monotone"
             dataKey="Net Cash Flow"
-            stroke="#6366F1"
+            stroke="#c6a14b"
             strokeWidth={2.5}
             dot={false}
-            activeDot={{ r: 5, fill: "#6366F1" }}
+            activeDot={{ r: 5, fill: "#c6a14b" }}
           />
           {scenarioPoints && (
             <Line
               type="monotone"
               dataKey="Scenario B"
-              stroke="#F59E0B"
+              stroke="#e8913a"
               strokeWidth={2}
               strokeDasharray="8 4"
               dot={false}
-              activeDot={{ r: 4, fill: "#F59E0B" }}
+              activeDot={{ r: 4, fill: "#e8913a" }}
             />
           )}
         </ComposedChart>

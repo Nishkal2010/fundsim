@@ -17,10 +17,10 @@ export function DefenseGate({ prompt, onSubmit, onDismiss }: DefenseGateProps) {
   const inRange = words >= 80 && words <= 120;
 
   const wordCountColor = inRange
-    ? "#34D399"
+    ? "#4bcb98"
     : words > 0
-      ? "#F59E0B"
-      : "#6B7280";
+      ? "#e8913a"
+      : "#7d808a";
 
   return (
     <div
@@ -37,8 +37,8 @@ export function DefenseGate({ prompt, onSubmit, onDismiss }: DefenseGateProps) {
     >
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1F2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 16,
           padding: 24,
           maxWidth: 480,
@@ -56,7 +56,7 @@ export function DefenseGate({ prompt, onSubmit, onDismiss }: DefenseGateProps) {
             background: "none",
             border: "none",
             cursor: "pointer",
-            color: "#6B7280",
+            color: "#7d808a",
             display: "flex",
             alignItems: "center",
           }}
@@ -76,7 +76,7 @@ export function DefenseGate({ prompt, onSubmit, onDismiss }: DefenseGateProps) {
         </p>
         <p
           style={{
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             fontSize: 13,
             fontStyle: "italic",
             marginBottom: 20,
@@ -93,8 +93,8 @@ export function DefenseGate({ prompt, onSubmit, onDismiss }: DefenseGateProps) {
           rows={6}
           style={{
             width: "100%",
-            background: "#1F2937",
-            border: "1px solid #374151",
+            background: "#1b1d22",
+            border: "1px solid #2b2d34",
             borderRadius: 8,
             color: "#E5E7EB",
             fontSize: 13,
@@ -135,8 +135,8 @@ export function DefenseGate({ prompt, onSubmit, onDismiss }: DefenseGateProps) {
             borderRadius: 8,
             border: "none",
             background: inRange
-              ? "linear-gradient(135deg,#6366F1,#8B5CF6)"
-              : "#374151",
+              ? "linear-gradient(135deg,#c6a14b,#c6a14b)"
+              : "#2b2d34",
             color: "#fff",
             fontWeight: 600,
             fontSize: 14,
@@ -155,12 +155,12 @@ export function DefenseGate({ prompt, onSubmit, onDismiss }: DefenseGateProps) {
               background: "none",
               border: "none",
               cursor: "pointer",
-              color: "#6B7280",
+              color: "#7d808a",
               fontSize: 12,
               textDecoration: "underline",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#D1D5DB")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#6B7280")}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#cfd1d6")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#7d808a")}
           >
             Cancel
           </button>

@@ -38,6 +38,12 @@ interface ValuationC {
   footballField: { label: string; low: number; high: number; color: string }[];
   ffMin: number;
   ffMax: number;
+  // Live comps anchor (present under the liveData flag with a real target).
+  compsIsLive?: boolean;
+  peerMedianMultiple?: number | null;
+  livePeers?:
+    | { symbol: string; evToEbitda: number | null; pe: number | null }[]
+    | null;
 }
 
 interface ValuationInputs {
@@ -75,7 +81,7 @@ export default function IBValuationTab({
         <Card style={{ gridColumn: "span 1" }}>
           <div
             className="text-xs font-bold mb-4 tracking-widest"
-            style={{ color: "#6366F1", fontFamily: "monospace" }}
+            style={{ color: "#c6a14b", fontFamily: "monospace" }}
           >
             DCF ASSUMPTIONS
           </div>
@@ -130,14 +136,14 @@ export default function IBValuationTab({
         <Card style={{ gridColumn: "span 2" }}>
           <div
             className="text-xs font-bold mb-4 tracking-widest"
-            style={{ color: "#6366F1", fontFamily: "monospace" }}
+            style={{ color: "#c6a14b", fontFamily: "monospace" }}
           >
             5-YEAR DCF PROJECTION
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr style={{ color: "#4B5563" }}>
+                <tr style={{ color: "#3a3d45" }}>
                   <td className="pb-2 pr-3">Metric ($M)</td>
                   {C.projections.map((p) => (
                     <td key={p.yr} className="pb-2 pr-3 text-right">
@@ -151,31 +157,31 @@ export default function IBValuationTab({
                   {
                     label: "Revenue",
                     vals: C.projections.map((p) => p.rev),
-                    color: "#9CA3AF",
+                    color: "#a6a8b0",
                   },
                   {
                     label: "EBITDA",
                     vals: C.projections.map((p) => p.ebitda),
-                    color: "#9CA3AF",
+                    color: "#a6a8b0",
                   },
                   {
                     label: "EBIT",
                     vals: C.projections.map((p) => p.ebit),
-                    color: "#9CA3AF",
+                    color: "#a6a8b0",
                   },
                   {
                     label: "FCFF",
                     vals: C.projections.map((p) => p.fcff),
-                    color: "#6366F1",
+                    color: "#c6a14b",
                   },
                   {
                     label: "PV of FCFF",
                     vals: C.projections.map((p) => p.pv),
-                    color: "#6366F1",
+                    color: "#c6a14b",
                   },
                 ].map((row) => (
                   <tr key={row.label}>
-                    <td className="py-1.5 pr-3" style={{ color: "#6B7280" }}>
+                    <td className="py-1.5 pr-3" style={{ color: "#7d808a" }}>
                       {row.label}
                     </td>
                     {row.vals.map((v, i) => (
@@ -195,25 +201,25 @@ export default function IBValuationTab({
 
           <div
             className="mt-4 grid grid-cols-4 gap-3 pt-4"
-            style={{ borderTop: "1px solid #1F2937" }}
+            style={{ borderTop: "1px solid #1b1d22" }}
           >
-            <Stat label="PV of FCFFs" value={fmtM(C.pvFCFFs)} color="#6366F1" />
+            <Stat label="PV of FCFFs" value={fmtM(C.pvFCFFs)} color="#c6a14b" />
             <Stat
               label="PV of Terminal Value"
               value={fmtM(C.pvTV)}
               sub={`${fmtN(C.tvPct, 0)}% of DCF EV`}
-              color="#6366F1"
+              color="#c6a14b"
             />
             <Stat
               label="DCF Enterprise Value"
               value={fmtM(C.dcfEV)}
-              color="#6366F1"
+              color="#c6a14b"
             />
             <Stat
               label="Implied Share Price"
               value={`$${fmtN(C.dcfImpliedPrice, 2)}`}
               sub={`vs $${inputs.tgtPrice} current`}
-              color="#6366F1"
+              color="#c6a14b"
             />
           </div>
         </Card>
@@ -223,39 +229,83 @@ export default function IBValuationTab({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <Card>
           <div
-            className="text-xs font-bold mb-3 tracking-widest"
-            style={{ color: "#10B981", fontFamily: "monospace" }}
+            className="text-xs font-bold mb-3 tracking-widest flex items-center gap-2"
+            style={{ color: "#1fa971", fontFamily: "monospace" }}
           >
             COMPARABLE COMPANIES
+            {C.compsIsLive && (
+              <span
+                className="px-1.5 py-0.5 rounded"
+                style={{
+                  background: "rgba(31,169,113,0.15)",
+                  color: "#1fa971",
+                  fontSize: 9,
+                  letterSpacing: "0.1em",
+                }}
+              >
+                ◆ LIVE
+              </span>
+            )}
           </div>
           <div className="flex justify-between mb-4">
             <div>
-              <div className="text-xs mb-0.5" style={{ color: "#6B7280" }}>
+              <div className="text-xs mb-0.5" style={{ color: "#7d808a" }}>
                 Sector Benchmark Multiple
               </div>
               <div
                 className="text-2xl font-bold font-serif"
-                style={{ color: "#10B981" }}
+                style={{ color: "#1fa971" }}
               >
                 {fmtN(C.compsMultiple, 1)}x EV/EBITDA
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs mb-0.5" style={{ color: "#6B7280" }}>
+              <div className="text-xs mb-0.5" style={{ color: "#7d808a" }}>
                 Implied EV Range
               </div>
-              <div className="font-bold" style={{ color: "#10B981" }}>
+              <div className="font-bold" style={{ color: "#1fa971" }}>
                 {fmtM(C.compsEVLow)} – {fmtM(C.compsEVHigh)}
               </div>
             </div>
           </div>
-          <div
-            className="text-xs p-3 rounded-lg"
-            style={{ background: "#0D1420", color: "#6B7280" }}
-          >
-            Sector EV/EBITDA benchmarks: Tech 15–21x · Healthcare 13–19x ·
-            Industrial 8–12x · Consumer 10–14x · Energy 6–10x
-          </div>
+          {C.compsIsLive && C.livePeers ? (
+            <div
+              className="text-xs p-3 rounded-lg"
+              style={{ background: "#0e1014", color: "#7d808a" }}
+            >
+              <div className="mb-2">
+                Anchored to live peer EV/EBITDA (median{" "}
+                <span style={{ color: "#1fa971" }}>
+                  {fmtN(C.peerMedianMultiple ?? 0, 1)}x
+                </span>
+                ):
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {C.livePeers
+                  .filter((p) => p.evToEbitda != null)
+                  .map((p) => (
+                    <span
+                      key={p.symbol}
+                      className="px-2 py-0.5 rounded"
+                      style={{ background: "#141519", color: "#a6a8b0" }}
+                    >
+                      {p.symbol}{" "}
+                      <span style={{ color: "#1fa971" }}>
+                        {fmtN(p.evToEbitda as number, 1)}x
+                      </span>
+                    </span>
+                  ))}
+              </div>
+            </div>
+          ) : (
+            <div
+              className="text-xs p-3 rounded-lg"
+              style={{ background: "#0e1014", color: "#7d808a" }}
+            >
+              Sector EV/EBITDA benchmarks: Tech 15–21x · Healthcare 13–19x ·
+              Industrial 8–12x · Consumer 10–14x · Energy 6–10x
+            </div>
+          )}
         </Card>
 
         <Card>
@@ -267,7 +317,7 @@ export default function IBValuationTab({
           </div>
           <div className="flex justify-between mb-4">
             <div>
-              <div className="text-xs mb-0.5" style={{ color: "#6B7280" }}>
+              <div className="text-xs mb-0.5" style={{ color: "#7d808a" }}>
                 Transaction Multiple (incl. premium)
               </div>
               <div
@@ -278,7 +328,7 @@ export default function IBValuationTab({
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs mb-0.5" style={{ color: "#6B7280" }}>
+              <div className="text-xs mb-0.5" style={{ color: "#7d808a" }}>
                 Implied EV Range
               </div>
               <div className="font-bold" style={{ color: A.light }}>
@@ -288,7 +338,7 @@ export default function IBValuationTab({
           </div>
           <div
             className="text-xs p-3 rounded-lg"
-            style={{ background: "#0D1420", color: "#6B7280" }}
+            style={{ background: "#0e1014", color: "#7d808a" }}
           >
             Precedent transactions include a{" "}
             {inputs.dealType === "strategic" ? "30–40%" : "15–25%"} control
@@ -324,13 +374,13 @@ export default function IBValuationTab({
               label="MOIC (5-yr hold)"
               value={`${fmtN(C.moic, 2)}x`}
               sub="Target: 2.5–3.5x"
-              color={C.moic >= 2 ? "#22C55E" : "#EF4444"}
+              color={C.moic >= 2 ? "#3cb371" : "#e0524f"}
             />
             <Stat
               label="Implied IRR"
               value={fmtPct(C.irr)}
               sub="Target: 20–30%"
-              color={C.irr >= 20 ? "#22C55E" : "#EF4444"}
+              color={C.irr >= 20 ? "#3cb371" : "#e0524f"}
             />
           </div>
         </Card>
@@ -340,7 +390,7 @@ export default function IBValuationTab({
       <Card>
         <div
           className="text-xs font-bold mb-4 tracking-widest"
-          style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+          style={{ color: "#a6a8b0", fontFamily: "monospace" }}
         >
           FOOTBALL FIELD — ENTERPRISE VALUE RANGES
         </div>
@@ -354,7 +404,7 @@ export default function IBValuationTab({
               <div key={row.label}>
                 <div
                   className="flex justify-between text-xs mb-1"
-                  style={{ color: "#9CA3AF" }}
+                  style={{ color: "#a6a8b0" }}
                 >
                   <span>{row.label}</span>
                   <span style={{ color: row.color }}>
@@ -363,7 +413,7 @@ export default function IBValuationTab({
                 </div>
                 <div
                   className="relative h-7 rounded"
-                  style={{ background: "#0D1420" }}
+                  style={{ background: "#0e1014" }}
                 >
                   <motion.div
                     className="absolute top-1 bottom-1 rounded"
@@ -382,7 +432,7 @@ export default function IBValuationTab({
         </div>
         <div
           className="flex justify-between text-xs mt-3"
-          style={{ color: "#374151" }}
+          style={{ color: "#2b2d34" }}
         >
           <span>{fmtM(C.ffMin)}</span>
           <span>{fmtM((C.ffMin + C.ffMax) / 2)}</span>

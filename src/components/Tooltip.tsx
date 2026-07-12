@@ -22,7 +22,7 @@ export function Tooltip({ term, definition, children }: TooltipProps) {
       onMouseLeave={() => setVisible(false)}
     >
       <span
-        className="border-b border-dashed border-[#6366F1] cursor-pointer"
+        className="border-b border-dashed border-[#c6a14b] cursor-pointer"
         onClick={handleClick}
         title="Click to ask FinFox"
       >
@@ -31,12 +31,12 @@ export function Tooltip({ term, definition, children }: TooltipProps) {
       {visible && (
         <div
           className="absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 rounded-lg p-3 shadow-xl pointer-events-none"
-          style={{ background: "#1F2937", border: "1px solid #374151" }}
+          style={{ background: "#1b1d22", border: "1px solid #2b2d34" }}
         >
-          <div className="text-xs font-semibold text-[#818CF8] mb-1">
+          <div className="text-xs font-semibold text-[#d9be7a] mb-1">
             {term}
           </div>
-          <div className="text-xs text-[#9CA3AF] leading-relaxed">
+          <div className="text-xs text-[#a6a8b0] leading-relaxed">
             {definition}
           </div>
           <div
@@ -44,7 +44,7 @@ export function Tooltip({ term, definition, children }: TooltipProps) {
             style={{
               borderLeft: "6px solid transparent",
               borderRight: "6px solid transparent",
-              borderTop: "6px solid #374151",
+              borderTop: "6px solid #2b2d34",
             }}
           />
         </div>

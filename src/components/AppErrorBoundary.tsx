@@ -33,8 +33,8 @@ export class AppErrorBoundary extends React.Component<
         <div
           style={{
             minHeight: "100vh",
-            background: "#0A0F1C",
-            color: "#F9FAFB",
+            background: "#0c0d10",
+            color: "#ece9e2",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -45,7 +45,7 @@ export class AppErrorBoundary extends React.Component<
           <div
             style={{
               maxWidth: 480,
-              background: "#111827",
+              background: "#141519",
               border: "1px solid rgba(248,113,113,0.3)",
               borderRadius: 16,
               padding: "24px 28px",
@@ -54,7 +54,7 @@ export class AppErrorBoundary extends React.Component<
             <p
               style={{
                 fontSize: 11,
-                color: "#F87171",
+                color: "#ec7e7b",
                 letterSpacing: "0.18em",
                 fontWeight: 700,
                 marginBottom: 10,
@@ -75,7 +75,7 @@ export class AppErrorBoundary extends React.Component<
             <p
               style={{
                 fontSize: 13,
-                color: "#9CA3AF",
+                color: "#a6a8b0",
                 lineHeight: 1.6,
                 marginBottom: 18,
               }}
@@ -86,12 +86,12 @@ export class AppErrorBoundary extends React.Component<
             </p>
             <pre
               style={{
-                background: "#0A0F1C",
-                border: "1px solid #1F2937",
+                background: "#0c0d10",
+                border: "1px solid #1b1d22",
                 borderRadius: 8,
                 padding: "10px 12px",
                 fontSize: 11,
-                color: "#F87171",
+                color: "#ec7e7b",
                 fontFamily: "ui-monospace, monospace",
                 overflow: "auto",
                 marginBottom: 18,
@@ -103,7 +103,7 @@ export class AppErrorBoundary extends React.Component<
             <button
               onClick={() => window.location.reload()}
               style={{
-                background: "#10B981",
+                background: "#1fa971",
                 color: "white",
                 border: "none",
                 borderRadius: 8,

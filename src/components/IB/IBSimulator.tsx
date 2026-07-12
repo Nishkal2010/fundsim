@@ -9,11 +9,15 @@ import { fmtM, fmtN, fmtPct } from "./shared/format";
 import { captureEvent } from "../../lib/posthog";
 import { EmailCaptureModal } from "../EmailCapture/EmailCaptureModal";
 import { useEmailCapture } from "../EmailCapture/useEmailCapture";
+import { isFlagEnabled } from "../../lib/flags";
+import { LiveDataBar } from "../MarketData/LiveDataBar";
+import { fetchMultiples, toM } from "../../lib/marketData";
+import type { MarketBundle, MarketMultiples } from "../../lib/marketData";
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
 const A = {
   primary: "#B45309",
-  light: "#F59E0B",
+  light: "#e8913a",
   dim: "rgba(245,158,11,0.12)",
   border: "rgba(245,158,11,0.25)",
   glow: "rgba(245,158,11,0.3)",
@@ -786,7 +790,7 @@ function SliderRow({
   return (
     <div className="mb-4">
       <div className="flex justify-between mb-1">
-        <label className="text-sm" style={{ color: "#9CA3AF" }}>
+        <label className="text-sm" style={{ color: "#a6a8b0" }}>
           {label}
         </label>
         <span className="text-sm font-bold" style={{ color: A.light }}>
@@ -806,7 +810,7 @@ function SliderRow({
         style={{ accentColor: A.primary }}
       />
       {note && (
-        <div className="text-xs mt-0.5" style={{ color: "#4B5563" }}>
+        <div className="text-xs mt-0.5" style={{ color: "#3a3d45" }}>
           {note}
         </div>
       )}
@@ -829,12 +833,12 @@ function NumInput({
 }) {
   return (
     <div className="mb-3">
-      <label className="text-xs mb-1 block" style={{ color: "#6B7280" }}>
+      <label className="text-xs mb-1 block" style={{ color: "#7d808a" }}>
         {label}
       </label>
       <div className="flex items-center gap-1">
         {prefix && (
-          <span className="text-sm" style={{ color: "#4B5563" }}>
+          <span className="text-sm" style={{ color: "#3a3d45" }}>
             {prefix}
           </span>
         )}
@@ -844,14 +848,14 @@ function NumInput({
           onChange={(e) => onChange(Number(e.target.value))}
           className="w-full rounded px-2 py-1.5 text-sm"
           style={{
-            background: "#1F2937",
-            border: "1px solid #374151",
-            color: "#F9FAFB",
+            background: "#1b1d22",
+            border: "1px solid #2b2d34",
+            color: "#ece9e2",
             outline: "none",
           }}
         />
         {suffix && (
-          <span className="text-sm" style={{ color: "#4B5563" }}>
+          <span className="text-sm" style={{ color: "#3a3d45" }}>
             {suffix}
           </span>
         )}
@@ -868,6 +872,52 @@ export function IBSimulator() {
   const [activeTab, setActiveTab] = useState<TabId>("setup");
   const [inputs, setInputs] = useState<DealInputs>(PRESETS.tech);
   const [glossarySearch, setGlossarySearch] = useState("");
+
+  const [liveMultiples, setLiveMultiples] = useState<MarketMultiples | null>(
+    null,
+  );
+
+  // Map FMP's GICS-ish sector string onto the five sector keys the comps/DCF
+  // tables understand. Communication services trades like tech; utilities like
+  // energy. Anything unmapped leaves the user's manual pick untouched.
+  function fmpSectorToIB(sector: string | null): string | null {
+    if (!sector) return null;
+    const s = sector.toLowerCase();
+    if (s.includes("tech") || s.includes("communication")) return "tech";
+    if (s.includes("health") || s.includes("pharma")) return "healthcare";
+    if (s.includes("industrial")) return "industrial";
+    if (s.includes("consumer")) return "consumer";
+    if (s.includes("energy") || s.includes("utilit")) return "energy";
+    return null;
+  }
+
+  // Autofill the TARGET company from a real ticker, then fetch its peer
+  // multiples to anchor the comps valuation. Only non-null fields are written,
+  // so a sparse filing never blanks a good manual input.
+  function applyLiveData(d: MarketBundle) {
+    const patch: Partial<DealInputs> = {};
+    if (d.profile?.companyName) patch.tgtName = d.profile.companyName;
+    const rev = toM(d.income[0]?.revenue);
+    if (rev != null && rev > 0) patch.tgtRevenue = Math.round(rev);
+    const ebitda = toM(d.income[0]?.ebitda);
+    if (ebitda != null && ebitda > 0) patch.tgtEBITDA = Math.round(ebitda);
+    const ni = toM(d.income[0]?.netIncome);
+    if (ni != null) patch.tgtNI = Math.round(ni);
+    if (typeof d.quote?.price === "number" && d.quote.price > 0)
+      patch.tgtPrice = +d.quote.price.toFixed(2);
+    const sh = toM(d.quote?.sharesOutstanding);
+    if (sh != null && sh > 0) patch.tgtShares = Math.round(sh);
+    if (typeof d.balanceLatest?.netDebt === "number")
+      patch.tgtNetDebt = Math.round(d.balanceLatest.netDebt / 1e6);
+    const fcf = toM(d.cashflowLatest?.freeCashFlow);
+    if (fcf != null) patch.tgtFCF = Math.round(fcf);
+    const sec = fmpSectorToIB(d.profile?.sector ?? null);
+    if (sec) patch.sector = sec;
+    setInputs((prev) => ({ ...prev, ...patch }));
+    fetchMultiples(d.symbol)
+      .then(setLiveMultiples)
+      .catch(() => setLiveMultiples(null));
+  }
 
   function setIn<K extends keyof DealInputs>(key: K, val: DealInputs[K]) {
     setInputs((prev) => ({ ...prev, [key]: val }));
@@ -929,7 +979,11 @@ export function IBSimulator() {
     const offerEV = dealValue + tgtNetDebt;
     const acqEV = acqPrice * acqShares + acqNetDebt;
 
-    // Comps multiples
+    // Comps multiples. The textbook sector table is the fallback; when live
+    // peer data is loaded (and sane), the real peer-median EV/EBITDA anchors
+    // the comps valuation instead — propagating into the precedent multiple,
+    // the LBO exit, and the football field. Clamped to 4–40x so one garbage
+    // data point can't blow up the downstream model.
     const compsMap: Record<string, number> = {
       tech: 18,
       healthcare: 16,
@@ -937,7 +991,23 @@ export function IBSimulator() {
       consumer: 12,
       energy: 8,
     };
-    const compsMultiple = compsMap[sector] ?? 12;
+    const textbookComps = compsMap[sector] ?? 12;
+    const liveMed = liveMultiples?.medianEvToEbitda;
+    const compsIsLive =
+      isFlagEnabled("liveData") &&
+      typeof liveMed === "number" &&
+      liveMed >= 4 &&
+      liveMed <= 40;
+    const compsMultiple = compsIsLive ? +liveMed!.toFixed(1) : textbookComps;
+    // What the offer actually pays in EV/EBITDA terms (incl. premium + net
+    // debt) vs where comparable public companies trade — the "you're paying
+    // 14x vs peers at 8x" market check.
+    const offerImpliedMultiple = tgtEBITDA > 0 ? offerEV / tgtEBITDA : 0;
+    const peerMedianMultiple = compsIsLive ? +liveMed!.toFixed(1) : null;
+    const marketPremiumPct =
+      peerMedianMultiple && peerMedianMultiple > 0
+        ? (offerImpliedMultiple / peerMedianMultiple - 1) * 100
+        : null;
     const precMultiple =
       compsMultiple *
       (dealType === "financial" ||
@@ -1042,25 +1112,25 @@ export function IBSimulator() {
         label: "DCF",
         low: dcfEV * 0.9,
         high: dcfEV * 1.1,
-        color: "#6366F1",
+        color: "#c6a14b",
       },
       {
         label: "Comparable Companies",
         low: compsEVLow,
         high: compsEVHigh,
-        color: "#10B981",
+        color: "#1fa971",
       },
       {
         label: "Precedent Transactions",
         low: precEVLow,
         high: precEVHigh,
-        color: "#F59E0B",
+        color: "#e8913a",
       },
       {
         label: "Offer Price (EV)",
         low: offerEV * 0.998,
         high: offerEV * 1.002,
-        color: "#EF4444",
+        color: "#e0524f",
       },
     ];
 
@@ -1282,6 +1352,13 @@ export function IBSimulator() {
       offerEV,
       acqEV,
       compsMultiple,
+      compsIsLive,
+      offerImpliedMultiple,
+      peerMedianMultiple,
+      marketPremiumPct,
+      livePeers: liveMultiples?.peers ?? null,
+      liveSector: liveMultiples?.sector ?? null,
+      liveSelfMultiple: liveMultiples?.self?.evToEbitda ?? null,
       precMultiple,
       compsEV,
       compsEVLow,
@@ -1368,7 +1445,7 @@ export function IBSimulator() {
       effectiveDealValue,
       mgmtRolloverValue,
     };
-  }, [inputs]);
+  }, [inputs, liveMultiples]);
 
   if (showLanding) {
     return <IBLanding onStart={() => setShowLanding(false)} />;
@@ -1382,24 +1459,24 @@ export function IBSimulator() {
 
   const scoreColor =
     C.totalScore >= 80
-      ? "#22C55E"
+      ? "#3cb371"
       : C.totalScore >= 60
         ? A.light
         : C.totalScore >= 40
-          ? "#F97316"
-          : "#EF4444";
+          ? "#df7a36"
+          : "#e0524f";
 
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#0A0F1C" }}
+      style={{ background: "#0c0d10" }}
     >
       {/* Header */}
       <div
         className="px-6 py-3 flex items-center justify-between"
         style={{
-          background: "#111827",
-          borderBottom: "1px solid #374151",
+          background: "#141519",
+          borderBottom: "1px solid #2b2d34",
           position: "sticky",
           top: 0,
           zIndex: 100,
@@ -1412,37 +1489,37 @@ export function IBSimulator() {
               background: "transparent",
               border: "none",
               cursor: "pointer",
-              color: "#9CA3AF",
+              color: "#a6a8b0",
               fontSize: "13px",
               padding: "4px 8px",
               borderRadius: "6px",
             }}
             onMouseEnter={(e) =>
-              ((e.currentTarget as HTMLButtonElement).style.color = "#F9FAFB")
+              ((e.currentTarget as HTMLButtonElement).style.color = "#ece9e2")
             }
             onMouseLeave={(e) =>
-              ((e.currentTarget as HTMLButtonElement).style.color = "#9CA3AF")
+              ((e.currentTarget as HTMLButtonElement).style.color = "#a6a8b0")
             }
           >
             ← Back
           </button>
-          <span style={{ color: "#374151" }}>|</span>
+          <span style={{ color: "#2b2d34" }}>|</span>
           <div className="flex items-center gap-2">
             <span
               className="font-serif"
-              style={{ fontSize: "16px", color: "#F9FAFB" }}
+              style={{ fontSize: "16px", color: "#ece9e2" }}
             >
               {inputs.acqName || "Acquirer"}
             </span>
-            <span style={{ color: "#4B5563", fontSize: "12px" }}>acquires</span>
+            <span style={{ color: "#3a3d45", fontSize: "12px" }}>acquires</span>
             <span
               className="font-serif"
-              style={{ fontSize: "16px", color: "#F9FAFB" }}
+              style={{ fontSize: "16px", color: "#ece9e2" }}
             >
               {inputs.tgtName || "Target"}
             </span>
           </div>
-          <span style={{ color: "#374151" }}>|</span>
+          <span style={{ color: "#2b2d34" }}>|</span>
           <AmberBadge>{fmtM(C.dealValue)}</AmberBadge>
           <AmberBadge>
             {C.isAccretive ? "▲ Accretive" : "▼ Dilutive"}
@@ -1473,18 +1550,18 @@ export function IBSimulator() {
             }}
             className="text-xs px-3 py-1.5 rounded-lg font-medium"
             style={{
-              color: "#10B981",
-              background: "rgba(16,185,129,0.1)",
-              border: "1px solid rgba(16,185,129,0.3)",
+              color: "#1fa971",
+              background: "rgba(31, 169, 113,0.1)",
+              border: "1px solid rgba(31, 169, 113,0.3)",
               cursor: "pointer",
             }}
             onMouseEnter={(e) => {
               (e.currentTarget as HTMLButtonElement).style.background =
-                "rgba(16,185,129,0.2)";
+                "rgba(31, 169, 113,0.2)";
             }}
             onMouseLeave={(e) => {
               (e.currentTarget as HTMLButtonElement).style.background =
-                "rgba(16,185,129,0.1)";
+                "rgba(31, 169, 113,0.1)";
             }}
             title="Download Excel model with all 4 sheets"
           >
@@ -1498,18 +1575,18 @@ export function IBSimulator() {
             }}
             className="text-xs px-3 py-1.5 rounded-lg"
             style={{
-              color: "#9CA3AF",
+              color: "#a6a8b0",
               textDecoration: "none",
               background: "rgba(55,65,81,0.5)",
-              border: "1px solid #374151",
+              border: "1px solid #2b2d34",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#F9FAFB";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#ece9e2";
               (e.currentTarget as HTMLAnchorElement).style.background =
-                "#374151";
+                "#2b2d34";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#9CA3AF";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#a6a8b0";
               (e.currentTarget as HTMLAnchorElement).style.background =
                 "rgba(55,65,81,0.5)";
             }}
@@ -1522,7 +1599,7 @@ export function IBSimulator() {
       {/* Tab Bar */}
       <div
         className="flex gap-1 px-6 pt-3 pb-0 overflow-x-auto"
-        style={{ borderBottom: "1px solid #1F2937" }}
+        style={{ borderBottom: "1px solid #1b1d22" }}
       >
         {TABS.map((t) => (
           <button
@@ -1530,15 +1607,15 @@ export function IBSimulator() {
             onClick={() => setActiveTab(t.id)}
             className="px-4 py-2 text-sm font-medium rounded-t-lg whitespace-nowrap"
             style={{
-              background: activeTab === t.id ? "#111827" : "transparent",
-              color: activeTab === t.id ? A.light : "#6B7280",
+              background: activeTab === t.id ? "#141519" : "transparent",
+              color: activeTab === t.id ? A.light : "#7d808a",
               border:
                 activeTab === t.id
                   ? `1px solid ${A.border}`
                   : "1px solid transparent",
               borderBottom:
                 activeTab === t.id
-                  ? "1px solid #111827"
+                  ? "1px solid #141519"
                   : "1px solid transparent",
               cursor: "pointer",
               marginBottom: "-1px",
@@ -1569,6 +1646,18 @@ export function IBSimulator() {
                   Configure both companies or load a preset scenario. All
                   calculations update live.
                 </Sub>
+
+                {isFlagEnabled("liveData") && (
+                  <div className="mb-6">
+                    <LiveDataBar
+                      accent={A.light}
+                      border={A.border}
+                      defaultSymbol=""
+                      hint="Pull a real target company — autofills its financials and anchors the comps valuation to live peer multiples."
+                      onApply={applyLiveData}
+                    />
+                  </div>
+                )}
 
                 {/* Preset buttons */}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mb-6">
@@ -1641,24 +1730,24 @@ export function IBSimulator() {
                         }}
                         className="p-2.5 rounded-lg text-left"
                         style={{
-                          background: active ? A.dim : "#111827",
-                          border: `1px solid ${active ? A.border : "#374151"}`,
+                          background: active ? A.dim : "#141519",
+                          border: `1px solid ${active ? A.border : "#2b2d34"}`,
                           cursor: "pointer",
                         }}
                       >
                         <div
                           className="text-xs font-bold mb-0.5"
-                          style={{ color: active ? A.light : "#D1D5DB" }}
+                          style={{ color: active ? A.light : "#cfd1d6" }}
                         >
                           {p.label}
                         </div>
-                        <div className="text-xs" style={{ color: "#6B7280" }}>
+                        <div className="text-xs" style={{ color: "#7d808a" }}>
                           {p.sub}
                         </div>
                         <div
                           className="mt-1 text-xs font-mono"
                           style={{
-                            color: active ? A.light : "#4B5563",
+                            color: active ? A.light : "#3a3d45",
                             fontSize: "9px",
                           }}
                         >
@@ -1675,7 +1764,7 @@ export function IBSimulator() {
                     <div
                       className="text-xs font-bold mb-4 tracking-widest"
                       style={{
-                        color: "#6366F1",
+                        color: "#c6a14b",
                         fontFamily: "monospace",
                       }}
                     >
@@ -1687,9 +1776,9 @@ export function IBSimulator() {
                       onChange={(e) => setIn("acqName", e.target.value)}
                       className="w-full rounded px-2 py-1.5 text-sm mb-3"
                       style={{
-                        background: "#1F2937",
-                        border: "1px solid #374151",
-                        color: "#F9FAFB",
+                        background: "#1b1d22",
+                        border: "1px solid #2b2d34",
+                        color: "#ece9e2",
                         outline: "none",
                       }}
                       placeholder="Acquirer name"
@@ -1733,32 +1822,32 @@ export function IBSimulator() {
                     </div>
                     <div
                       className="mt-3 p-3 rounded-lg"
-                      style={{ background: "#1F2937" }}
+                      style={{ background: "#1b1d22" }}
                     >
                       <div
                         className="flex justify-between text-xs"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Market Cap</span>
-                        <span style={{ color: "#6366F1" }}>
+                        <span style={{ color: "#c6a14b" }}>
                           {fmtM(inputs.acqPrice * inputs.acqShares)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Enterprise Value</span>
-                        <span style={{ color: "#6366F1" }}>
+                        <span style={{ color: "#c6a14b" }}>
                           {fmtM(C.acqEV)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Standalone EPS</span>
-                        <span style={{ color: "#6366F1" }}>
+                        <span style={{ color: "#c6a14b" }}>
                           ${fmtN(C.standaloneEPS, 2)}
                         </span>
                       </div>
@@ -1779,9 +1868,9 @@ export function IBSimulator() {
                       onChange={(e) => setIn("tgtName", e.target.value)}
                       className="w-full rounded px-2 py-1.5 text-sm mb-3"
                       style={{
-                        background: "#1F2937",
-                        border: "1px solid #374151",
-                        color: "#F9FAFB",
+                        background: "#1b1d22",
+                        border: "1px solid #2b2d34",
+                        color: "#ece9e2",
                         outline: "none",
                       }}
                       placeholder="Target name"
@@ -1825,11 +1914,11 @@ export function IBSimulator() {
                     </div>
                     <div
                       className="mt-3 p-3 rounded-lg"
-                      style={{ background: "#1F2937" }}
+                      style={{ background: "#1b1d22" }}
                     >
                       <div
                         className="flex justify-between text-xs"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Market Cap</span>
                         <span style={{ color: A.light }}>
@@ -1838,14 +1927,14 @@ export function IBSimulator() {
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Enterprise Value</span>
                         <span style={{ color: A.light }}>{fmtM(C.tgtEV)}</span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>EV/EBITDA (Current)</span>
                         <span style={{ color: A.light }}>
@@ -1862,7 +1951,7 @@ export function IBSimulator() {
                 <Card style={{ marginTop: "1.5rem" }}>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                    style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                   >
                     DEAL PARAMETERS
                   </div>
@@ -1870,7 +1959,7 @@ export function IBSimulator() {
                     <div>
                       <label
                         className="text-xs block mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         Sector
                       </label>
@@ -1879,9 +1968,9 @@ export function IBSimulator() {
                         onChange={(e) => setIn("sector", e.target.value)}
                         className="w-full rounded px-2 py-1.5 text-sm"
                         style={{
-                          background: "#1F2937",
-                          border: "1px solid #374151",
-                          color: "#F9FAFB",
+                          background: "#1b1d22",
+                          border: "1px solid #2b2d34",
+                          color: "#ece9e2",
                           outline: "none",
                         }}
                       >
@@ -1895,7 +1984,7 @@ export function IBSimulator() {
                     <div>
                       <label
                         className="text-xs block mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         Deal Type
                       </label>
@@ -1904,9 +1993,9 @@ export function IBSimulator() {
                         onChange={(e) => setIn("dealType", e.target.value)}
                         className="w-full rounded px-2 py-1.5 text-sm"
                         style={{
-                          background: "#1F2937",
-                          border: "1px solid #374151",
-                          color: "#F9FAFB",
+                          background: "#1b1d22",
+                          border: "1px solid #2b2d34",
+                          color: "#ece9e2",
                           outline: "none",
                         }}
                       >
@@ -1926,7 +2015,7 @@ export function IBSimulator() {
                     <div>
                       <label
                         className="text-xs block mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         Tax Rate
                       </label>
@@ -1938,9 +2027,9 @@ export function IBSimulator() {
                         }
                         className="w-full rounded px-2 py-1.5 text-sm"
                         style={{
-                          background: "#1F2937",
-                          border: "1px solid #374151",
-                          color: "#F9FAFB",
+                          background: "#1b1d22",
+                          border: "1px solid #2b2d34",
+                          color: "#ece9e2",
                           outline: "none",
                         }}
                       />
@@ -1948,7 +2037,7 @@ export function IBSimulator() {
                     <div>
                       <label
                         className="text-xs block mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         Debt Interest Rate (%)
                       </label>
@@ -1960,9 +2049,9 @@ export function IBSimulator() {
                         }
                         className="w-full rounded px-2 py-1.5 text-sm"
                         style={{
-                          background: "#1F2937",
-                          border: "1px solid #374151",
-                          color: "#F9FAFB",
+                          background: "#1b1d22",
+                          border: "1px solid #2b2d34",
+                          color: "#ece9e2",
                           outline: "none",
                         }}
                       />
@@ -1975,7 +2064,7 @@ export function IBSimulator() {
                   <Card>
                     <div
                       className="text-xs font-bold mb-4 tracking-widest"
-                      style={{ color: "#10B981", fontFamily: "monospace" }}
+                      style={{ color: "#1fa971", fontFamily: "monospace" }}
                     >
                       ADVANCED DEAL TERMS
                     </div>
@@ -2030,42 +2119,42 @@ export function IBSimulator() {
                     </div>
                     <div
                       className="mt-3 p-3 rounded-lg"
-                      style={{ background: "#1F2937" }}
+                      style={{ background: "#1b1d22" }}
                     >
                       <div
                         className="flex justify-between text-xs"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Total Consideration (incl. fees + earnout)</span>
-                        <span style={{ color: "#10B981" }}>
+                        <span style={{ color: "#1fa971" }}>
                           {fmtM(C.totalConsideration)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Advisory & Financing Fees</span>
-                        <span style={{ color: "#10B981" }}>
+                        <span style={{ color: "#1fa971" }}>
                           {fmtM(C.totalFees)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Goodwill Created</span>
-                        <span style={{ color: "#10B981" }}>
+                        <span style={{ color: "#1fa971" }}>
                           {fmtM(C.goodwill)}
                         </span>
                       </div>
                       {C.nolShield > 0 && (
                         <div
                           className="flex justify-between text-xs mt-1"
-                          style={{ color: "#9CA3AF" }}
+                          style={{ color: "#a6a8b0" }}
                         >
                           <span>NOL Tax Shield (PV)</span>
-                          <span style={{ color: "#10B981" }}>
+                          <span style={{ color: "#1fa971" }}>
                             {fmtM(C.nolShield)}
                           </span>
                         </div>
@@ -2076,7 +2165,7 @@ export function IBSimulator() {
                   <Card>
                     <div
                       className="text-xs font-bold mb-4 tracking-widest"
-                      style={{ color: "#8B5CF6", fontFamily: "monospace" }}
+                      style={{ color: "#c6a14b", fontFamily: "monospace" }}
                     >
                       LBO / LEVERAGE STRUCTURE
                     </div>
@@ -2120,55 +2209,55 @@ export function IBSimulator() {
                     </div>
                     <div
                       className="mt-3 p-3 rounded-lg"
-                      style={{ background: "#1F2937" }}
+                      style={{ background: "#1b1d22" }}
                     >
                       <div
                         className="flex justify-between text-xs"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Senior Debt</span>
-                        <span style={{ color: "#8B5CF6" }}>
+                        <span style={{ color: "#c6a14b" }}>
                           {fmtM(C.seniorDebt)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Mezz Debt</span>
-                        <span style={{ color: "#8B5CF6" }}>
+                        <span style={{ color: "#c6a14b" }}>
                           {fmtM(C.mezzDebt)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>
                           Total Debt ({fmtN(C.debtToEBITDA, 1)}x EBITDA)
                         </span>
-                        <span style={{ color: "#8B5CF6" }}>
+                        <span style={{ color: "#c6a14b" }}>
                           {fmtM(C.totalTranchedDebt)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Equity Check</span>
-                        <span style={{ color: "#8B5CF6" }}>
+                        <span style={{ color: "#c6a14b" }}>
                           {fmtM(C.lboEquityTranche)}
                         </span>
                       </div>
                       <div
                         className="flex justify-between text-xs mt-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         <span>Annual Interest Burden</span>
                         <span
                           style={{
                             color:
-                              C.interestCovTranche < 2 ? "#EF4444" : "#8B5CF6",
+                              C.interestCovTranche < 2 ? "#e0524f" : "#c6a14b",
                           }}
                         >
                           {fmtM(C.totalLBOInterest)}
@@ -2184,7 +2273,7 @@ export function IBSimulator() {
             {activeTab === "valuation" && (
               <Suspense
                 fallback={
-                  <div style={{ color: "#6B7280", padding: "2rem" }}>
+                  <div style={{ color: "#7d808a", padding: "2rem" }}>
                     Loading...
                   </div>
                 }
@@ -2258,7 +2347,7 @@ export function IBSimulator() {
                         {
                           label: "Current Target Price",
                           val: `$${fmtN(inputs.tgtPrice, 2)}`,
-                          color: "#9CA3AF",
+                          color: "#a6a8b0",
                         },
                         {
                           label: "Offer Price per Share",
@@ -2292,7 +2381,7 @@ export function IBSimulator() {
                         <div key={row.label} className="flex justify-between">
                           <span
                             className="text-sm"
-                            style={{ color: "#6B7280" }}
+                            style={{ color: "#7d808a" }}
                           >
                             {row.label}
                           </span>
@@ -2308,47 +2397,47 @@ export function IBSimulator() {
 
                     <div
                       className="mt-4 pt-4"
-                      style={{ borderTop: "1px solid #1F2937" }}
+                      style={{ borderTop: "1px solid #1b1d22" }}
                     >
                       <div
                         className="text-xs font-bold mb-3"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         FINANCING BREAKDOWN
                       </div>
                       <div className="space-y-2">
                         <div className="flex justify-between text-sm">
-                          <span style={{ color: "#6B7280" }}>
+                          <span style={{ color: "#7d808a" }}>
                             Cash Consideration
                           </span>
-                          <span style={{ color: "#60A5FA" }}>
+                          <span style={{ color: "#7fa8de" }}>
                             {fmtM(C.cashAmount)} ({inputs.cashPct}%)
                           </span>
                         </div>
                         <div className="flex justify-between text-sm">
-                          <span style={{ color: "#6B7280" }}>
+                          <span style={{ color: "#7d808a" }}>
                             Stock Consideration
                           </span>
-                          <span style={{ color: "#A78BFA" }}>
+                          <span style={{ color: "#d9be7a" }}>
                             {fmtM(C.stockAmount)} ({C.stockPct}%)
                           </span>
                         </div>
                         {C.stockPct > 0 && inputs.acqPrice > 0 && (
                           <div className="flex justify-between text-sm">
-                            <span style={{ color: "#6B7280" }}>
+                            <span style={{ color: "#7d808a" }}>
                               Exchange Ratio
                             </span>
-                            <span style={{ color: "#A78BFA" }}>
+                            <span style={{ color: "#d9be7a" }}>
                               {fmtN(C.exchangeRatio, 4)}x (
                               {fmtN(C.newAcqShares, 1)}M new shares)
                             </span>
                           </div>
                         )}
                         <div className="flex justify-between text-sm">
-                          <span style={{ color: "#6B7280" }}>
+                          <span style={{ color: "#7d808a" }}>
                             Annual Interest Cost
                           </span>
-                          <span style={{ color: "#EF4444" }}>
+                          <span style={{ color: "#e0524f" }}>
                             {fmtM(C.cashAmount * (inputs.debtRate / 100), 1)}
                           </span>
                         </div>
@@ -2361,7 +2450,7 @@ export function IBSimulator() {
                 <Card style={{ marginTop: "1.5rem" }}>
                   <div
                     className="text-xs font-bold mb-3 tracking-widest"
-                    style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                    style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                   >
                     SOURCES OF FUNDS
                   </div>
@@ -2370,7 +2459,7 @@ export function IBSimulator() {
                       animate={{ width: `${inputs.cashPct}%` }}
                       transition={{ duration: 0.3 }}
                       className="flex items-center justify-center text-xs font-bold"
-                      style={{ background: "#1D4ED8", color: "#fff" }}
+                      style={{ background: "#2f57a8", color: "#fff" }}
                     >
                       {inputs.cashPct > 15
                         ? `Cash ${inputs.cashPct}%`
@@ -2395,9 +2484,9 @@ export function IBSimulator() {
                     <div className="flex items-center gap-2">
                       <div
                         className="w-3 h-3 rounded"
-                        style={{ background: "#1D4ED8" }}
+                        style={{ background: "#2f57a8" }}
                       />
-                      <span className="text-xs" style={{ color: "#6B7280" }}>
+                      <span className="text-xs" style={{ color: "#7d808a" }}>
                         Cash (debt-funded)
                       </span>
                     </div>
@@ -2406,7 +2495,7 @@ export function IBSimulator() {
                         className="w-3 h-3 rounded"
                         style={{ background: "#7C3AED" }}
                       />
-                      <span className="text-xs" style={{ color: "#6B7280" }}>
+                      <span className="text-xs" style={{ color: "#7d808a" }}>
                         Acquirer stock
                       </span>
                     </div>
@@ -2427,13 +2516,13 @@ export function IBSimulator() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                   <Card
                     style={{
-                      border: `1px solid ${C.isAccretive ? "rgba(34,197,94,0.3)" : "rgba(239,68,68,0.3)"}`,
+                      border: `1px solid ${C.isAccretive ? "rgba(34,197,94,0.3)" : "rgba(224, 82, 79,0.3)"}`,
                     }}
                   >
                     <div
                       className="text-xs font-bold mb-2 tracking-widest"
                       style={{
-                        color: C.isAccretive ? "#22C55E" : "#EF4444",
+                        color: C.isAccretive ? "#3cb371" : "#e0524f",
                         fontFamily: "monospace",
                       }}
                     >
@@ -2442,13 +2531,13 @@ export function IBSimulator() {
                     <div
                       className="text-4xl font-bold font-serif mb-1"
                       style={{
-                        color: C.isAccretive ? "#22C55E" : "#EF4444",
+                        color: C.isAccretive ? "#3cb371" : "#e0524f",
                       }}
                     >
                       {C.epsChangePct >= 0 ? "+" : ""}
                       {fmtN(C.epsChangePct, 1)}%
                     </div>
-                    <div className="text-sm" style={{ color: "#6B7280" }}>
+                    <div className="text-sm" style={{ color: "#7d808a" }}>
                       EPS change vs. standalone
                     </div>
                   </Card>
@@ -2456,17 +2545,17 @@ export function IBSimulator() {
                   <Card>
                     <div
                       className="text-xs font-bold mb-3 tracking-widest"
-                      style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                      style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                     >
                       STANDALONE EPS
                     </div>
                     <div
                       className="text-3xl font-bold font-serif mb-1"
-                      style={{ color: "#F9FAFB" }}
+                      style={{ color: "#ece9e2" }}
                     >
                       ${fmtN(C.standaloneEPS, 2)}
                     </div>
-                    <div className="text-sm" style={{ color: "#6B7280" }}>
+                    <div className="text-sm" style={{ color: "#7d808a" }}>
                       {inputs.acqName} EPS before deal
                     </div>
                   </Card>
@@ -2481,12 +2570,12 @@ export function IBSimulator() {
                     <div
                       className="text-3xl font-bold font-serif mb-1"
                       style={{
-                        color: C.isAccretive ? "#22C55E" : "#EF4444",
+                        color: C.isAccretive ? "#3cb371" : "#e0524f",
                       }}
                     >
                       ${fmtN(C.proFormaEPS, 2)}
                     </div>
-                    <div className="text-sm" style={{ color: "#6B7280" }}>
+                    <div className="text-sm" style={{ color: "#7d808a" }}>
                       Combined EPS after deal
                     </div>
                   </Card>
@@ -2496,7 +2585,7 @@ export function IBSimulator() {
                 <Card>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                    style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                   >
                     PRO FORMA NET INCOME BRIDGE ($M)
                   </div>
@@ -2505,37 +2594,37 @@ export function IBSimulator() {
                       {
                         label: `${inputs.acqName} Net Income`,
                         val: inputs.acqNI,
-                        color: "#9CA3AF",
+                        color: "#a6a8b0",
                         sign: "",
                       },
                       {
                         label: `${inputs.tgtName} Net Income`,
                         val: inputs.tgtNI,
-                        color: "#9CA3AF",
+                        color: "#a6a8b0",
                         sign: "+",
                       },
                       {
                         label: "After-Tax Synergies",
                         val: C.synAfterTax,
-                        color: "#22C55E",
+                        color: "#3cb371",
                         sign: "+",
                       },
                       {
                         label: "After-Tax Interest Cost on New Debt",
                         val: -C.newInterestAfterTax,
-                        color: "#EF4444",
+                        color: "#e0524f",
                         sign: "−",
                       },
                       {
                         label: "After-Tax D&A Step-Up Amortization",
                         val: -C.daStepUpAfterTax,
-                        color: "#EF4444",
+                        color: "#e0524f",
                         sign: "−",
                       },
                       {
                         label: "Pro Forma Net Income",
                         val: C.proFormaNI,
-                        color: C.isAccretive ? "#22C55E" : "#EF4444",
+                        color: C.isAccretive ? "#3cb371" : "#e0524f",
                         sign: "=",
                         bold: true,
                       },
@@ -2552,11 +2641,11 @@ export function IBSimulator() {
                       >
                         <span
                           className={`text-sm ${row.bold ? "font-bold" : ""}`}
-                          style={{ color: row.bold ? "#F9FAFB" : "#6B7280" }}
+                          style={{ color: row.bold ? "#ece9e2" : "#7d808a" }}
                         >
                           <span
                             className="mr-2 font-mono"
-                            style={{ color: "#4B5563" }}
+                            style={{ color: "#3a3d45" }}
                           >
                             {row.sign}
                           </span>
@@ -2576,19 +2665,19 @@ export function IBSimulator() {
 
                   <div
                     className="mt-4 pt-4 grid grid-cols-2 gap-4"
-                    style={{ borderTop: "1px solid #1F2937" }}
+                    style={{ borderTop: "1px solid #1b1d22" }}
                   >
                     <div>
                       <div
                         className="text-xs mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         Pro Forma Share Count
                       </div>
                       <div className="font-bold" style={{ color: A.light }}>
                         {fmtN(C.proFormaShares, 1)}M shares
                       </div>
-                      <div className="text-xs" style={{ color: "#4B5563" }}>
+                      <div className="text-xs" style={{ color: "#3a3d45" }}>
                         {fmtN(inputs.acqShares, 0)}M existing +{" "}
                         {fmtN(C.newAcqShares, 1)}M new
                       </div>
@@ -2596,20 +2685,20 @@ export function IBSimulator() {
                     <div>
                       <div
                         className="text-xs mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         EPS Change
                       </div>
                       <div
                         className="font-bold"
                         style={{
-                          color: C.isAccretive ? "#22C55E" : "#EF4444",
+                          color: C.isAccretive ? "#3cb371" : "#e0524f",
                         }}
                       >
                         {C.epsChange >= 0 ? "+" : ""}${fmtN(C.epsChange, 3)} per
                         share
                       </div>
-                      <div className="text-xs" style={{ color: "#4B5563" }}>
+                      <div className="text-xs" style={{ color: "#3a3d45" }}>
                         {C.epsChangePct >= 0 ? "+" : ""}
                         {fmtN(C.epsChangePct, 1)}% vs. standalone
                       </div>
@@ -2620,28 +2709,28 @@ export function IBSimulator() {
                 <Card style={{ marginTop: "1.5rem" }}>
                   <div
                     className="text-xs font-bold mb-3 tracking-widest"
-                    style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                    style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                   >
                     WHAT DRIVES ACCRETION?
                   </div>
                   <div
                     className="text-sm leading-relaxed"
-                    style={{ color: "#6B7280" }}
+                    style={{ color: "#7d808a" }}
                   >
                     <p className="mb-2">
-                      <span style={{ color: "#F9FAFB" }}>Cash deals</span> are
+                      <span style={{ color: "#ece9e2" }}>Cash deals</span> are
                       accretive when the target's earnings yield (NI/Deal Value)
                       exceeds the after-tax cost of debt. Adding target earnings
                       at a lower cost than the price paid lifts EPS.
                     </p>
                     <p className="mb-2">
-                      <span style={{ color: "#F9FAFB" }}>Stock deals</span> are
+                      <span style={{ color: "#ece9e2" }}>Stock deals</span> are
                       accretive when the acquirer's P/E ratio is higher than the
                       target's implied acquisition P/E. New shares issued dilute
                       the denominator, so earnings must more than offset.
                     </p>
                     <p>
-                      <span style={{ color: "#F9FAFB" }}>Synergies</span> are
+                      <span style={{ color: "#ece9e2" }}>Synergies</span> are
                       the most powerful driver of accretion — they add net
                       income without adding shares, directly boosting EPS.
                     </p>
@@ -2663,7 +2752,7 @@ export function IBSimulator() {
                   <Card>
                     <div
                       className="text-xs font-bold mb-4 tracking-widest"
-                      style={{ color: "#22C55E", fontFamily: "monospace" }}
+                      style={{ color: "#3cb371", fontFamily: "monospace" }}
                     >
                       COST SYNERGIES
                     </div>
@@ -2680,11 +2769,11 @@ export function IBSimulator() {
                     />
                     <div
                       className="text-xs p-3 rounded-lg"
-                      style={{ background: "#0D1420", color: "#6B7280" }}
+                      style={{ background: "#0e1014", color: "#7d808a" }}
                     >
                       <div
                         className="font-semibold mb-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         Common Sources
                       </div>
@@ -2703,7 +2792,7 @@ export function IBSimulator() {
                   <Card>
                     <div
                       className="text-xs font-bold mb-4 tracking-widest"
-                      style={{ color: "#3B82F6", fontFamily: "monospace" }}
+                      style={{ color: "#4e83d6", fontFamily: "monospace" }}
                     >
                       REVENUE SYNERGIES
                     </div>
@@ -2720,11 +2809,11 @@ export function IBSimulator() {
                     />
                     <div
                       className="text-xs p-3 rounded-lg"
-                      style={{ background: "#0D1420", color: "#6B7280" }}
+                      style={{ background: "#0e1014", color: "#7d808a" }}
                     >
                       <div
                         className="font-semibold mb-1"
-                        style={{ color: "#9CA3AF" }}
+                        style={{ color: "#a6a8b0" }}
                       >
                         Common Sources
                       </div>
@@ -2745,7 +2834,7 @@ export function IBSimulator() {
                 <Card>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                    style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                   >
                     SYNERGY SUMMARY
                   </div>
@@ -2765,7 +2854,7 @@ export function IBSimulator() {
                       label="As % of Target Revenue"
                       value={fmtPct(C.synPct)}
                       sub={C.synPct < 7 ? "Achievable" : "Ambitious"}
-                      color={C.synPct < 7 ? "#22C55E" : "#F97316"}
+                      color={C.synPct < 7 ? "#3cb371" : "#df7a36"}
                     />
                     <Stat
                       label="Synergy Premium Coverage"
@@ -2781,25 +2870,25 @@ export function IBSimulator() {
                           : "N/A"
                       }
                       sub="% of premium explained by synergies"
-                      color="#22C55E"
+                      color="#3cb371"
                     />
                   </div>
 
                   <div
                     className="h-2 rounded-full mb-1"
-                    style={{ background: "#1F2937" }}
+                    style={{ background: "#1b1d22" }}
                   >
                     <div
                       className="h-2 rounded-full"
                       style={{
                         width: `${Math.min(100, (inputs.costSynergies / (inputs.costSynergies + inputs.revSynergies || 1)) * 100)}%`,
-                        background: "linear-gradient(90deg, #22C55E, #3B82F6)",
+                        background: "linear-gradient(90deg, #3cb371, #4e83d6)",
                       }}
                     />
                   </div>
                   <div
                     className="flex justify-between text-xs"
-                    style={{ color: "#4B5563" }}
+                    style={{ color: "#3a3d45" }}
                   >
                     <span>
                       Cost: ${inputs.costSynergies}M (
@@ -2829,9 +2918,9 @@ export function IBSimulator() {
 
                   <div
                     className="mt-4 p-3 rounded-lg text-xs"
-                    style={{ background: "#0D1420", color: "#6B7280" }}
+                    style={{ background: "#0e1014", color: "#7d808a" }}
                   >
-                    <span style={{ color: "#9CA3AF" }}>Rule of thumb: </span>
+                    <span style={{ color: "#a6a8b0" }}>Rule of thumb: </span>
                     Cost synergies are highly credible and typically achieved
                     within 2 years. Revenue synergies are riskier — analysts
                     discount them 50% and model a 2–4 year ramp. Synergies above
@@ -2855,14 +2944,14 @@ export function IBSimulator() {
                 <Card style={{ marginBottom: "1.5rem" }}>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#8B5CF6", fontFamily: "monospace" }}
+                    style={{ color: "#c6a14b", fontFamily: "monospace" }}
                   >
                     DEBT CAPITAL STRUCTURE
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr style={{ color: "#4B5563" }}>
+                        <tr style={{ color: "#3a3d45" }}>
                           <td className="pb-2 pr-6">Tranche</td>
                           <td className="pb-2 pr-6 text-right">Amount ($M)</td>
                           <td className="pb-2 pr-6 text-right">x EBITDA</td>
@@ -2881,7 +2970,7 @@ export function IBSimulator() {
                             xEBITDA: inputs.seniorLeverage,
                             rate: inputs.seniorRate,
                             interest: C.seniorInterest,
-                            color: "#8B5CF6",
+                            color: "#c6a14b",
                           },
                           {
                             label: "Mezzanine / Sub Debt",
@@ -2889,7 +2978,7 @@ export function IBSimulator() {
                             xEBITDA: inputs.mezzLeverage,
                             rate: inputs.mezzRate,
                             interest: C.mezzInterest,
-                            color: "#A78BFA",
+                            color: "#d9be7a",
                           },
                           {
                             label: "Revolver (undrawn)",
@@ -2900,7 +2989,7 @@ export function IBSimulator() {
                                 : 0,
                             rate: inputs.seniorRate - 1,
                             interest: 0,
-                            color: "#6B7280",
+                            color: "#7d808a",
                           },
                           {
                             label: "Sponsor Equity",
@@ -2911,7 +3000,7 @@ export function IBSimulator() {
                                 : 0,
                             rate: 0,
                             interest: 0,
-                            color: "#F59E0B",
+                            color: "#e8913a",
                           },
                         ].map((row) => {
                           const total =
@@ -2923,7 +3012,7 @@ export function IBSimulator() {
                           return (
                             <tr
                               key={row.label}
-                              style={{ borderTop: "1px solid #1F2937" }}
+                              style={{ borderTop: "1px solid #1b1d22" }}
                             >
                               <td
                                 className="py-2 pr-6 font-medium"
@@ -2933,60 +3022,60 @@ export function IBSimulator() {
                               </td>
                               <td
                                 className="py-2 pr-6 text-right font-mono"
-                                style={{ color: "#D1D5DB" }}
+                                style={{ color: "#cfd1d6" }}
                               >
                                 {fmtM(row.amount)}
                               </td>
                               <td
                                 className="py-2 pr-6 text-right font-mono"
-                                style={{ color: "#9CA3AF" }}
+                                style={{ color: "#a6a8b0" }}
                               >
                                 {fmtN(row.xEBITDA, 1)}x
                               </td>
                               <td
                                 className="py-2 pr-6 text-right font-mono"
-                                style={{ color: "#9CA3AF" }}
+                                style={{ color: "#a6a8b0" }}
                               >
                                 {row.rate > 0 ? fmtN(row.rate, 1) + "%" : "—"}
                               </td>
                               <td
                                 className="py-2 pr-6 text-right font-mono"
-                                style={{ color: "#9CA3AF" }}
+                                style={{ color: "#a6a8b0" }}
                               >
                                 {row.interest > 0 ? fmtM(row.interest) : "—"}
                               </td>
                               <td
                                 className="py-2 text-right font-mono"
-                                style={{ color: "#6B7280" }}
+                                style={{ color: "#7d808a" }}
                               >
                                 {fmtN(pct, 1)}%
                               </td>
                             </tr>
                           );
                         })}
-                        <tr style={{ borderTop: "2px solid #374151" }}>
+                        <tr style={{ borderTop: "2px solid #2b2d34" }}>
                           <td
                             className="py-2 pr-6 font-bold"
-                            style={{ color: "#F9FAFB" }}
+                            style={{ color: "#ece9e2" }}
                           >
                             Total Funded Debt
                           </td>
                           <td
                             className="py-2 pr-6 text-right font-mono font-bold"
-                            style={{ color: "#F9FAFB" }}
+                            style={{ color: "#ece9e2" }}
                           >
                             {fmtM(C.totalTranchedDebt)}
                           </td>
                           <td
                             className="py-2 pr-6 text-right font-mono font-bold"
-                            style={{ color: "#F9FAFB" }}
+                            style={{ color: "#ece9e2" }}
                           >
                             {fmtN(C.debtToEBITDA, 1)}x
                           </td>
                           <td className="py-2 pr-6" />
                           <td
                             className="py-2 pr-6 text-right font-mono font-bold"
-                            style={{ color: "#F9FAFB" }}
+                            style={{ color: "#ece9e2" }}
                           >
                             {fmtM(C.totalLBOInterest)}
                           </td>
@@ -3006,10 +3095,10 @@ export function IBSimulator() {
                       sub: "< 5x = acceptable for LBO",
                       color:
                         C.debtToEBITDA > 6
-                          ? "#EF4444"
+                          ? "#e0524f"
                           : C.debtToEBITDA > 5
-                            ? "#F97316"
-                            : "#22C55E",
+                            ? "#df7a36"
+                            : "#3cb371",
                     },
                     {
                       label: "Interest Coverage",
@@ -3020,12 +3109,12 @@ export function IBSimulator() {
                       sub: "EBITDA ÷ interest — > 2x preferred",
                       color:
                         C.interestCovTranche >= 99
-                          ? "#6B7280"
+                          ? "#7d808a"
                           : C.interestCovTranche < 1.5
-                            ? "#EF4444"
+                            ? "#e0524f"
                             : C.interestCovTranche < 2.5
-                              ? "#F97316"
-                              : "#22C55E",
+                              ? "#df7a36"
+                              : "#3cb371",
                     },
                     {
                       label: "FCF Yield (FCF / EV)",
@@ -3033,10 +3122,10 @@ export function IBSimulator() {
                       sub: "Free cash flow as % of EV — > 5% preferred",
                       color:
                         C.fcfYield < 3
-                          ? "#EF4444"
+                          ? "#e0524f"
                           : C.fcfYield < 5
-                            ? "#F97316"
-                            : "#22C55E",
+                            ? "#df7a36"
+                            : "#3cb371",
                     },
                     {
                       label: "DSCR",
@@ -3044,18 +3133,18 @@ export function IBSimulator() {
                       sub: "FCF ÷ (interest + principal) — > 1.2x required",
                       color:
                         C.dscr >= 99
-                          ? "#6B7280"
+                          ? "#7d808a"
                           : C.dscr < 1
-                            ? "#EF4444"
+                            ? "#e0524f"
                             : C.dscr < 1.5
-                              ? "#F97316"
-                              : "#22C55E",
+                              ? "#df7a36"
+                              : "#3cb371",
                     },
                   ].map((m) => (
                     <Card key={m.label}>
                       <div
                         className="text-xs mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         {m.label}
                       </div>
@@ -3065,7 +3154,7 @@ export function IBSimulator() {
                       >
                         {m.value}
                       </div>
-                      <div className="text-xs" style={{ color: "#4B5563" }}>
+                      <div className="text-xs" style={{ color: "#3a3d45" }}>
                         {m.sub}
                       </div>
                     </Card>
@@ -3076,14 +3165,14 @@ export function IBSimulator() {
                 <Card>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#8B5CF6", fontFamily: "monospace" }}
+                    style={{ color: "#c6a14b", fontFamily: "monospace" }}
                   >
                     DEBT PAYDOWN SCHEDULE
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr style={{ color: "#4B5563" }}>
+                        <tr style={{ color: "#3a3d45" }}>
                           <td className="pb-2 pr-6">Year</td>
                           <td className="pb-2 pr-6 text-right">
                             Opening Debt ($M)
@@ -3099,35 +3188,35 @@ export function IBSimulator() {
                         {C.debtSchedule.map((row) => (
                           <tr
                             key={row.yr}
-                            style={{ borderTop: "1px solid #1F2937" }}
+                            style={{ borderTop: "1px solid #1b1d22" }}
                           >
                             <td
                               className="py-2 pr-6"
-                              style={{ color: "#9CA3AF" }}
+                              style={{ color: "#a6a8b0" }}
                             >
                               Year {row.yr}
                             </td>
                             <td
                               className="py-2 pr-6 text-right font-mono"
-                              style={{ color: "#D1D5DB" }}
+                              style={{ color: "#cfd1d6" }}
                             >
                               {fmtM(row.openDebt)}
                             </td>
                             <td
                               className="py-2 pr-6 text-right font-mono"
-                              style={{ color: "#22C55E" }}
+                              style={{ color: "#3cb371" }}
                             >
                               {fmtM(row.fcfYr)}
                             </td>
                             <td
                               className="py-2 pr-6 text-right font-mono"
-                              style={{ color: "#8B5CF6" }}
+                              style={{ color: "#c6a14b" }}
                             >
                               {fmtM(row.repayment)}
                             </td>
                             <td
                               className="py-2 text-right font-mono"
-                              style={{ color: "#F9FAFB" }}
+                              style={{ color: "#ece9e2" }}
                             >
                               {fmtM(row.closeDebt)}
                             </td>
@@ -3138,9 +3227,9 @@ export function IBSimulator() {
                   </div>
                   <div
                     className="mt-4 p-3 rounded-lg text-xs"
-                    style={{ background: "#1F2937", color: "#6B7280" }}
+                    style={{ background: "#1b1d22", color: "#7d808a" }}
                   >
-                    <strong style={{ color: "#9CA3AF" }}>
+                    <strong style={{ color: "#a6a8b0" }}>
                       Model assumption:
                     </strong>{" "}
                     70% of FCF allocated to debt repayment annually. FCF grows
@@ -3170,12 +3259,12 @@ export function IBSimulator() {
                       sub: `${inputs.holdPeriod}-year hold, ${fmtN(C.exitMultipleFinal, 1)}x exit`,
                       color:
                         C.irrTranche >= 25
-                          ? "#22C55E"
+                          ? "#3cb371"
                           : C.irrTranche >= 20
-                            ? "#F59E0B"
+                            ? "#e8913a"
                             : C.irrTranche >= 15
-                              ? "#F97316"
-                              : "#EF4444",
+                              ? "#df7a36"
+                              : "#e0524f",
                     },
                     {
                       label: "MOIC",
@@ -3183,28 +3272,28 @@ export function IBSimulator() {
                       sub: "Entry equity to exit equity",
                       color:
                         C.moicTranche >= 3
-                          ? "#22C55E"
+                          ? "#3cb371"
                           : C.moicTranche >= 2
-                            ? "#F59E0B"
-                            : "#EF4444",
+                            ? "#e8913a"
+                            : "#e0524f",
                     },
                     {
                       label: "Exit EV",
                       value: fmtM(C.exitEVHold),
                       sub: `${fmtN(C.exitMultipleFinal, 1)}x EBITDA at exit`,
-                      color: "#6366F1",
+                      color: "#c6a14b",
                     },
                     {
                       label: "Debt at Exit",
                       value: fmtM(C.debtAtExit),
                       sub: `After ${inputs.holdPeriod}yr paydown`,
-                      color: "#9CA3AF",
+                      color: "#a6a8b0",
                     },
                   ].map((m) => (
                     <Card key={m.label}>
                       <div
                         className="text-xs mb-1"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         {m.label}
                       </div>
@@ -3214,7 +3303,7 @@ export function IBSimulator() {
                       >
                         {m.value}
                       </div>
-                      <div className="text-xs" style={{ color: "#4B5563" }}>
+                      <div className="text-xs" style={{ color: "#3a3d45" }}>
                         {m.sub}
                       </div>
                     </Card>
@@ -3225,11 +3314,11 @@ export function IBSimulator() {
                 <Card style={{ marginBottom: "1.5rem" }}>
                   <div
                     className="text-xs font-bold mb-1 tracking-widest"
-                    style={{ color: "#6366F1", fontFamily: "monospace" }}
+                    style={{ color: "#c6a14b", fontFamily: "monospace" }}
                   >
                     IRR SENSITIVITY — Hold Period × Exit Multiple
                   </div>
-                  <div className="text-xs mb-4" style={{ color: "#4B5563" }}>
+                  <div className="text-xs mb-4" style={{ color: "#3a3d45" }}>
                     Green = ≥25% IRR (top-quartile) · Amber = 20–25% · Orange =
                     15–20% · Red = &lt;15%
                   </div>
@@ -3239,7 +3328,7 @@ export function IBSimulator() {
                         <tr>
                           <td
                             className="pb-2 pr-4 text-xs"
-                            style={{ color: "#6B7280" }}
+                            style={{ color: "#7d808a" }}
                           >
                             Hold → Exit Multiple ↓
                           </td>
@@ -3247,7 +3336,7 @@ export function IBSimulator() {
                             <td
                               key={em}
                               className="pb-2 pr-2 text-right font-mono text-xs"
-                              style={{ color: "#6B7280" }}
+                              style={{ color: "#7d808a" }}
                             >
                               {fmtN(em, 1)}x
                             </td>
@@ -3258,23 +3347,23 @@ export function IBSimulator() {
                         {C.sensitivityMatrix.map((row) => (
                           <tr
                             key={row.holdPeriod}
-                            style={{ borderTop: "1px solid #1F2937" }}
+                            style={{ borderTop: "1px solid #1b1d22" }}
                           >
                             <td
                               className="py-2 pr-4 font-medium"
-                              style={{ color: "#9CA3AF" }}
+                              style={{ color: "#a6a8b0" }}
                             >
                               {row.holdPeriod} yrs
                             </td>
                             {row.irrs.map((irr2, i) => {
                               const irrColor =
                                 irr2 >= 25
-                                  ? "#22C55E"
+                                  ? "#3cb371"
                                   : irr2 >= 20
-                                    ? "#F59E0B"
+                                    ? "#e8913a"
                                     : irr2 >= 15
-                                      ? "#F97316"
-                                      : "#EF4444";
+                                      ? "#df7a36"
+                                      : "#e0524f";
                               const isBold =
                                 row.holdPeriod === inputs.holdPeriod &&
                                 Math.abs(
@@ -3288,7 +3377,7 @@ export function IBSimulator() {
                                     color: irrColor,
                                     fontWeight: isBold ? 700 : 400,
                                     background: isBold
-                                      ? "rgba(99,102,241,0.12)"
+                                      ? "rgba(198, 161, 75,0.12)"
                                       : "transparent",
                                     borderRadius: isBold ? "4px" : "0",
                                   }}
@@ -3308,7 +3397,7 @@ export function IBSimulator() {
                 <Card>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#6366F1", fontFamily: "monospace" }}
+                    style={{ color: "#c6a14b", fontFamily: "monospace" }}
                   >
                     RETURNS BRIDGE
                   </div>
@@ -3317,45 +3406,45 @@ export function IBSimulator() {
                       {
                         label: "Entry EV (Offer)",
                         value: C.offerEV,
-                        color: "#6366F1",
+                        color: "#c6a14b",
                         sign: "",
                       },
                       {
                         label: "→ Entry Debt Raised",
                         value: -C.totalTranchedDebt,
-                        color: "#8B5CF6",
+                        color: "#c6a14b",
                         sign: "",
                       },
                       {
                         label: "→ Equity Check (entry)",
                         value: C.lboEquityTranche,
-                        color: "#F59E0B",
+                        color: "#e8913a",
                         sign: "",
                         bold: true,
                       },
                       {
                         label: "Exit EV",
                         value: C.exitEVHold,
-                        color: "#22C55E",
+                        color: "#3cb371",
                         sign: "",
                       },
                       {
                         label: "→ Remaining Debt at Exit",
                         value: -C.debtAtExit,
-                        color: "#EF4444",
+                        color: "#e0524f",
                         sign: "",
                       },
                       {
                         label: "→ Exit Equity Proceeds",
                         value: C.exitEquityHold,
-                        color: "#22C55E",
+                        color: "#3cb371",
                         sign: "",
                         bold: true,
                       },
                       {
                         label: "MOIC",
                         value: C.moicTranche,
-                        color: C.moicTranche >= 2.5 ? "#22C55E" : "#F97316",
+                        color: C.moicTranche >= 2.5 ? "#3cb371" : "#df7a36",
                         suffix: "x",
                         skip$: true,
                         bold: true,
@@ -3363,7 +3452,7 @@ export function IBSimulator() {
                       {
                         label: "IRR",
                         value: C.irrTranche,
-                        color: C.irrTranche >= 20 ? "#22C55E" : "#F97316",
+                        color: C.irrTranche >= 20 ? "#3cb371" : "#df7a36",
                         suffix: "%",
                         skip$: true,
                         bold: true,
@@ -3372,9 +3461,9 @@ export function IBSimulator() {
                       <div
                         key={row.label}
                         className="flex justify-between items-center py-1"
-                        style={{ borderBottom: "1px solid #1F2937" }}
+                        style={{ borderBottom: "1px solid #1b1d22" }}
                       >
-                        <span className="text-xs" style={{ color: "#9CA3AF" }}>
+                        <span className="text-xs" style={{ color: "#a6a8b0" }}>
                           {row.label}
                         </span>
                         <span
@@ -3421,7 +3510,7 @@ export function IBSimulator() {
                           label: inputs.acqName || "Acquirer",
                           value: inputs.acqRevenue,
                           pct: C.acqRevContrib,
-                          color: "#6366F1",
+                          color: "#c6a14b",
                         },
                         {
                           label: inputs.tgtName || "Target",
@@ -3433,7 +3522,7 @@ export function IBSimulator() {
                           label: "Revenue Synergies",
                           value: inputs.revSynergies,
                           pct: C.synRevContrib,
-                          color: "#22C55E",
+                          color: "#3cb371",
                         },
                       ],
                     },
@@ -3445,7 +3534,7 @@ export function IBSimulator() {
                           label: inputs.acqName || "Acquirer",
                           value: inputs.acqEBITDA,
                           pct: C.acqEBITDAContrib,
-                          color: "#6366F1",
+                          color: "#c6a14b",
                         },
                         {
                           label: inputs.tgtName || "Target",
@@ -3457,7 +3546,7 @@ export function IBSimulator() {
                           label: "Total Synergies",
                           value: inputs.costSynergies + inputs.revSynergies,
                           pct: C.synEBITDAContrib,
-                          color: "#22C55E",
+                          color: "#3cb371",
                         },
                       ],
                     },
@@ -3469,7 +3558,7 @@ export function IBSimulator() {
                           label: "Existing Shareholders",
                           value: C.acqOwnership,
                           pct: C.acqOwnership,
-                          color: "#6366F1",
+                          color: "#c6a14b",
                           isPct: true,
                         },
                         {
@@ -3485,7 +3574,7 @@ export function IBSimulator() {
                     <Card key={section.title}>
                       <div
                         className="text-xs font-bold mb-4 tracking-widest"
-                        style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                        style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                       >
                         {section.title}
                       </div>
@@ -3495,7 +3584,7 @@ export function IBSimulator() {
                             <span style={{ color: row.color }}>
                               {row.label}
                             </span>
-                            <span style={{ color: "#9CA3AF" }}>
+                            <span style={{ color: "#a6a8b0" }}>
                               {(row as { isPct?: boolean }).isPct
                                 ? fmtN(row.value, 1) + "%"
                                 : fmtM(row.value)}{" "}
@@ -3504,7 +3593,7 @@ export function IBSimulator() {
                           </div>
                           <div
                             className="rounded-full overflow-hidden"
-                            style={{ height: 6, background: "#1F2937" }}
+                            style={{ height: 6, background: "#1b1d22" }}
                           >
                             <div
                               style={{
@@ -3521,8 +3610,8 @@ export function IBSimulator() {
                       <div
                         className="pt-2 mt-2 flex justify-between text-xs font-bold"
                         style={{
-                          borderTop: "1px solid #1F2937",
-                          color: "#F9FAFB",
+                          borderTop: "1px solid #1b1d22",
+                          color: "#ece9e2",
                         }}
                       >
                         <span>Combined Total</span>
@@ -3540,14 +3629,14 @@ export function IBSimulator() {
                 <Card style={{ marginBottom: "1.5rem" }}>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                    style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                   >
                     PRO FORMA INCOME STATEMENT BRIDGE
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs">
                       <thead>
-                        <tr style={{ color: "#4B5563" }}>
+                        <tr style={{ color: "#3a3d45" }}>
                           <td className="pb-2 pr-6">Line Item ($M)</td>
                           <td className="pb-2 pr-6 text-right">
                             {inputs.acqName || "Acquirer"}
@@ -3603,17 +3692,17 @@ export function IBSimulator() {
                         ].map((row) => (
                           <tr
                             key={row.label}
-                            style={{ borderTop: "1px solid #1F2937" }}
+                            style={{ borderTop: "1px solid #1b1d22" }}
                           >
                             <td
                               className="py-2 pr-6 font-medium"
-                              style={{ color: "#D1D5DB" }}
+                              style={{ color: "#cfd1d6" }}
                             >
                               {row.label}
                             </td>
                             <td
                               className="py-2 pr-6 text-right font-mono"
-                              style={{ color: "#6366F1" }}
+                              style={{ color: "#c6a14b" }}
                             >
                               {(row as { isEPS?: boolean }).isEPS
                                 ? "$" + fmtN(row.acq, 2)
@@ -3629,7 +3718,7 @@ export function IBSimulator() {
                             </td>
                             <td
                               className="py-2 pr-6 text-right font-mono"
-                              style={{ color: "#22C55E" }}
+                              style={{ color: "#3cb371" }}
                             >
                               {(row as { isEPS?: boolean }).isEPS
                                 ? "—"
@@ -3638,7 +3727,7 @@ export function IBSimulator() {
                             <td
                               className="py-2 pr-6 text-right font-mono"
                               style={{
-                                color: row.adj < 0 ? "#EF4444" : "#9CA3AF",
+                                color: row.adj < 0 ? "#e0524f" : "#a6a8b0",
                               }}
                             >
                               {(row as { isEPS?: boolean }).isEPS
@@ -3649,7 +3738,7 @@ export function IBSimulator() {
                             </td>
                             <td
                               className="py-2 text-right font-mono font-bold"
-                              style={{ color: "#F9FAFB" }}
+                              style={{ color: "#ece9e2" }}
                             >
                               {(row as { isEPS?: boolean }).isEPS
                                 ? "$" + fmtN(row.pf, 2)
@@ -3666,7 +3755,7 @@ export function IBSimulator() {
                 <Card>
                   <div
                     className="text-xs font-bold mb-4 tracking-widest"
-                    style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+                    style={{ color: "#a6a8b0", fontFamily: "monospace" }}
                   >
                     EPS BRIDGE — STANDALONE TO PRO FORMA
                   </div>
@@ -3675,7 +3764,7 @@ export function IBSimulator() {
                       {
                         label: "Acquirer Standalone EPS",
                         value: C.standaloneEPS,
-                        color: "#6366F1",
+                        color: "#c6a14b",
                       },
                       {
                         label: "+ Target Net Income (per acq. share)",
@@ -3685,34 +3774,34 @@ export function IBSimulator() {
                       {
                         label: "+ After-Tax Synergies (per share)",
                         value: C.synAfterTax / Math.max(1, C.proFormaShares),
-                        color: "#22C55E",
+                        color: "#3cb371",
                       },
                       {
                         label: "− Interest on Deal Debt (per share)",
                         value:
                           -C.newInterestAfterTax /
                           Math.max(1, C.proFormaShares),
-                        color: "#EF4444",
+                        color: "#e0524f",
                       },
                       {
                         label: "− D&A Step-Up (per share)",
                         value:
                           -C.daStepUpAfterTax / Math.max(1, C.proFormaShares),
-                        color: "#EF4444",
+                        color: "#e0524f",
                       },
                       {
                         label: "Pro Forma EPS",
                         value: C.proFormaEPS,
-                        color: C.isAccretive ? "#22C55E" : "#EF4444",
+                        color: C.isAccretive ? "#3cb371" : "#e0524f",
                         bold: true,
                       },
                     ].map((row) => (
                       <div
                         key={row.label}
                         className="flex justify-between text-xs py-1"
-                        style={{ borderBottom: "1px solid #1F2937" }}
+                        style={{ borderBottom: "1px solid #1b1d22" }}
                       >
-                        <span style={{ color: "#9CA3AF" }}>{row.label}</span>
+                        <span style={{ color: "#a6a8b0" }}>{row.label}</span>
                         <span
                           className="font-mono"
                           style={{
@@ -3728,7 +3817,7 @@ export function IBSimulator() {
                     ))}
                     <div
                       className="pt-2 text-xs text-center font-bold"
-                      style={{ color: C.isAccretive ? "#22C55E" : "#EF4444" }}
+                      style={{ color: C.isAccretive ? "#3cb371" : "#e0524f" }}
                     >
                       {C.isAccretive ? "▲ ACCRETIVE" : "▼ DILUTIVE"} —{" "}
                       {fmtN(Math.abs(C.epsChangePct), 1)}% EPS{" "}
@@ -3743,7 +3832,7 @@ export function IBSimulator() {
             {activeTab === "score" && (
               <Suspense
                 fallback={
-                  <div style={{ color: "#6B7280", padding: "2rem" }}>
+                  <div style={{ color: "#7d808a", padding: "2rem" }}>
                     Loading...
                   </div>
                 }
@@ -3770,9 +3859,9 @@ export function IBSimulator() {
                     onChange={(e) => setGlossarySearch(e.target.value)}
                     className="w-full rounded-xl px-4 py-2.5 text-sm"
                     style={{
-                      background: "#111827",
-                      border: "1px solid #374151",
-                      color: "#F9FAFB",
+                      background: "#141519",
+                      border: "1px solid #2b2d34",
+                      color: "#ece9e2",
                       outline: "none",
                     }}
                   />
@@ -3789,7 +3878,7 @@ export function IBSimulator() {
                       </div>
                       <div
                         className="text-xs leading-relaxed"
-                        style={{ color: "#6B7280" }}
+                        style={{ color: "#7d808a" }}
                       >
                         {g.def}
                       </div>
@@ -3798,7 +3887,7 @@ export function IBSimulator() {
                   {filteredGlossary.length === 0 && (
                     <div
                       className="col-span-2 text-center py-8 text-sm"
-                      style={{ color: "#4B5563" }}
+                      style={{ color: "#3a3d45" }}
                     >
                       No terms matching "{glossarySearch}"
                     </div>

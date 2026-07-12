@@ -9,15 +9,15 @@ import { IBSimulator } from "./IBSimulator";
  */
 export function IBCompare() {
   return (
-    <div style={{ background: "#0A0F1C", flex: 1 }}>
+    <div style={{ background: "#0c0d10", flex: 1 }}>
       <div
         className="grid gap-3 p-3"
         style={{ gridTemplateColumns: "1fr 1fr" }}
       >
-        <Panel label="Deal A" accent="#F59E0B">
+        <Panel label="Deal A" accent="#e8913a">
           <IBSimulator />
         </Panel>
-        <Panel label="Deal B" accent="#10B981">
+        <Panel label="Deal B" accent="#1fa971">
           <IBSimulator />
         </Panel>
       </div>
@@ -37,8 +37,8 @@ function Panel({
   return (
     <div
       style={{
-        background: "#0D1220",
-        border: "1px solid #1F2937",
+        background: "#0e1014",
+        border: "1px solid #1b1d22",
         borderRadius: 12,
         overflow: "hidden",
         display: "flex",
@@ -50,7 +50,7 @@ function Panel({
         className="flex items-center gap-2 px-4 py-2.5"
         style={{
           borderBottom: `2px solid ${accent}`,
-          background: "#0A0F1C",
+          background: "#0c0d10",
         }}
       >
         <div
@@ -64,7 +64,7 @@ function Panel({
         />
         <span
           style={{
-            color: "#F9FAFB",
+            color: "#ece9e2",
             fontWeight: 600,
             fontSize: 14,
           }}

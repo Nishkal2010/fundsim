@@ -6,8 +6,8 @@ import { DCFCalculator } from "../DCF/DCFCalculator";
 
 // ─── Colors ─────────────────────────────────────────────────────────────────
 const G = {
-  primary: "#22C55E",
-  light: "#4ADE80",
+  primary: "#3cb371",
+  light: "#5fd08c",
   dim: "rgba(34,197,94,0.15)",
   border: "rgba(34,197,94,0.25)",
   glow: "rgba(34,197,94,0.3)",
@@ -35,7 +35,7 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
     <h2
       className="font-serif mb-1"
-      style={{ fontSize: "22px", color: "#F9FAFB" }}
+      style={{ fontSize: "22px", color: "#ece9e2" }}
     >
       {children}
     </h2>
@@ -43,7 +43,7 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
 }
 function Sub({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-sm mb-6" style={{ color: "#6B7280" }}>
+    <p className="text-sm mb-6" style={{ color: "#7d808a" }}>
       {children}
     </p>
   );
@@ -58,7 +58,7 @@ function Card({
   return (
     <div
       className="p-5 rounded-xl"
-      style={{ background: "#111827", border: "1px solid #1F2937", ...style }}
+      style={{ background: "#141519", border: "1px solid #1b1d22", ...style }}
     >
       {children}
     </div>
@@ -94,7 +94,7 @@ function PointBar({
   return (
     <div className="mb-3">
       <div className="flex justify-between mb-1">
-        <span className="text-sm" style={{ color: "#D1D5DB" }}>
+        <span className="text-sm" style={{ color: "#cfd1d6" }}>
           {label}
         </span>
         <span className="text-sm font-bold" style={{ color: color ?? G.light }}>
@@ -103,7 +103,7 @@ function PointBar({
       </div>
       <div
         className="w-full rounded-full h-2"
-        style={{ background: "#1F2937" }}
+        style={{ background: "#1b1d22" }}
       >
         <motion.div
           initial={{ width: 0 }}
@@ -184,13 +184,13 @@ function OverviewTab() {
                   <div className="flex items-center gap-2 mb-1">
                     <span
                       className="font-semibold text-sm"
-                      style={{ color: "#F9FAFB" }}
+                      style={{ color: "#ece9e2" }}
                     >
                       {r.label}
                     </span>
                     <GreenBadge>{r.tag}</GreenBadge>
                   </div>
-                  <p className="text-xs" style={{ color: "#6B7280" }}>
+                  <p className="text-xs" style={{ color: "#7d808a" }}>
                     {r.detail}
                   </p>
                 </div>
@@ -209,9 +209,9 @@ function OverviewTab() {
               <div
                 key={p.item}
                 className="flex justify-between items-center px-4 py-2.5 rounded-lg"
-                style={{ background: "#111827", border: "1px solid #1F2937" }}
+                style={{ background: "#141519", border: "1px solid #1b1d22" }}
               >
-                <span className="text-sm" style={{ color: "#9CA3AF" }}>
+                <span className="text-sm" style={{ color: "#a6a8b0" }}>
                   {p.item}
                 </span>
                 <span className="text-sm font-bold" style={{ color: G.light }}>
@@ -226,7 +226,7 @@ function OverviewTab() {
           <SectionHeader>Eligibility</SectionHeader>
           <Sub>Who can compete</Sub>
           <Card>
-            <ul className="space-y-2 text-sm" style={{ color: "#9CA3AF" }}>
+            <ul className="space-y-2 text-sm" style={{ color: "#a6a8b0" }}>
               {[
                 "High school students grades 9–12 only",
                 "Teams of 1 or 2 students",
@@ -277,11 +277,11 @@ function OverviewTab() {
               </div>
               <div
                 className="text-sm font-semibold mb-1"
-                style={{ color: "#F9FAFB" }}
+                style={{ color: "#ece9e2" }}
               >
                 {d.label}
               </div>
-              <div className="text-xs" style={{ color: "#6B7280" }}>
+              <div className="text-xs" style={{ color: "#7d808a" }}>
                 {d.detail}
               </div>
             </Card>
@@ -335,13 +335,13 @@ function RubricTab() {
           {
             label: "PowerPoint Slides",
             pts: 25,
-            color: "#6366F1",
+            color: "#c6a14b",
             note: "Bullets, visuals, pacing",
           },
           {
             label: "YouTube Video",
             pts: 25,
-            color: "#F59E0B",
+            color: "#e8913a",
             note: "Delivery, knowledge, professionalism",
           },
         ].map((s) => (
@@ -354,11 +354,11 @@ function RubricTab() {
             </div>
             <div
               className="font-semibold text-sm mb-1"
-              style={{ color: "#F9FAFB" }}
+              style={{ color: "#ece9e2" }}
             >
               {s.label}
             </div>
-            <div className="text-xs" style={{ color: "#6B7280" }}>
+            <div className="text-xs" style={{ color: "#7d808a" }}>
               {s.note}
             </div>
           </Card>
@@ -368,7 +368,7 @@ function RubricTab() {
       {/* Investment Idea breakdown */}
       <Card>
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-semibold" style={{ color: "#F9FAFB" }}>
+          <span className="font-semibold" style={{ color: "#ece9e2" }}>
             Investment Idea
           </span>
           <GreenBadge>50 pts</GreenBadge>
@@ -387,7 +387,7 @@ function RubricTab() {
           style={{
             background: "rgba(34,197,94,0.07)",
             border: `1px solid ${G.border}`,
-            color: "#9CA3AF",
+            color: "#a6a8b0",
           }}
         >
           <strong style={{ color: G.light }}>Key insight:</strong> Logical
@@ -400,15 +400,15 @@ function RubricTab() {
       {/* Presentation breakdown */}
       <Card>
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-semibold" style={{ color: "#F9FAFB" }}>
+          <span className="font-semibold" style={{ color: "#ece9e2" }}>
             PowerPoint Presentation
           </span>
           <span
             className="text-xs font-bold px-2 py-0.5 rounded"
             style={{
-              background: "rgba(99,102,241,0.15)",
-              color: "#818CF8",
-              border: "1px solid rgba(99,102,241,0.3)",
+              background: "rgba(198, 161, 75,0.15)",
+              color: "#d9be7a",
+              border: "1px solid rgba(198, 161, 75,0.3)",
               fontFamily: "monospace",
             }}
           >
@@ -421,7 +421,7 @@ function RubricTab() {
             label={c.label}
             pts={c.pts}
             max={25}
-            color="#6366F1"
+            color="#c6a14b"
           />
         ))}
       </Card>
@@ -429,14 +429,14 @@ function RubricTab() {
       {/* Video breakdown */}
       <Card>
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-semibold" style={{ color: "#F9FAFB" }}>
+          <span className="font-semibold" style={{ color: "#ece9e2" }}>
             YouTube Video
           </span>
           <span
             className="text-xs font-bold px-2 py-0.5 rounded"
             style={{
               background: "rgba(245,158,11,0.15)",
-              color: "#FCD34D",
+              color: "#eec96a",
               border: "1px solid rgba(245,158,11,0.3)",
               fontFamily: "monospace",
             }}
@@ -450,7 +450,7 @@ function RubricTab() {
             label={c.label}
             pts={c.pts}
             max={25}
-            color="#F59E0B"
+            color="#e8913a"
           />
         ))}
       </Card>
@@ -462,7 +462,7 @@ function RubricTab() {
         </div>
         <div
           className="grid grid-cols-2 gap-3 text-xs"
-          style={{ color: "#9CA3AF" }}
+          style={{ color: "#a6a8b0" }}
         >
           {[
             {
@@ -485,9 +485,9 @@ function RubricTab() {
             <div
               key={t.title}
               className="p-3 rounded-lg"
-              style={{ background: "#0A0F1C" }}
+              style={{ background: "#0c0d10" }}
             >
-              <div className="font-semibold mb-1" style={{ color: "#D1D5DB" }}>
+              <div className="font-semibold mb-1" style={{ color: "#cfd1d6" }}>
                 {t.title}
               </div>
               <div>{t.body}</div>
@@ -609,12 +609,12 @@ function ReportTab() {
         <div
           key={i}
           className="rounded-xl overflow-hidden"
-          style={{ border: `1px solid ${open === i ? G.border : "#1F2937"}` }}
+          style={{ border: `1px solid ${open === i ? G.border : "#1b1d22"}` }}
         >
           <button
             className="w-full flex items-center gap-4 px-5 py-4 text-left"
             style={{
-              background: open === i ? "rgba(34,197,94,0.05)" : "#111827",
+              background: open === i ? "rgba(34,197,94,0.05)" : "#141519",
               cursor: "pointer",
               border: "none",
             }}
@@ -628,11 +628,11 @@ function ReportTab() {
             </span>
             <span
               className="font-semibold text-sm flex-1"
-              style={{ color: "#F9FAFB" }}
+              style={{ color: "#ece9e2" }}
             >
               {s.title}
             </span>
-            <span style={{ color: "#6B7280", fontSize: "18px", lineHeight: 1 }}>
+            <span style={{ color: "#7d808a", fontSize: "18px", lineHeight: 1 }}>
               {open === i ? "−" : "+"}
             </span>
           </button>
@@ -653,14 +653,14 @@ function ReportTab() {
                     <div
                       className="text-xs font-semibold mb-2"
                       style={{
-                        color: "#6B7280",
+                        color: "#7d808a",
                         textTransform: "uppercase",
                         letterSpacing: "0.05em",
                       }}
                     >
                       What judges expect
                     </div>
-                    <p className="text-sm" style={{ color: "#9CA3AF" }}>
+                    <p className="text-sm" style={{ color: "#a6a8b0" }}>
                       {s.what}
                     </p>
                   </div>
@@ -668,7 +668,7 @@ function ReportTab() {
                     <div
                       className="text-xs font-semibold mb-2"
                       style={{
-                        color: "#6B7280",
+                        color: "#7d808a",
                         textTransform: "uppercase",
                         letterSpacing: "0.05em",
                       }}
@@ -680,7 +680,7 @@ function ReportTab() {
                         <li
                           key={j}
                           className="flex items-start gap-2 text-sm"
-                          style={{ color: "#D1D5DB" }}
+                          style={{ color: "#cfd1d6" }}
                         >
                           <span style={{ color: G.light, flexShrink: 0 }}>
                             ✓
@@ -693,12 +693,12 @@ function ReportTab() {
                   <div
                     className="p-3 rounded-lg text-xs"
                     style={{
-                      background: "rgba(239,68,68,0.07)",
-                      border: "1px solid rgba(239,68,68,0.2)",
+                      background: "rgba(224, 82, 79,0.07)",
+                      border: "1px solid rgba(224, 82, 79,0.2)",
                       color: "#FCA5A5",
                     }}
                   >
-                    <strong style={{ color: "#F87171" }}>
+                    <strong style={{ color: "#ec7e7b" }}>
                       Common mistake:{" "}
                     </strong>
                     {s.mistake}
@@ -799,7 +799,7 @@ function ChecklistTab() {
     },
     {
       title: "PowerPoint Presentation",
-      color: "#6366F1",
+      color: "#c6a14b",
       items: [
         { id: "p1", text: "Saved as .ppt or .pdf — NOT Keynote" },
         { id: "p2", text: "Bullet points (not paragraphs) throughout" },
@@ -817,7 +817,7 @@ function ChecklistTab() {
     },
     {
       title: "YouTube Video",
-      color: "#EF4444",
+      color: "#e0524f",
       items: [
         { id: "v1", text: "Student(s) are visible on camera" },
         {
@@ -838,7 +838,7 @@ function ChecklistTab() {
     },
     {
       title: "Submission",
-      color: "#F59E0B",
+      color: "#e8913a",
       items: [
         {
           id: "s1",
@@ -878,7 +878,7 @@ function ChecklistTab() {
       {/* Progress */}
       <Card>
         <div className="flex justify-between mb-2">
-          <span className="text-sm font-semibold" style={{ color: "#F9FAFB" }}>
+          <span className="text-sm font-semibold" style={{ color: "#ece9e2" }}>
             Overall Progress
           </span>
           <span className="text-sm font-bold" style={{ color: G.light }}>
@@ -887,7 +887,7 @@ function ChecklistTab() {
         </div>
         <div
           className="w-full rounded-full h-2"
-          style={{ background: "#1F2937" }}
+          style={{ background: "#1b1d22" }}
         >
           <motion.div
             animate={{ width: `${(done / total) * 100}%` }}
@@ -911,7 +911,7 @@ function ChecklistTab() {
           onClick={saveProgress}
           className="px-4 py-2 rounded-lg text-sm font-semibold transition-all"
           style={{
-            background: saved ? "#065F46" : G.primary,
+            background: saved ? "#0b4d3a" : G.primary,
             color: "#fff",
           }}
         >
@@ -923,14 +923,14 @@ function ChecklistTab() {
         <Card key={section.title}>
           <div
             className="font-semibold text-sm mb-4 flex items-center gap-2"
-            style={{ color: "#F9FAFB" }}
+            style={{ color: "#ece9e2" }}
           >
             <span
               className="w-2 h-2 rounded-full"
               style={{ background: section.color }}
             />
             {section.title}
-            <span className="ml-auto text-xs" style={{ color: "#6B7280" }}>
+            <span className="ml-auto text-xs" style={{ color: "#7d808a" }}>
               {section.items.filter((i) => checked.has(i.id)).length}/
               {section.items.length}
             </span>
@@ -947,7 +947,7 @@ function ChecklistTab() {
                     background: checked.has(item.id)
                       ? section.color
                       : "transparent",
-                    border: `1.5px solid ${checked.has(item.id) ? section.color : "#374151"}`,
+                    border: `1.5px solid ${checked.has(item.id) ? section.color : "#2b2d34"}`,
                   }}
                   onClick={() => toggle(item.id)}
                 >
@@ -966,7 +966,7 @@ function ChecklistTab() {
                 <span
                   className="text-sm"
                   style={{
-                    color: checked.has(item.id) ? "#6B7280" : "#D1D5DB",
+                    color: checked.has(item.id) ? "#7d808a" : "#cfd1d6",
                     textDecoration: checked.has(item.id)
                       ? "line-through"
                       : "none",
@@ -1061,17 +1061,17 @@ function QATab() {
   ];
 
   const diffColor = (d: string) =>
-    d === "Hard" ? "#F87171" : d === "Medium" ? "#FCD34D" : "#4ADE80";
+    d === "Hard" ? "#ec7e7b" : d === "Medium" ? "#eec96a" : "#5fd08c";
   const catColor = (c: string) =>
     c === "Thesis"
-      ? "#818CF8"
+      ? "#d9be7a"
       : c === "Valuation"
         ? G.light
         : c === "Risks"
-          ? "#F87171"
+          ? "#ec7e7b"
           : c === "Industry"
-            ? "#60A5FA"
-            : "#FCD34D";
+            ? "#7fa8de"
+            : "#eec96a";
 
   return (
     <div className="space-y-4">
@@ -1090,8 +1090,8 @@ function QATab() {
               key={cat}
               className="text-xs px-2.5 py-1 rounded-full"
               style={{
-                background: "#111827",
-                border: "1px solid #1F2937",
+                background: "#141519",
+                border: "1px solid #1b1d22",
                 color: catColor(cat),
               }}
             >
@@ -1105,12 +1105,12 @@ function QATab() {
         <div
           key={i}
           className="rounded-xl overflow-hidden"
-          style={{ border: `1px solid ${open === i ? G.border : "#1F2937"}` }}
+          style={{ border: `1px solid ${open === i ? G.border : "#1b1d22"}` }}
         >
           <button
             className="w-full flex items-start gap-3 px-5 py-4 text-left"
             style={{
-              background: open === i ? "rgba(34,197,94,0.05)" : "#111827",
+              background: open === i ? "rgba(34,197,94,0.05)" : "#141519",
               cursor: "pointer",
               border: "none",
             }}
@@ -1121,9 +1121,9 @@ function QATab() {
                 <span
                   className="text-xs px-2 py-0.5 rounded"
                   style={{
-                    background: "#0A0F1C",
+                    background: "#0c0d10",
                     color: catColor(q.category),
-                    border: "1px solid #1F2937",
+                    border: "1px solid #1b1d22",
                   }}
                 >
                   {q.category}
@@ -1131,9 +1131,9 @@ function QATab() {
                 <span
                   className="text-xs px-2 py-0.5 rounded"
                   style={{
-                    background: "#0A0F1C",
+                    background: "#0c0d10",
                     color: diffColor(q.difficulty),
-                    border: "1px solid #1F2937",
+                    border: "1px solid #1b1d22",
                   }}
                 >
                   {q.difficulty}
@@ -1141,14 +1141,14 @@ function QATab() {
               </div>
               <span
                 className="font-semibold text-sm"
-                style={{ color: "#F9FAFB" }}
+                style={{ color: "#ece9e2" }}
               >
                 "{q.q}"
               </span>
             </div>
             <span
               style={{
-                color: "#6B7280",
+                color: "#7d808a",
                 fontSize: "18px",
                 lineHeight: 1,
                 flexShrink: 0,
@@ -1173,7 +1173,7 @@ function QATab() {
                   <div
                     className="text-xs font-semibold mb-2"
                     style={{
-                      color: "#6B7280",
+                      color: "#7d808a",
                       textTransform: "uppercase",
                       letterSpacing: "0.05em",
                     }}
@@ -1182,7 +1182,7 @@ function QATab() {
                   </div>
                   <p
                     className="text-sm leading-relaxed"
-                    style={{ color: "#9CA3AF" }}
+                    style={{ color: "#a6a8b0" }}
                   >
                     {q.answer}
                   </p>
@@ -1197,9 +1197,9 @@ function QATab() {
         <div className="font-semibold text-sm mb-2" style={{ color: G.light }}>
           Live Round Format
         </div>
-        <div className="text-sm" style={{ color: "#9CA3AF" }}>
+        <div className="text-sm" style={{ color: "#a6a8b0" }}>
           Each team gets{" "}
-          <strong style={{ color: "#F9FAFB" }}>20 minutes total</strong>: 10-min
+          <strong style={{ color: "#ece9e2" }}>20 minutes total</strong>: 10-min
           presentation → 5-min Q&A → 5-min judge feedback. Practice hitting
           exactly 10 minutes on your presentation so you have full Q&A time. The
           Q&A is scored implicitly — how you defend your thesis matters as much
@@ -1226,14 +1226,14 @@ function YISSuite() {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#0A0F1C" }}
+      style={{ background: "#0c0d10" }}
     >
       {/* Header */}
       <div
         className="px-6 py-4 flex items-center justify-between"
         style={{
-          background: "#111827",
-          borderBottom: "1px solid #374151",
+          background: "#141519",
+          borderBottom: "1px solid #2b2d34",
           position: "sticky",
           top: 0,
           zIndex: 100,
@@ -1242,11 +1242,11 @@ function YISSuite() {
         <div className="flex items-center gap-2">
           <span
             className="font-serif leading-none"
-            style={{ fontSize: "18px", color: "#F9FAFB" }}
+            style={{ fontSize: "18px", color: "#ece9e2" }}
           >
             FundSim
           </span>
-          <span style={{ color: "#4B5563" }}>/</span>
+          <span style={{ color: "#3a3d45" }}>/</span>
           <span
             className="text-xs font-bold tracking-widest px-2 py-1 rounded"
             style={{
@@ -1267,17 +1267,17 @@ function YISSuite() {
           }}
           className="text-xs px-3 py-1.5 rounded-lg"
           style={{
-            color: "#9CA3AF",
+            color: "#a6a8b0",
             textDecoration: "none",
             background: "rgba(55,65,81,0.5)",
-            border: "1px solid #374151",
+            border: "1px solid #2b2d34",
             cursor: "pointer",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "#F9FAFB";
+            (e.currentTarget as HTMLAnchorElement).style.color = "#ece9e2";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "#9CA3AF";
+            (e.currentTarget as HTMLAnchorElement).style.color = "#a6a8b0";
           }}
         >
           ← Back to FundSim
@@ -1287,7 +1287,7 @@ function YISSuite() {
       {/* Tab bar */}
       <div
         className="px-6 pt-4 pb-0 flex gap-1 overflow-x-auto"
-        style={{ borderBottom: "1px solid #1F2937" }}
+        style={{ borderBottom: "1px solid #1b1d22" }}
       >
         {TABS.map((tab) => (
           <button
@@ -1296,7 +1296,7 @@ function YISSuite() {
             className="px-4 py-2.5 text-sm font-medium rounded-t-lg flex-shrink-0 transition-all"
             style={{
               background: activeTab === tab.id ? G.dim : "transparent",
-              color: activeTab === tab.id ? G.light : "#6B7280",
+              color: activeTab === tab.id ? G.light : "#7d808a",
               borderBottom:
                 activeTab === tab.id
                   ? `2px solid ${G.primary}`

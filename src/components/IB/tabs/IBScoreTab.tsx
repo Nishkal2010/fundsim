@@ -16,6 +16,16 @@ interface ScoreC {
   epsChangePct: number;
   leverageRatio: number;
   synPct: number;
+  // Live market anchor (present only when a real target is loaded under the
+  // liveData flag). Surfaced as a Market Check; does NOT alter the 0–100 rubric.
+  compsIsLive?: boolean;
+  offerImpliedMultiple?: number;
+  peerMedianMultiple?: number | null;
+  marketPremiumPct?: number | null;
+  livePeers?:
+    | { symbol: string; evToEbitda: number | null; pe: number | null }[]
+    | null;
+  liveSector?: string | null;
 }
 
 interface ScoreInputs {
@@ -47,7 +57,7 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
           style={{
             width: 120,
             height: 120,
-            background: `conic-gradient(${scoreColor} ${C.totalScore * 3.6}deg, #1F2937 0deg)`,
+            background: `conic-gradient(${scoreColor} ${C.totalScore * 3.6}deg, #1b1d22 0deg)`,
           }}
         >
           <div
@@ -55,7 +65,7 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
             style={{
               width: 92,
               height: 92,
-              background: "#111827",
+              background: "#141519",
             }}
           >
             <span
@@ -64,7 +74,7 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
             >
               {C.totalScore}
             </span>
-            <span className="text-xs" style={{ color: "#4B5563" }}>
+            <span className="text-xs" style={{ color: "#3a3d45" }}>
               / 100
             </span>
           </div>
@@ -76,7 +86,7 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
           >
             {scoreLabel}
           </div>
-          <div className="text-sm" style={{ color: "#6B7280" }}>
+          <div className="text-sm" style={{ color: "#7d808a" }}>
             {C.totalScore >= 80
               ? "This deal creates clear shareholder value with manageable risk."
               : C.totalScore >= 60
@@ -88,11 +98,113 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
         </div>
       </div>
 
+      {/* Market Check — live peer-multiple reality check (does not move the
+          0–100 score; it grounds the deal in where comparables actually trade) */}
+      {C.compsIsLive &&
+        C.peerMedianMultiple != null &&
+        C.marketPremiumPct != null && (
+          <Card style={{ marginBottom: "1.5rem" }}>
+            <div
+              className="text-xs font-bold mb-4 tracking-widest"
+              style={{ color: "#1fa971", fontFamily: "monospace" }}
+            >
+              ◆ MARKET CHECK — LIVE PEER MULTIPLES
+            </div>
+            <div className="grid grid-cols-3 gap-4 mb-4">
+              <div>
+                <div className="text-xs mb-1" style={{ color: "#7d808a" }}>
+                  Your offer implies
+                </div>
+                <div
+                  className="text-2xl font-bold font-serif"
+                  style={{ color: "#ece9e2" }}
+                >
+                  {fmtN(C.offerImpliedMultiple ?? 0, 1)}x
+                </div>
+                <div className="text-xs" style={{ color: "#3a3d45" }}>
+                  EV / EBITDA, all-in
+                </div>
+              </div>
+              <div>
+                <div className="text-xs mb-1" style={{ color: "#7d808a" }}>
+                  Peer median trades at
+                </div>
+                <div
+                  className="text-2xl font-bold font-serif"
+                  style={{ color: "#1fa971" }}
+                >
+                  {fmtN(C.peerMedianMultiple, 1)}x
+                </div>
+                <div className="text-xs" style={{ color: "#3a3d45" }}>
+                  live comparable companies
+                </div>
+              </div>
+              <div>
+                <div className="text-xs mb-1" style={{ color: "#7d808a" }}>
+                  Premium to peers
+                </div>
+                <div
+                  className="text-2xl font-bold font-serif"
+                  style={{
+                    color:
+                      C.marketPremiumPct > 40
+                        ? "#e0524f"
+                        : C.marketPremiumPct > 15
+                          ? "#d9be7a"
+                          : "#3cb371",
+                  }}
+                >
+                  {C.marketPremiumPct >= 0 ? "+" : ""}
+                  {fmtN(C.marketPremiumPct, 0)}%
+                </div>
+                <div className="text-xs" style={{ color: "#3a3d45" }}>
+                  vs where they trade
+                </div>
+              </div>
+            </div>
+            <div
+              className="text-xs p-3 rounded-lg mb-3"
+              style={{ background: "#0e1014", color: "#a6a8b0" }}
+            >
+              {C.marketPremiumPct > 40
+                ? `You're paying ${fmtN(C.offerImpliedMultiple ?? 0, 1)}x where comparable public companies trade at ${fmtN(C.peerMedianMultiple, 1)}x — a steep ${fmtN(C.marketPremiumPct, 0)}% premium. Synergies have to be large and credible to justify this, or you're overpaying.`
+                : C.marketPremiumPct > 15
+                  ? `Your ${fmtN(C.offerImpliedMultiple ?? 0, 1)}x is a ${fmtN(C.marketPremiumPct, 0)}% control premium over the ${fmtN(C.peerMedianMultiple, 1)}x peer median — a normal range for an M&A premium, but the synergy case still has to hold.`
+                  : C.marketPremiumPct >= -5
+                    ? `Your ${fmtN(C.offerImpliedMultiple ?? 0, 1)}x sits right around the ${fmtN(C.peerMedianMultiple, 1)}x peer median — you're paying close to fair market value with little embedded control premium.`
+                    : `Your ${fmtN(C.offerImpliedMultiple ?? 0, 1)}x is BELOW the ${fmtN(C.peerMedianMultiple, 1)}x peer median — a discount to where comparables trade. Attractive entry if the target isn't impaired for a reason.`}
+            </div>
+            {C.livePeers && C.livePeers.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {C.livePeers
+                  .filter((p) => p.evToEbitda != null)
+                  .map((p) => (
+                    <span
+                      key={p.symbol}
+                      className="px-2 py-1 rounded text-xs"
+                      style={{ background: "#0e1014", color: "#7d808a" }}
+                    >
+                      {p.symbol}{" "}
+                      <span style={{ color: "#1fa971" }}>
+                        {fmtN(p.evToEbitda as number, 1)}x
+                      </span>
+                    </span>
+                  ))}
+              </div>
+            )}
+            <div className="text-xs mt-3" style={{ color: "#3a3d45" }}>
+              Live peer multiples anchor the comps valuation and football field.
+              The 100-point score above stays on its fixed rubric, so it remains
+              comparable across deals.
+            </div>
+          </Card>
+        )}
+
       {/* Score breakdown */}
       <Card>
         <div
           className="text-xs font-bold mb-5 tracking-widest"
-          style={{ color: "#9CA3AF", fontFamily: "monospace" }}
+          style={{ color: "#a6a8b0", fontFamily: "monospace" }}
         >
           RUBRIC BREAKDOWN
         </div>
@@ -101,11 +213,11 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
           label="Accretion / Dilution (25 pts)"
           score={C.accrScore}
           max={25}
-          color={C.isAccretive ? "#22C55E" : "#EF4444"}
+          color={C.isAccretive ? "#3cb371" : "#e0524f"}
         />
         <div
           className="text-xs mb-5"
-          style={{ color: "#4B5563", marginTop: "-0.75rem" }}
+          style={{ color: "#3a3d45", marginTop: "-0.75rem" }}
         >
           {C.isAccretive
             ? `Deal is accretive (+${fmtN(C.epsChangePct, 1)}%). Full marks.`
@@ -120,7 +232,7 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
         />
         <div
           className="text-xs mb-5"
-          style={{ color: "#4B5563", marginTop: "-0.75rem" }}
+          style={{ color: "#3a3d45", marginTop: "-0.75rem" }}
         >
           {inputs.offerPremium < 15
             ? "Premium too low — target may reject or trigger auction."
@@ -133,11 +245,11 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
           label="Leverage Ratio (20 pts)"
           score={C.levScore}
           max={20}
-          color="#60A5FA"
+          color="#7fa8de"
         />
         <div
           className="text-xs mb-5"
-          style={{ color: "#4B5563", marginTop: "-0.75rem" }}
+          style={{ color: "#3a3d45", marginTop: "-0.75rem" }}
         >
           {fmtN(C.leverageRatio, 1)}x Debt/EBITDA.{" "}
           {C.leverageRatio < 3
@@ -151,11 +263,11 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
           label="Synergy Achievability (20 pts)"
           score={C.synScore}
           max={20}
-          color="#A78BFA"
+          color="#d9be7a"
         />
         <div
           className="text-xs mb-5"
-          style={{ color: "#4B5563", marginTop: "-0.75rem" }}
+          style={{ color: "#3a3d45", marginTop: "-0.75rem" }}
         >
           {fmtPct(C.synPct)} of target revenue in synergies.{" "}
           {C.synPct < 4
@@ -173,7 +285,7 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
         />
         <div
           className="text-xs mb-1"
-          style={{ color: "#4B5563", marginTop: "-0.75rem" }}
+          style={{ color: "#3a3d45", marginTop: "-0.75rem" }}
         >
           {inputs.dealType === "strategic"
             ? "Strategic acquisition — clear industrial logic, potential for long-term value creation."
@@ -190,10 +302,10 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
           >
             HOW TO IMPROVE YOUR SCORE
           </div>
-          <ul className="space-y-2 text-sm" style={{ color: "#6B7280" }}>
+          <ul className="space-y-2 text-sm" style={{ color: "#7d808a" }}>
             {!C.isAccretive && (
               <li>
-                <span style={{ color: "#F9FAFB" }}>
+                <span style={{ color: "#ece9e2" }}>
                   ▲ Make the deal accretive:
                 </span>{" "}
                 increase synergies, reduce the premium, shift to more cash (if
@@ -203,21 +315,21 @@ export default function IBScoreTab({ C, inputs }: IBScoreTabProps) {
             )}
             {inputs.offerPremium > 45 && (
               <li>
-                <span style={{ color: "#F9FAFB" }}>▼ Reduce the premium:</span>{" "}
+                <span style={{ color: "#ece9e2" }}>▼ Reduce the premium:</span>{" "}
                 a {inputs.offerPremium}% premium requires substantial synergies
                 to be rational. Target 20–40% for strategic deals.
               </li>
             )}
             {C.leverageRatio > 4 && (
               <li>
-                <span style={{ color: "#F9FAFB" }}>↓ Reduce leverage:</span>{" "}
+                <span style={{ color: "#ece9e2" }}>↓ Reduce leverage:</span>{" "}
                 {fmtN(C.leverageRatio, 1)}x Debt/EBITDA is elevated. Consider
                 more stock consideration or a lower purchase price.
               </li>
             )}
             {C.synPct > 7 && (
               <li>
-                <span style={{ color: "#F9FAFB" }}>
+                <span style={{ color: "#ece9e2" }}>
                   ⚠ Lower synergy targets:
                 </span>{" "}
                 {fmtPct(C.synPct)} of target revenue is optimistic. Reduce to

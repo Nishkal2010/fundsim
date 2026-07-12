@@ -20,7 +20,7 @@ function Nav() {
         <Logo size={24} />
         <nav
           className="hidden md:flex items-center gap-8 text-sm"
-          style={{ color: "#9CA3AF" }}
+          style={{ color: "#a6a8b0" }}
         >
           <a href="#simulators" className="hover:text-white transition-colors">
             Simulators
@@ -36,9 +36,9 @@ function Nav() {
           href={APP_URL}
           className="text-sm font-semibold px-4 py-2 rounded-lg transition-transform hover:-translate-y-0.5"
           style={{
-            background: "linear-gradient(135deg,#6366F1,#8B5CF6)",
+            background: "linear-gradient(135deg,#c6a14b,#c6a14b)",
             color: "#fff",
-            boxShadow: "0 8px 24px -8px rgba(99,102,241,0.6)",
+            boxShadow: "0 8px 24px -8px rgba(198, 161, 75,0.6)",
           }}
         >
           Launch the app →
@@ -65,7 +65,7 @@ function Hero() {
           </motion.div>
 
           <motion.h1
-            className="font-serif mt-6 leading-[1.02] text-[#F9FAFB]"
+            className="font-serif mt-6 leading-[1.02] text-[#ece9e2]"
             style={{ fontSize: "clamp(2.6rem, 6vw, 4.6rem)" }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
@@ -76,14 +76,14 @@ function Hero() {
             }}
           >
             Run the deal.{" "}
-            <span style={{ fontStyle: "italic", color: "#818CF8" }}>
+            <span style={{ fontStyle: "italic", color: "#d9be7a" }}>
               Not the slideshow.
             </span>
           </motion.h1>
 
           <motion.p
             className="mt-6 text-lg leading-relaxed max-w-xl"
-            style={{ color: "#9CA3AF" }}
+            style={{ color: "#a6a8b0" }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.16 }}
@@ -126,7 +126,7 @@ function Hero() {
 
           <motion.p
             className="mt-6 text-xs"
-            style={{ color: "#6B7280" }}
+            style={{ color: "#7d808a" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -168,7 +168,7 @@ function StatBand() {
             >
               <CountUp to={m.value} prefix={m.prefix} suffix={m.suffix} />
             </div>
-            <div className="mt-2 text-xs" style={{ color: "#9CA3AF" }}>
+            <div className="mt-2 text-xs" style={{ color: "#a6a8b0" }}>
               {m.label}
             </div>
           </Reveal>
@@ -194,7 +194,7 @@ function SimCard({ s }: { s: Sim }) {
       }}
     >
       <div className="flex items-center justify-between mb-5">
-        <span className="font-serif text-2xl" style={{ color: "#F9FAFB" }}>
+        <span className="font-serif text-2xl" style={{ color: "#ece9e2" }}>
           {s.label}
         </span>
         <span
@@ -215,7 +215,7 @@ function SimCard({ s }: { s: Sim }) {
       >
         {s.sublabel}
       </div>
-      <p className="text-sm leading-relaxed mb-5" style={{ color: "#9CA3AF" }}>
+      <p className="text-sm leading-relaxed mb-5" style={{ color: "#a6a8b0" }}>
         {s.description}
       </p>
 
@@ -230,7 +230,7 @@ function SimCard({ s }: { s: Sim }) {
               className="w-1.5 h-1.5 rounded-full flex-shrink-0"
               style={{ background: s.accent, opacity: 0.8 }}
             />
-            <span className="text-xs" style={{ color: "#D1D5DB" }}>
+            <span className="text-xs" style={{ color: "#cfd1d6" }}>
               {f}
             </span>
           </li>
@@ -253,7 +253,7 @@ function SimCard({ s }: { s: Sim }) {
         ))}
       </div>
 
-      <div className="text-[11px] mb-4" style={{ color: "#4B5563" }}>
+      <div className="text-[11px] mb-4" style={{ color: "#3a3d45" }}>
         Modeled on {s.modeledOn}
       </div>
 
@@ -279,17 +279,17 @@ function Simulators() {
   return (
     <section id="simulators" className="relative mx-auto max-w-6xl px-6 py-24">
       <Reveal className="max-w-2xl mb-12">
-        <Eyebrow accent="#34D399">The three desks</Eyebrow>
+        <Eyebrow accent="#4bcb98">The three desks</Eyebrow>
         <h2
-          className="font-serif mt-5 text-[#F9FAFB]"
+          className="font-serif mt-5 text-[#ece9e2]"
           style={{ fontSize: "clamp(2rem,4vw,3rem)", lineHeight: 1.05 }}
         >
           Three careers.{" "}
-          <span style={{ fontStyle: "italic", color: "#818CF8" }}>
+          <span style={{ fontStyle: "italic", color: "#d9be7a" }}>
             One platform.
           </span>
         </h2>
-        <p className="mt-4 text-base" style={{ color: "#9CA3AF" }}>
+        <p className="mt-4 text-base" style={{ color: "#a6a8b0" }}>
           Each track is a complete workflow — the same models the analysts and
           associates at these firms run, rebuilt so you can actually touch them.
         </p>
@@ -315,17 +315,17 @@ const VALUES = [
   {
     t: "Live, not static",
     d: "Every number recomputes the instant you change an assumption. No formulas to wire, no #REF! errors — just the model responding.",
-    a: "#818CF8",
+    a: "#d9be7a",
   },
   {
     t: "Practice, not watch",
     d: "Courses sell you videos. FundSim hands you the deal. Unlimited reps, before anyone's grading you.",
-    a: "#34D399",
+    a: "#4bcb98",
   },
   {
     t: "Qualitative + quantitative",
     d: "The only simulator that scores judgment as well as math — Payne/Berkus for ventures, a 100-point rubric for M&A.",
-    a: "#FBBF24",
+    a: "#e6b84e",
   },
   {
     t: "Free. No signup.",
@@ -346,13 +346,13 @@ function WhyDifferent() {
     >
       <div className="mx-auto max-w-6xl px-6 py-24">
         <Reveal className="max-w-2xl mb-14">
-          <Eyebrow accent="#FBBF24">Why it's different</Eyebrow>
+          <Eyebrow accent="#e6b84e">Why it's different</Eyebrow>
           <h2
-            className="font-serif mt-5 text-[#F9FAFB]"
+            className="font-serif mt-5 text-[#ece9e2]"
             style={{ fontSize: "clamp(2rem,4vw,3rem)", lineHeight: 1.05 }}
           >
             You've watched the videos.{" "}
-            <span style={{ fontStyle: "italic", color: "#818CF8" }}>
+            <span style={{ fontStyle: "italic", color: "#d9be7a" }}>
               Now run the deal.
             </span>
           </h2>
@@ -374,7 +374,7 @@ function WhyDifferent() {
               key={v.t}
               variants={staggerItem}
               className="p-8"
-              style={{ background: "#0A0F1C" }}
+              style={{ background: "#0c0d10" }}
             >
               <div
                 className="w-9 h-9 rounded-lg mb-4 flex items-center justify-center"
@@ -385,10 +385,10 @@ function WhyDifferent() {
                   style={{ background: v.a }}
                 />
               </div>
-              <h3 className="font-serif text-xl text-[#F9FAFB] mb-2">{v.t}</h3>
+              <h3 className="font-serif text-xl text-[#ece9e2] mb-2">{v.t}</h3>
               <p
                 className="text-sm leading-relaxed"
-                style={{ color: "#9CA3AF" }}
+                style={{ color: "#a6a8b0" }}
               >
                 {v.d}
               </p>
@@ -400,16 +400,16 @@ function WhyDifferent() {
           <div
             className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl px-6 py-5"
             style={{
-              background: "rgba(99,102,241,0.07)",
-              border: "1px solid rgba(99,102,241,0.25)",
+              background: "rgba(198, 161, 75,0.07)",
+              border: "1px solid rgba(198, 161, 75,0.25)",
             }}
           >
-            <span className="text-sm" style={{ color: "#D1D5DB" }}>
+            <span className="text-sm" style={{ color: "#cfd1d6" }}>
               Wall Street Prep, BIWS and CFI charge{" "}
               <span
                 style={{
                   fontFamily: "'IBM Plex Mono', monospace",
-                  color: "#F87171",
+                  color: "#ec7e7b",
                 }}
               >
                 $497–$1,497
@@ -418,7 +418,7 @@ function WhyDifferent() {
               <span
                 style={{
                   fontFamily: "'IBM Plex Mono', monospace",
-                  color: "#34D399",
+                  color: "#4bcb98",
                 }}
               >
                 $0
@@ -429,7 +429,7 @@ function WhyDifferent() {
               href={APP_URL}
               className="whitespace-nowrap text-sm font-semibold px-4 py-2 rounded-lg"
               style={{
-                background: "linear-gradient(135deg,#6366F1,#8B5CF6)",
+                background: "linear-gradient(135deg,#c6a14b,#c6a14b)",
                 color: "#fff",
               }}
             >
@@ -450,19 +450,19 @@ function FinalCTA() {
       className="relative mx-auto max-w-6xl px-6 py-28 text-center"
     >
       <Reveal>
-        <Eyebrow accent="#34D399">Open a live deal</Eyebrow>
+        <Eyebrow accent="#4bcb98">Open a live deal</Eyebrow>
         <h2
-          className="font-serif mt-6 text-[#F9FAFB] mx-auto max-w-3xl"
+          className="font-serif mt-6 text-[#ece9e2] mx-auto max-w-3xl"
           style={{ fontSize: "clamp(2.2rem,5vw,3.8rem)", lineHeight: 1.04 }}
         >
           Pick a desk. Move the inputs.{" "}
-          <span style={{ fontStyle: "italic", color: "#818CF8" }}>
+          <span style={{ fontStyle: "italic", color: "#d9be7a" }}>
             Watch the model answer.
           </span>
         </h2>
         <p
           className="mt-6 text-lg max-w-xl mx-auto"
-          style={{ color: "#9CA3AF" }}
+          style={{ color: "#a6a8b0" }}
         >
           Free forever. No account needed. Runs in your browser — you're
           modeling your first deal in about ten seconds.
@@ -472,9 +472,9 @@ function FinalCTA() {
             href={APP_URL}
             className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-semibold transition-transform hover:-translate-y-0.5"
             style={{
-              background: "linear-gradient(135deg,#6366F1,#8B5CF6)",
+              background: "linear-gradient(135deg,#c6a14b,#c6a14b)",
               color: "#fff",
-              boxShadow: "0 16px 50px -16px rgba(99,102,241,0.7)",
+              boxShadow: "0 16px 50px -16px rgba(198, 161, 75,0.7)",
             }}
           >
             Start a deal — free →
@@ -492,13 +492,13 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center md:items-start gap-2">
           <Logo size={22} />
-          <span className="text-xs" style={{ color: "#6B7280" }}>
+          <span className="text-xs" style={{ color: "#7d808a" }}>
             The institutional models, made playable.
           </span>
         </div>
         <div
           className="flex items-center gap-7 text-sm"
-          style={{ color: "#9CA3AF" }}
+          style={{ color: "#a6a8b0" }}
         >
           <a href="#simulators" className="hover:text-white transition-colors">
             Simulators
@@ -510,7 +510,7 @@ function Footer() {
             Launch app
           </a>
         </div>
-        <span className="text-xs" style={{ color: "#4B5563" }}>
+        <span className="text-xs" style={{ color: "#3a3d45" }}>
           © 2026 FundSim · fundsimulate.com
         </span>
       </div>

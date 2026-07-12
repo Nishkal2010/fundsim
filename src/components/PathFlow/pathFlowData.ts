@@ -16,7 +16,7 @@ export const PATH_FLOW_TRACKS: PathFlowTrack[] = [
   {
     id: "pe",
     label: "Private Equity",
-    color: "#6366F1",
+    color: "#c6a14b",
     nodes: [
       {
         id: "lifecycle",
@@ -59,7 +59,7 @@ export const PATH_FLOW_TRACKS: PathFlowTrack[] = [
   {
     id: "vc",
     label: "Venture Capital",
-    color: "#10B981",
+    color: "#1fa971",
     nodes: [
       {
         id: "captable",
@@ -96,7 +96,7 @@ export const PATH_FLOW_TRACKS: PathFlowTrack[] = [
   {
     id: "ib",
     label: "Investment Banking",
-    color: "#F59E0B",
+    color: "#e8913a",
     nodes: [
       {
         id: "simulator",

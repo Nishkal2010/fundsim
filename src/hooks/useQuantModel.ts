@@ -6,7 +6,18 @@ import {
   useEffect,
 } from "react";
 import type { QuantInputs } from "../utils/quant/types";
+import type { PriceSeries } from "../lib/marketData";
 import { safeStorageGet, safeStorageSet } from "../lib/storage";
+
+// Live market data applied to the Quant track. Held in memory only (NOT
+// localStorage): the close arrays are large and price freshness matters, so we
+// re-fetch on demand rather than persist a stale snapshot. When present, tabs
+// render real-data results SIDE BY SIDE with the synthetic seeded sandbox —
+// they never silently replace it.
+export interface QuantLive {
+  series: PriceSeries[]; // 1–6 tickers, closes chronological (oldest → newest)
+  fetchedAt: number;
+}
 
 // Lightweight, localStorage-only model for the Quant track. Deliberately NOT
 // the Supabase-backed FundModelContext — quant inputs are ephemeral scratch
@@ -46,6 +57,8 @@ export interface QuantModel {
   ) => void;
   setInputs: (patch: Partial<QuantInputs>) => void;
   reset: () => void;
+  live: QuantLive | null;
+  setLive: (live: QuantLive | null) => void;
 }
 
 export const QuantModelContext = createContext<QuantModel | null>(null);
@@ -64,6 +77,7 @@ function loadInputs(): QuantInputs {
 
 export function useQuantModelState(): QuantModel {
   const [inputs, setInputsState] = useState<QuantInputs>(loadInputs);
+  const [live, setLive] = useState<QuantLive | null>(null);
 
   useEffect(() => {
     safeStorageSet(STORAGE_KEY, JSON.stringify(inputs));
@@ -82,7 +96,7 @@ export function useQuantModelState(): QuantModel {
 
   const reset = useCallback(() => setInputsState(defaultQuantInputs), []);
 
-  return { inputs, setInput, setInputs, reset };
+  return { inputs, setInput, setInputs, reset, live, setLive };
 }
 
 export function useQuantModel(): QuantModel {

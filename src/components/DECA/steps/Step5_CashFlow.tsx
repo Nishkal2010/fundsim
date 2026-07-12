@@ -47,44 +47,44 @@ const cellStyle: React.CSSProperties = {
   textAlign: "right",
   fontFamily: "monospace",
   fontSize: "12px",
-  color: "#9ca3af",
-  borderRight: "1px solid #1f2937",
+  color: "#a6a8b0",
+  borderRight: "1px solid #1b1d22",
   whiteSpace: "nowrap",
 };
 
 const boldCellStyle: React.CSSProperties = {
   ...cellStyle,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontWeight: 700,
 };
 
 const labelCellStyle: React.CSSProperties = {
   padding: "6px 12px",
   fontSize: "12px",
-  color: "#9ca3af",
-  borderRight: "1px solid #1f2937",
+  color: "#a6a8b0",
+  borderRight: "1px solid #1b1d22",
   whiteSpace: "nowrap",
   minWidth: 220,
   position: "sticky",
   left: 0,
-  background: "#111827",
+  background: "#141519",
   zIndex: 1,
 };
 
 const boldLabelStyle: React.CSSProperties = {
   ...labelCellStyle,
-  color: "#f9fafb",
+  color: "#ece9e2",
   fontWeight: 700,
 };
 
 const sectionHeaderStyle: React.CSSProperties = {
   ...labelCellStyle,
-  color: "#60a5fa",
+  color: "#7fa8de",
   fontWeight: 700,
   fontSize: "11px",
   letterSpacing: "0.08em",
   textTransform: "uppercase",
-  background: "#0d1526",
+  background: "#0e1014",
 };
 
 function DataRow({
@@ -101,7 +101,7 @@ function DataRow({
   isEndingBalance?: boolean;
 }) {
   return (
-    <tr style={{ borderBottom: "1px solid #1f2937" }}>
+    <tr style={{ borderBottom: "1px solid #1b1d22" }}>
       <td
         style={
           sectionHeader
@@ -116,18 +116,18 @@ function DataRow({
       {values.map((val, i) => {
         const isNegative = val < 0;
         let bg = "transparent";
-        if (isEndingBalance && isNegative) bg = "rgba(239, 68, 68, 0.15)";
+        if (isEndingBalance && isNegative) bg = "rgba(224, 82, 79, 0.15)";
 
         const style: React.CSSProperties = {
           ...(bold ? boldCellStyle : cellStyle),
           background: bg,
           color: isEndingBalance
             ? isNegative
-              ? "#ef4444"
-              : "#10b981"
+              ? "#e0524f"
+              : "#1fa971"
             : bold
-              ? "#f9fafb"
-              : "#9ca3af",
+              ? "#ece9e2"
+              : "#a6a8b0",
           position: "relative",
         };
 
@@ -154,12 +154,12 @@ function DataRow({
 
 function SectionDivider({ label }: { label: string }) {
   return (
-    <tr style={{ background: "#0d1526" }}>
+    <tr style={{ background: "#0e1014" }}>
       <td
         colSpan={13}
         style={{
           padding: "6px 12px",
-          color: "#60a5fa",
+          color: "#7fa8de",
           fontWeight: 700,
           fontSize: 11,
           letterSpacing: "0.08em",
@@ -386,16 +386,16 @@ export function Step5_CashFlow() {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      style={{ padding: "24px 0", color: "#f9fafb" }}
+      style={{ padding: "24px 0", color: "#ece9e2" }}
     >
       {/* Header */}
       <div style={{ marginBottom: 20 }}>
         <h2
-          style={{ fontSize: 22, fontWeight: 700, color: "#f9fafb", margin: 0 }}
+          style={{ fontSize: 22, fontWeight: 700, color: "#ece9e2", margin: 0 }}
         >
           Cash Flow Statement
         </h2>
-        <p style={{ color: "#6b7280", fontSize: 13, marginTop: 4 }}>
+        <p style={{ color: "#7d808a", fontSize: 13, marginTop: 4 }}>
           12-Month Projected Cash Flow — Display Only
         </p>
       </div>
@@ -406,13 +406,13 @@ export function Step5_CashFlow() {
       >
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #374151",
+            background: "#141519",
+            border: "1px solid #2b2d34",
             borderRadius: 8,
             padding: "10px 18px",
           }}
         >
-          <div style={{ fontSize: 11, color: "#6b7280", marginBottom: 2 }}>
+          <div style={{ fontSize: 11, color: "#7d808a", marginBottom: 2 }}>
             Lowest Balance
           </div>
           <div
@@ -420,27 +420,27 @@ export function Step5_CashFlow() {
               fontFamily: "monospace",
               fontSize: 16,
               fontWeight: 700,
-              color: lowestBalance.value < 0 ? "#ef4444" : "#10b981",
+              color: lowestBalance.value < 0 ? "#e0524f" : "#1fa971",
             }}
           >
             {formatCurrency(
               lowestBalance.value === Infinity ? 0 : lowestBalance.value,
             )}
           </div>
-          <div style={{ fontSize: 11, color: "#6b7280" }}>
+          <div style={{ fontSize: 11, color: "#7d808a" }}>
             Month {lowestBalance.month}
           </div>
         </div>
 
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #374151",
+            background: "#141519",
+            border: "1px solid #2b2d34",
             borderRadius: 8,
             padding: "10px 18px",
           }}
         >
-          <div style={{ fontSize: 11, color: "#6b7280", marginBottom: 2 }}>
+          <div style={{ fontSize: 11, color: "#7d808a", marginBottom: 2 }}>
             Month 12 Ending Balance
           </div>
           <div
@@ -448,7 +448,7 @@ export function Step5_CashFlow() {
               fontFamily: "monospace",
               fontSize: 16,
               fontWeight: 700,
-              color: month12Ending < 0 ? "#ef4444" : "#10b981",
+              color: month12Ending < 0 ? "#e0524f" : "#1fa971",
             }}
           >
             {formatCurrency(month12Ending)}
@@ -459,7 +459,7 @@ export function Step5_CashFlow() {
           onClick={exportCSV}
           style={{
             marginLeft: "auto",
-            background: "#2563eb",
+            background: "#3e6dc4",
             color: "#fff",
             border: "none",
             borderRadius: 8,
@@ -477,8 +477,8 @@ export function Step5_CashFlow() {
       {/* Table */}
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1f2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 10,
           overflowX: "auto",
           marginBottom: 28,
@@ -490,18 +490,18 @@ export function Step5_CashFlow() {
           <thead>
             <tr
               style={{
-                background: "#0d1526",
-                borderBottom: "2px solid #2563eb",
+                background: "#0e1014",
+                borderBottom: "2px solid #3e6dc4",
               }}
             >
               <th
                 style={{
                   ...labelCellStyle,
-                  color: "#60a5fa",
+                  color: "#7fa8de",
                   fontWeight: 700,
                   fontSize: 12,
                   textAlign: "left",
-                  background: "#0d1526",
+                  background: "#0e1014",
                 }}
               >
                 Item
@@ -511,7 +511,7 @@ export function Step5_CashFlow() {
                   key={m}
                   style={{
                     ...cellStyle,
-                    color: "#60a5fa",
+                    color: "#7fa8de",
                     fontWeight: 700,
                     fontSize: 12,
                     textAlign: "right",
@@ -599,9 +599,9 @@ export function Step5_CashFlow() {
             />
 
             <tr
-              style={{ background: "#0a0f1e", borderTop: "2px solid #374151" }}
+              style={{ background: "#0c0d10", borderTop: "2px solid #2b2d34" }}
             >
-              <td style={{ ...boldLabelStyle, background: "#0a0f1e" }}>
+              <td style={{ ...boldLabelStyle, background: "#0c0d10" }}>
                 NET CASH FLOW
               </td>
               {cashFlowMonths.map((m, i) => (
@@ -609,8 +609,8 @@ export function Step5_CashFlow() {
                   key={i}
                   style={{
                     ...boldCellStyle,
-                    color: m.netCashFlow >= 0 ? "#10b981" : "#ef4444",
-                    background: "#0a0f1e",
+                    color: m.netCashFlow >= 0 ? "#1fa971" : "#e0524f",
+                    background: "#0c0d10",
                   }}
                 >
                   {formatCurrency(m.netCashFlow)}
@@ -619,12 +619,12 @@ export function Step5_CashFlow() {
             </tr>
 
             <tr
-              style={{ background: "#0a0f1e", borderTop: "1px solid #374151" }}
+              style={{ background: "#0c0d10", borderTop: "1px solid #2b2d34" }}
             >
               <td
                 style={{
                   ...boldLabelStyle,
-                  background: "#0a0f1e",
+                  background: "#0c0d10",
                   fontSize: 13,
                 }}
               >
@@ -635,9 +635,9 @@ export function Step5_CashFlow() {
                   key={i}
                   style={{
                     ...boldCellStyle,
-                    color: m.endingBalance >= 0 ? "#10b981" : "#ef4444",
+                    color: m.endingBalance >= 0 ? "#1fa971" : "#e0524f",
                     background:
-                      m.endingBalance < 0 ? "rgba(239,68,68,0.12)" : "#0a0f1e",
+                      m.endingBalance < 0 ? "rgba(224, 82, 79,0.12)" : "#0c0d10",
                     fontSize: 13,
                   }}
                   title={
@@ -660,12 +660,12 @@ export function Step5_CashFlow() {
         {tooltip && cashFlowMonths[tooltip.idx]?.endingBalance < 0 && (
           <div
             style={{
-              background: "#1f2937",
-              border: "1px solid #ef4444",
+              background: "#1b1d22",
+              border: "1px solid #e0524f",
               borderRadius: 6,
               padding: "6px 12px",
               fontSize: 12,
-              color: "#ef4444",
+              color: "#e0524f",
               margin: 8,
             }}
           >
@@ -678,8 +678,8 @@ export function Step5_CashFlow() {
       {/* Area Chart */}
       <div
         style={{
-          background: "#111827",
-          border: "1px solid #1f2937",
+          background: "#141519",
+          border: "1px solid #1b1d22",
           borderRadius: 10,
           padding: "20px 16px 8px",
         }}
@@ -688,7 +688,7 @@ export function Step5_CashFlow() {
           style={{
             fontSize: 14,
             fontWeight: 600,
-            color: "#f9fafb",
+            color: "#ece9e2",
             marginBottom: 16,
           }}
         >
@@ -701,30 +701,30 @@ export function Step5_CashFlow() {
           >
             <defs>
               <linearGradient id="balanceGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#2563eb" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#2563eb" stopOpacity={0.02} />
+                <stop offset="5%" stopColor="#3e6dc4" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="#3e6dc4" stopOpacity={0.02} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#1b1d22" />
             <XAxis
               dataKey="name"
-              tick={{ fill: "#6b7280", fontSize: 11 }}
+              tick={{ fill: "#7d808a", fontSize: 11 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: "#6b7280", fontSize: 11 }}
+              tick={{ fill: "#7d808a", fontSize: 11 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v: number) => `$${(v / 1000).toFixed(0)}k`}
             />
             <Tooltip
               contentStyle={{
-                background: "#111827",
-                border: "1px solid #374151",
+                background: "#141519",
+                border: "1px solid #2b2d34",
                 borderRadius: 6,
               }}
-              labelStyle={{ color: "#9ca3af", fontSize: 12 }}
+              labelStyle={{ color: "#a6a8b0", fontSize: 12 }}
               formatter={(val: unknown) => [
                 formatCurrency(Number(val)),
                 "Ending Balance",
@@ -732,14 +732,14 @@ export function Step5_CashFlow() {
             />
             <ReferenceLine
               y={0}
-              stroke="#ef4444"
+              stroke="#e0524f"
               strokeDasharray="4 4"
               strokeOpacity={0.6}
             />
             <Area
               type="monotone"
               dataKey="balance"
-              stroke="#2563eb"
+              stroke="#3e6dc4"
               strokeWidth={2}
               fill="url(#balanceGrad)"
               dot={(props) => {
@@ -754,7 +754,7 @@ export function Step5_CashFlow() {
                     cx={cx}
                     cy={cy}
                     r={3}
-                    fill={payload.balance < 0 ? "#ef4444" : "#2563eb"}
+                    fill={payload.balance < 0 ? "#e0524f" : "#3e6dc4"}
                     stroke="none"
                   />
                 );

@@ -137,14 +137,14 @@ export function DECALanding({ onStart }: Props) {
   return (
     <div
       className="min-h-screen flex flex-col"
-      style={{ background: "#0A0F1C" }}
+      style={{ background: "#0c0d10" }}
     >
       {/* Header — matches main site Header style */}
       <div
         className="px-6 py-4 flex items-center justify-between"
         style={{
-          background: "#111827",
-          borderBottom: "1px solid #374151",
+          background: "#141519",
+          borderBottom: "1px solid #2b2d34",
           position: "sticky",
           top: 0,
           zIndex: 100,
@@ -155,24 +155,24 @@ export function DECALanding({ onStart }: Props) {
             <div className="flex items-center gap-2">
               <span
                 className="font-serif leading-none tracking-tight"
-                style={{ fontSize: "20px", color: "#F9FAFB" }}
+                style={{ fontSize: "20px", color: "#ece9e2" }}
               >
                 FundSim
               </span>
-              <span style={{ color: "#4B5563" }}>/</span>
+              <span style={{ color: "#3a3d45" }}>/</span>
               <span
                 className="text-xs font-bold tracking-widest px-2 py-1 rounded"
                 style={{
-                  background: "rgba(99,102,241,0.15)",
-                  color: "#818CF8",
-                  border: "1px solid rgba(99,102,241,0.3)",
+                  background: "rgba(198, 161, 75,0.15)",
+                  color: "#d9be7a",
+                  border: "1px solid rgba(198, 161, 75,0.3)",
                   fontFamily: "monospace",
                 }}
               >
                 DECA SUITE
               </span>
             </div>
-            <span className="text-xs mt-0.5" style={{ color: "#6B7280" }}>
+            <span className="text-xs mt-0.5" style={{ color: "#7d808a" }}>
               2025–26 Competition Guidelines
             </span>
           </div>
@@ -183,18 +183,18 @@ export function DECALanding({ onStart }: Props) {
             href="#status"
             className="text-xs px-2 py-1.5 rounded-lg"
             style={{
-              color: "#6B7280",
+              color: "#7d808a",
               textDecoration: "none",
               border: "1px solid transparent",
               transition: "all 0.18s ease",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#9CA3AF";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#a6a8b0";
               (e.currentTarget as HTMLAnchorElement).style.borderColor =
-                "#374151";
+                "#2b2d34";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#6B7280";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#7d808a";
               (e.currentTarget as HTMLAnchorElement).style.borderColor =
                 "transparent";
             }}
@@ -210,20 +210,20 @@ export function DECALanding({ onStart }: Props) {
             }}
             className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg"
             style={{
-              color: "#9CA3AF",
+              color: "#a6a8b0",
               textDecoration: "none",
               background: "rgba(55,65,81,0.5)",
-              border: "1px solid #374151",
+              border: "1px solid #2b2d34",
               cursor: "pointer",
               transition: "all 0.18s ease",
             }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#F9FAFB";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#ece9e2";
               (e.currentTarget as HTMLAnchorElement).style.background =
-                "#374151";
+                "#2b2d34";
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.color = "#9CA3AF";
+              (e.currentTarget as HTMLAnchorElement).style.color = "#a6a8b0";
               (e.currentTarget as HTMLAnchorElement).style.background =
                 "rgba(55,65,81,0.5)";
             }}
@@ -246,15 +246,15 @@ export function DECALanding({ onStart }: Props) {
             <span
               className="inline-flex items-center gap-2 text-xs font-semibold px-4 py-1.5 rounded-full"
               style={{
-                background: "rgba(99,102,241,0.1)",
-                color: "#818CF8",
-                border: "1px solid rgba(99,102,241,0.25)",
+                background: "rgba(198, 161, 75,0.1)",
+                color: "#d9be7a",
+                border: "1px solid rgba(198, 161, 75,0.25)",
                 letterSpacing: "0.06em",
               }}
             >
               <span
                 className="w-1.5 h-1.5 rounded-full inline-block"
-                style={{ background: "#818CF8" }}
+                style={{ background: "#d9be7a" }}
               />
               DECA FINANCE SUITE · 2025–26
             </span>
@@ -265,24 +265,24 @@ export function DECALanding({ onStart }: Props) {
             className="font-serif leading-tight mb-5"
             style={{
               fontSize: "clamp(2.25rem, 5vw, 3.75rem)",
-              color: "#F9FAFB",
+              color: "#ece9e2",
             }}
           >
             Stop Losing Points On{" "}
-            <span style={{ color: "#818CF8", fontStyle: "italic" }}>
+            <span style={{ color: "#d9be7a", fontStyle: "italic" }}>
               The Section Worth The Most
             </span>
           </h1>
 
           <p
             className="text-lg mb-3 max-w-2xl mx-auto leading-relaxed"
-            style={{ color: "#9CA3AF" }}
+            style={{ color: "#a6a8b0" }}
           >
             Build competition-ready financial statements for every DECA written
             event — in minutes, not hours.
           </p>
 
-          <p className="text-sm mb-10" style={{ color: "#6B7280" }}>
+          <p className="text-sm mb-10" style={{ color: "#7d808a" }}>
             Event-aware &nbsp;·&nbsp; ICDC-Level &nbsp;·&nbsp; Auto-validates
             &nbsp;·&nbsp; Print-ready
           </p>
@@ -293,11 +293,11 @@ export function DECALanding({ onStart }: Props) {
             whileTap={{ scale: 0.97 }}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-base"
             style={{
-              background: "linear-gradient(135deg, #6366F1, #818CF8)",
+              background: "linear-gradient(135deg, #c6a14b, #d9be7a)",
               color: "#fff",
               border: "none",
               cursor: "pointer",
-              boxShadow: "0 0 40px rgba(99,102,241,0.35)",
+              boxShadow: "0 0 40px rgba(198, 161, 75,0.35)",
               letterSpacing: "0.01em",
             }}
           >
@@ -328,8 +328,8 @@ export function DECALanding({ onStart }: Props) {
           className="flex items-center gap-8 mt-14"
           style={{
             padding: "1.125rem 2.5rem",
-            background: "#111827",
-            border: "1px solid #374151",
+            background: "#141519",
+            border: "1px solid #2b2d34",
             borderRadius: "1rem",
             boxShadow: "0 24px 80px rgba(0,0,0,0.4)",
           }}
@@ -339,17 +339,17 @@ export function DECALanding({ onStart }: Props) {
               {i > 0 && (
                 <div
                   className="w-px self-stretch"
-                  style={{ background: "#374151" }}
+                  style={{ background: "#2b2d34" }}
                 />
               )}
               <div className="text-center">
                 <div
                   className="font-serif text-2xl font-bold"
-                  style={{ color: "#818CF8" }}
+                  style={{ color: "#d9be7a" }}
                 >
                   {s.value}
                 </div>
-                <div className="text-xs mt-0.5" style={{ color: "#6B7280" }}>
+                <div className="text-xs mt-0.5" style={{ color: "#7d808a" }}>
                   {s.label}
                 </div>
               </div>
@@ -369,14 +369,14 @@ export function DECALanding({ onStart }: Props) {
               key={f.title}
               className="p-5 rounded-xl text-left"
               style={{
-                background: "#111827",
-                border: "1px solid #374151",
+                background: "#141519",
+                border: "1px solid #2b2d34",
               }}
             >
               <div
                 className="text-xs font-bold mb-3"
                 style={{
-                  color: "#818CF8",
+                  color: "#d9be7a",
                   fontFamily: "monospace",
                   letterSpacing: "0.1em",
                 }}
@@ -385,13 +385,13 @@ export function DECALanding({ onStart }: Props) {
               </div>
               <div
                 className="font-semibold text-sm mb-2"
-                style={{ color: "#F9FAFB" }}
+                style={{ color: "#ece9e2" }}
               >
                 {f.title}
               </div>
               <div
                 className="text-xs leading-relaxed"
-                style={{ color: "#6B7280" }}
+                style={{ color: "#7d808a" }}
               >
                 {f.desc}
               </div>
@@ -408,7 +408,7 @@ export function DECALanding({ onStart }: Props) {
         >
           <p
             className="text-xs font-semibold tracking-widest mb-5 text-center"
-            style={{ color: "#4B5563" }}
+            style={{ color: "#3a3d45" }}
           >
             SUPPORTED EVENTS
           </p>
@@ -420,14 +420,14 @@ export function DECALanding({ onStart }: Props) {
                   key={evt.code}
                   className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs"
                   style={{
-                    background: "#111827",
-                    border: "1px solid #374151",
-                    color: "#9CA3AF",
+                    background: "#141519",
+                    border: "1px solid #2b2d34",
+                    color: "#a6a8b0",
                   }}
                 >
                   <span
                     className="font-bold"
-                    style={{ color: "#818CF8", fontFamily: "monospace" }}
+                    style={{ color: "#d9be7a", fontFamily: "monospace" }}
                   >
                     {evt.code}
                   </span>
@@ -436,15 +436,15 @@ export function DECALanding({ onStart }: Props) {
                     className="px-1.5 py-0.5 rounded text-xs"
                     style={{
                       background: isWritten
-                        ? "rgba(99,102,241,0.1)"
+                        ? "rgba(198, 161, 75,0.1)"
                         : "rgba(212,175,55,0.12)",
-                      color: isWritten ? "#818CF8" : "#d4af37",
+                      color: isWritten ? "#d9be7a" : "#c6a14b",
                     }}
                   >
                     {isWritten ? "Written" : "Pitch Deck"}
                   </span>
-                  <span style={{ color: "#4B5563" }}>·</span>
-                  <span style={{ color: "#d4af37", fontFamily: "monospace" }}>
+                  <span style={{ color: "#3a3d45" }}>·</span>
+                  <span style={{ color: "#c6a14b", fontFamily: "monospace" }}>
                     {evt.financialPointsWritten}pts
                   </span>
                 </div>
@@ -463,11 +463,11 @@ export function DECALanding({ onStart }: Props) {
           <div className="flex items-center justify-between mb-4">
             <p
               className="text-xs font-semibold tracking-widest"
-              style={{ color: "#4B5563" }}
+              style={{ color: "#3a3d45" }}
             >
               PRACTICE WITH FINFOX
             </p>
-            <span className="text-xs" style={{ color: "#6B7280" }}>
+            <span className="text-xs" style={{ color: "#7d808a" }}>
               {getRemainingQueries()} questions left today
             </span>
           </div>
@@ -481,28 +481,28 @@ export function DECALanding({ onStart }: Props) {
                 disabled={chatLoading}
                 className="text-left px-4 py-3 rounded-lg text-xs"
                 style={{
-                  background: "#111827",
-                  border: "1px solid #1F2937",
-                  color: "#9CA3AF",
+                  background: "#141519",
+                  border: "1px solid #1b1d22",
+                  color: "#a6a8b0",
                   cursor: chatLoading ? "not-allowed" : "pointer",
                   transition: "all 0.15s ease",
                 }}
                 onMouseEnter={(e) => {
                   if (!chatLoading) {
                     (e.currentTarget as HTMLButtonElement).style.borderColor =
-                      "rgba(99,102,241,0.3)";
+                      "rgba(198, 161, 75,0.3)";
                     (e.currentTarget as HTMLButtonElement).style.color =
-                      "#D1D5DB";
+                      "#cfd1d6";
                   }
                 }}
                 onMouseLeave={(e) => {
                   (e.currentTarget as HTMLButtonElement).style.borderColor =
-                    "#1F2937";
+                    "#1b1d22";
                   (e.currentTarget as HTMLButtonElement).style.color =
-                    "#9CA3AF";
+                    "#a6a8b0";
                 }}
               >
-                <span style={{ color: "#818CF8", marginRight: "6px" }}>→</span>
+                <span style={{ color: "#d9be7a", marginRight: "6px" }}>→</span>
                 {seed}
               </button>
             ))}
@@ -513,8 +513,8 @@ export function DECALanding({ onStart }: Props) {
             <div
               className="rounded-xl mb-4 overflow-y-auto flex flex-col gap-3"
               style={{
-                background: "#111827",
-                border: "1px solid #1F2937",
+                background: "#141519",
+                border: "1px solid #1b1d22",
                 padding: "16px",
                 maxHeight: "320px",
               }}
@@ -529,13 +529,13 @@ export function DECALanding({ onStart }: Props) {
                     style={{
                       background:
                         msg.role === "user"
-                          ? "rgba(99,102,241,0.15)"
+                          ? "rgba(198, 161, 75,0.15)"
                           : "rgba(255,255,255,0.04)",
-                      color: msg.role === "user" ? "#A5B4FC" : "#D1D5DB",
+                      color: msg.role === "user" ? "#e4ce97" : "#cfd1d6",
                       border:
                         msg.role === "user"
-                          ? "1px solid rgba(99,102,241,0.25)"
-                          : "1px solid #374151",
+                          ? "1px solid rgba(198, 161, 75,0.25)"
+                          : "1px solid #2b2d34",
                       maxWidth: "90%",
                       display: "inline-block",
                       lineHeight: "1.5",
@@ -552,8 +552,8 @@ export function DECALanding({ onStart }: Props) {
                     className="inline-block text-xs px-3 py-2 rounded-lg"
                     style={{
                       background: "rgba(255,255,255,0.04)",
-                      color: "#D1D5DB",
-                      border: "1px solid #374151",
+                      color: "#cfd1d6",
+                      border: "1px solid #2b2d34",
                       maxWidth: "90%",
                       display: "inline-block",
                       lineHeight: "1.5",
@@ -566,7 +566,7 @@ export function DECALanding({ onStart }: Props) {
                         display: "inline-block",
                         width: "6px",
                         height: "12px",
-                        background: "#818CF8",
+                        background: "#d9be7a",
                         marginLeft: "2px",
                         verticalAlign: "text-bottom",
                         animation: "blink 0.8s step-end infinite",
@@ -583,9 +583,9 @@ export function DECALanding({ onStart }: Props) {
             <p
               className="text-xs mb-3 px-3 py-2 rounded-lg"
               style={{
-                color: "#EF4444",
-                background: "rgba(239,68,68,0.08)",
-                border: "1px solid rgba(239,68,68,0.2)",
+                color: "#e0524f",
+                background: "rgba(224, 82, 79,0.08)",
+                border: "1px solid rgba(224, 82, 79,0.2)",
               }}
             >
               {chatError}
@@ -602,11 +602,11 @@ export function DECALanding({ onStart }: Props) {
               rows={2}
               style={{
                 flex: 1,
-                background: "#111827",
-                border: "1px solid #1F2937",
+                background: "#141519",
+                border: "1px solid #1b1d22",
                 borderRadius: "8px",
                 padding: "10px 12px",
-                color: "#D1D5DB",
+                color: "#cfd1d6",
                 fontSize: "13px",
                 resize: "none",
                 outline: "none",
@@ -621,8 +621,8 @@ export function DECALanding({ onStart }: Props) {
                 background:
                   chatLoading || !chatInput.trim()
                     ? "rgba(31,41,55,0.4)"
-                    : "linear-gradient(135deg, #6366F1, #818CF8)",
-                color: chatLoading || !chatInput.trim() ? "#4B5563" : "#fff",
+                    : "linear-gradient(135deg, #c6a14b, #d9be7a)",
+                color: chatLoading || !chatInput.trim() ? "#3a3d45" : "#fff",
                 border: "none",
                 cursor:
                   chatLoading || !chatInput.trim() ? "not-allowed" : "pointer",
@@ -633,7 +633,7 @@ export function DECALanding({ onStart }: Props) {
               {chatLoading ? "…" : "Ask"}
             </button>
           </div>
-          <p className="text-xs mt-2" style={{ color: "#4B5563" }}>
+          <p className="text-xs mt-2" style={{ color: "#3a3d45" }}>
             FinFox will answer and then pose a follow-up stress question — just
             like a DECA judge.
           </p>

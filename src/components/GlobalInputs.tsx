@@ -37,7 +37,7 @@ function LockableSlider({
           padding: "1px 6px",
           fontSize: 10,
           fontWeight: 700,
-          color: "#F59E0B",
+          color: "#e8913a",
           letterSpacing: "0.04em",
           pointerEvents: "none",
         }}
@@ -90,8 +90,8 @@ export function GlobalInputs() {
     <div
       className="w-full px-6 py-4"
       style={{
-        background: "#111827",
-        borderBottom: "1px solid #374151",
+        background: "#141519",
+        borderBottom: "1px solid #2b2d34",
         position: "sticky",
         top: "65px",
         zIndex: 90,
@@ -99,7 +99,7 @@ export function GlobalInputs() {
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-3">
-          <div className="text-[10px] text-[#6B7280] uppercase tracking-widest font-semibold">
+          <div className="text-[10px] text-[#7d808a] uppercase tracking-widest font-semibold">
             Global Fund Parameters
           </div>
           <div className="flex items-center gap-2">
@@ -109,9 +109,9 @@ export function GlobalInputs() {
               title="Copy shareable link to this model"
               className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg border transition-all duration-150"
               style={{
-                background: copied ? "rgba(16,185,129,0.1)" : "#18202F",
-                borderColor: copied ? "#10B981" : "#374151",
-                color: copied ? "#10B981" : "rgba(255,255,255,0.45)",
+                background: copied ? "rgba(31, 169, 113,0.1)" : "#18202F",
+                borderColor: copied ? "#1fa971" : "#2b2d34",
+                color: copied ? "#1fa971" : "rgba(255,255,255,0.45)",
               }}
             >
               <Link2 size={12} />

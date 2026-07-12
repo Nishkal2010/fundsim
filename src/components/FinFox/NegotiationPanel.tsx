@@ -28,7 +28,7 @@ interface Props {
 function renderBoldText(text: string): React.ReactNode[] {
   return text.split(/(\*\*.*?\*\*)/).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={i} style={{ color: "#F9FAFB", fontWeight: 600 }}>
+      <strong key={i} style={{ color: "#ece9e2", fontWeight: 600 }}>
         {part.slice(2, -2)}
       </strong>
     ) : (
@@ -169,8 +169,8 @@ export function NegotiationPanel({ config }: Props) {
       >
         <div
           style={{
-            background: "#111827",
-            border: "1px solid #1F2937",
+            background: "#141519",
+            border: "1px solid #1b1d22",
             borderRadius: 14,
             width: "100%",
             maxWidth: 560,
@@ -184,7 +184,7 @@ export function NegotiationPanel({ config }: Props) {
           <div
             style={{
               padding: "16px 20px",
-              borderBottom: "1px solid #1F2937",
+              borderBottom: "1px solid #1b1d22",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -194,7 +194,7 @@ export function NegotiationPanel({ config }: Props) {
               <FoxSvg expression={loading ? "thinking" : "neutral"} size={34} />
               <div>
                 <div
-                  style={{ color: "#F9FAFB", fontWeight: 500, fontSize: 13 }}
+                  style={{ color: "#ece9e2", fontWeight: 500, fontSize: 13 }}
                 >
                   {config.character.name}
                 </div>
@@ -228,7 +228,7 @@ export function NegotiationPanel({ config }: Props) {
           <div
             style={{
               padding: "10px 20px",
-              borderBottom: "1px solid #1F2937",
+              borderBottom: "1px solid #1b1d22",
               display: "flex",
               flexWrap: "wrap",
               gap: "4px 16px",
@@ -283,10 +283,10 @@ export function NegotiationPanel({ config }: Props) {
                       msg.role === "user"
                         ? "12px 12px 2px 12px"
                         : "12px 12px 12px 2px",
-                    background: msg.role === "user" ? "#1a2332" : "#111827",
+                    background: msg.role === "user" ? "#1a2332" : "#141519",
                     color:
                       msg.role === "user"
-                        ? "#F9FAFB"
+                        ? "#ece9e2"
                         : "rgba(255,255,255,0.75)",
                     fontSize: 13,
                     lineHeight: 1.65,
@@ -308,7 +308,7 @@ export function NegotiationPanel({ config }: Props) {
                   style={{
                     padding: "10px 14px",
                     borderRadius: "12px 12px 12px 2px",
-                    background: "#111827",
+                    background: "#141519",
                     display: "flex",
                     gap: 5,
                     alignItems: "center",
@@ -341,7 +341,7 @@ export function NegotiationPanel({ config }: Props) {
                 style={{
                   padding: "14px 16px",
                   borderRadius: 8,
-                  border: "1px solid #374151",
+                  border: "1px solid #2b2d34",
                   color: "rgba(255,255,255,0.4)",
                   fontSize: 13,
                 }}
@@ -355,7 +355,7 @@ export function NegotiationPanel({ config }: Props) {
                 style={{
                   padding: "18px 20px",
                   borderRadius: 10,
-                  border: "1px solid #374151",
+                  border: "1px solid #2b2d34",
                   marginTop: 4,
                 }}
               >
@@ -391,7 +391,7 @@ export function NegotiationPanel({ config }: Props) {
             <div
               style={{
                 padding: "12px 16px",
-                borderTop: "1px solid #1F2937",
+                borderTop: "1px solid #1b1d22",
                 display: "flex",
                 gap: 8,
               }}
@@ -410,11 +410,11 @@ export function NegotiationPanel({ config }: Props) {
                 disabled={loading}
                 style={{
                   flex: 1,
-                  background: "#1F2937",
-                  border: "1px solid #374151",
+                  background: "#1b1d22",
+                  border: "1px solid #2b2d34",
                   borderRadius: 8,
                   padding: "8px 12px",
-                  color: "#F9FAFB",
+                  color: "#ece9e2",
                   fontSize: 13,
                   outline: "none",
                 }}
@@ -423,8 +423,8 @@ export function NegotiationPanel({ config }: Props) {
                 onClick={() => sendMessage(input)}
                 disabled={!input.trim() || loading}
                 style={{
-                  background: input.trim() && !loading ? "#10B981" : "#1F2937",
-                  border: "1px solid #374151",
+                  background: input.trim() && !loading ? "#1fa971" : "#1b1d22",
+                  border: "1px solid #2b2d34",
                   borderRadius: 8,
                   padding: "8px 12px",
                   cursor: input.trim() && !loading ? "pointer" : "default",

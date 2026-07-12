@@ -69,8 +69,8 @@ export function EmailCaptureModal({
       <div
         className="w-full max-w-md rounded-xl p-6"
         style={{
-          background: "#111827",
-          border: "1px solid #374151",
+          background: "#141519",
+          border: "1px solid #2b2d34",
         }}
       >
         {saved ? (
@@ -98,8 +98,8 @@ export function EmailCaptureModal({
                 placeholder="you@university.edu"
                 className="w-full rounded-lg px-4 py-2.5 text-sm text-white mb-1 focus:outline-none"
                 style={{
-                  background: "#1F2937",
-                  border: "1px solid #374151",
+                  background: "#1b1d22",
+                  border: "1px solid #2b2d34",
                 }}
                 autoFocus
               />
@@ -109,7 +109,7 @@ export function EmailCaptureModal({
                 disabled={loading}
                 className="w-full mt-3 rounded-lg py-2.5 text-sm font-semibold text-white"
                 style={{
-                  background: loading ? "#1D4ED8" : "#2563EB",
+                  background: loading ? "#2f57a8" : "#3e6dc4",
                   cursor: loading ? "not-allowed" : "pointer",
                 }}
               >

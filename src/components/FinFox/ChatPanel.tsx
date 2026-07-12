@@ -409,14 +409,14 @@ export function ChatPanel() {
               width: 360,
               maxHeight: 520,
               background: "#0D1117",
-              border: "1px solid rgba(16,185,129,0.2)",
+              border: "1px solid rgba(31, 169, 113,0.2)",
               borderRadius: 16,
               display: "flex",
               flexDirection: "column",
               zIndex: 300,
               overflow: "hidden",
               boxShadow:
-                "0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(16,185,129,0.06)",
+                "0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(31, 169, 113,0.06)",
             }}
           >
             {/* Header */}
@@ -427,7 +427,7 @@ export function ChatPanel() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                background: "rgba(16,185,129,0.04)",
+                background: "rgba(31, 169, 113,0.04)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -436,12 +436,12 @@ export function ChatPanel() {
                     width: 7,
                     height: 7,
                     borderRadius: "50%",
-                    background: "#10B981",
-                    boxShadow: "0 0 6px #10B981",
+                    background: "#1fa971",
+                    boxShadow: "0 0 6px #1fa971",
                   }}
                 />
                 <span
-                  style={{ color: "#F9FAFB", fontWeight: 600, fontSize: 13 }}
+                  style={{ color: "#ece9e2", fontWeight: 600, fontSize: 13 }}
                 >
                   FinFox
                 </span>
@@ -517,8 +517,8 @@ export function ChatPanel() {
                 <>
                   <div
                     style={{
-                      background: "rgba(16,185,129,0.06)",
-                      border: "1px solid rgba(16,185,129,0.12)",
+                      background: "rgba(31, 169, 113,0.06)",
+                      border: "1px solid rgba(31, 169, 113,0.12)",
                       borderRadius: 12,
                       padding: "12px 14px",
                       fontSize: 13,
@@ -550,11 +550,11 @@ export function ChatPanel() {
                           : "14px 14px 14px 3px",
                       background:
                         msg.role === "user"
-                          ? "rgba(16,185,129,0.15)"
+                          ? "rgba(31, 169, 113,0.15)"
                           : "rgba(255,255,255,0.04)",
                       border:
                         msg.role === "user"
-                          ? "1px solid rgba(16,185,129,0.25)"
+                          ? "1px solid rgba(31, 169, 113,0.25)"
                           : "1px solid rgba(255,255,255,0.07)",
                       color:
                         msg.role === "user"
@@ -572,7 +572,7 @@ export function ChatPanel() {
                             display: "inline-block",
                             width: 2,
                             height: "1em",
-                            background: "#10B981",
+                            background: "#1fa971",
                             marginLeft: 1,
                             verticalAlign: "middle",
                             animation:
@@ -608,7 +608,7 @@ export function ChatPanel() {
                           width: 5,
                           height: 5,
                           borderRadius: "50%",
-                          background: "#10B981",
+                          background: "#1fa971",
                           animation: `finfox-dot-fade 1.2s ease-in-out ${i * 0.18}s infinite`,
                         }}
                       />
@@ -622,8 +622,8 @@ export function ChatPanel() {
                   style={{
                     padding: "10px 13px",
                     borderRadius: 10,
-                    border: "1px solid rgba(239,68,68,0.2)",
-                    background: "rgba(239,68,68,0.06)",
+                    border: "1px solid rgba(224, 82, 79,0.2)",
+                    background: "rgba(224, 82, 79,0.06)",
                     color: "rgba(255,255,255,0.45)",
                     fontSize: 12,
                     textAlign: "center",
@@ -664,7 +664,7 @@ export function ChatPanel() {
                       (e.currentTarget as HTMLButtonElement).style.color =
                         "#D1FAE5";
                       (e.currentTarget as HTMLButtonElement).style.borderColor =
-                        "rgba(16,185,129,0.3)";
+                        "rgba(31, 169, 113,0.3)";
                     }}
                     onMouseLeave={(e) => {
                       (e.currentTarget as HTMLButtonElement).style.color =
@@ -711,14 +711,14 @@ export function ChatPanel() {
                   border: "1px solid rgba(255,255,255,0.1)",
                   borderRadius: 10,
                   padding: "8px 12px",
-                  color: "#F9FAFB",
+                  color: "#ece9e2",
                   fontSize: 13,
                   outline: "none",
                   transition: "border-color 0.15s ease",
                 }}
                 onFocus={(e) => {
                   (e.currentTarget as HTMLInputElement).style.borderColor =
-                    "rgba(16,185,129,0.4)";
+                    "rgba(31, 169, 113,0.4)";
                 }}
                 onBlur={(e) => {
                   (e.currentTarget as HTMLInputElement).style.borderColor =
@@ -733,7 +733,7 @@ export function ChatPanel() {
                   height: 34,
                   background:
                     input.trim() && !loading && !rateLimited
-                      ? "#10B981"
+                      ? "#1fa971"
                       : "rgba(255,255,255,0.06)",
                   border: "none",
                   borderRadius: 10,

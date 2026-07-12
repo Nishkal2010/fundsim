@@ -22,10 +22,10 @@ export function JCurveTab() {
       {/* Educational callout */}
       <div
         className="flex gap-3 p-4 rounded-xl"
-        style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' }}
+        style={{ background: 'rgba(198, 161, 75,0.08)', border: '1px solid rgba(198, 161, 75,0.2)' }}
       >
-        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#818CF8' }} />
-        <div className="text-sm text-[#9CA3AF] leading-relaxed">
+        <Info size={16} className="flex-shrink-0 mt-0.5" style={{ color: '#d9be7a' }} />
+        <div className="text-sm text-[#a6a8b0] leading-relaxed">
           The{' '}
           <Tooltip term="J-Curve" definition="The pattern of negative early returns followed by positive later returns in PE/VC funds">
             J-Curve
@@ -42,9 +42,9 @@ export function JCurveTab() {
       {/* Module-specific inputs */}
       <div
         className="rounded-xl p-5"
-        style={{ background: '#111827', border: '1px solid #374151' }}
+        style={{ background: '#141519', border: '1px solid #2b2d34' }}
       >
-        <h3 className="text-sm font-semibold text-[#F9FAFB] mb-4">J-Curve Parameters</h3>
+        <h3 className="text-sm font-semibold text-[#ece9e2] mb-4">J-Curve Parameters</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           <Slider
             label="Avg Hold Period"
@@ -74,7 +74,7 @@ export function JCurveTab() {
             onChange={v => setInput('avgExitMultiple', v)}
           />
           <div className="flex flex-col gap-2">
-            <label className="text-xs text-[#9CA3AF] font-medium uppercase tracking-wide">Exit Distribution</label>
+            <label className="text-xs text-[#a6a8b0] font-medium uppercase tracking-wide">Exit Distribution</label>
             <div className="flex flex-col gap-1.5">
               {(['bell', 'even', 'backloaded'] as const).map(opt => (
                 <button
@@ -82,25 +82,25 @@ export function JCurveTab() {
                   onClick={() => setInput('exitDistribution', opt)}
                   className="px-3 py-1.5 rounded-lg text-xs font-medium text-left"
                   style={{
-                    background: inputs.exitDistribution === opt ? 'rgba(99,102,241,0.2)' : '#1F2937',
-                    color: inputs.exitDistribution === opt ? '#818CF8' : '#6B7280',
-                    border: `1px solid ${inputs.exitDistribution === opt ? 'rgba(99,102,241,0.4)' : '#374151'}`,
+                    background: inputs.exitDistribution === opt ? 'rgba(198, 161, 75,0.2)' : '#1b1d22',
+                    color: inputs.exitDistribution === opt ? '#d9be7a' : '#7d808a',
+                    border: `1px solid ${inputs.exitDistribution === opt ? 'rgba(198, 161, 75,0.4)' : '#2b2d34'}`,
                     cursor: 'pointer',
                     transition: 'all 0.18s ease',
                     transform: inputs.exitDistribution === opt ? 'scale(1.02)' : 'scale(1)',
                   }}
                   onMouseEnter={e => {
                     if (inputs.exitDistribution !== opt) {
-                      (e.currentTarget as HTMLButtonElement).style.background = 'rgba(99,102,241,0.08)';
-                      (e.currentTarget as HTMLButtonElement).style.color = '#9CA3AF';
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(99,102,241,0.2)';
+                      (e.currentTarget as HTMLButtonElement).style.background = 'rgba(198, 161, 75,0.08)';
+                      (e.currentTarget as HTMLButtonElement).style.color = '#a6a8b0';
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(198, 161, 75,0.2)';
                     }
                   }}
                   onMouseLeave={e => {
                     if (inputs.exitDistribution !== opt) {
-                      (e.currentTarget as HTMLButtonElement).style.background = '#1F2937';
-                      (e.currentTarget as HTMLButtonElement).style.color = '#6B7280';
-                      (e.currentTarget as HTMLButtonElement).style.borderColor = '#374151';
+                      (e.currentTarget as HTMLButtonElement).style.background = '#1b1d22';
+                      (e.currentTarget as HTMLButtonElement).style.color = '#7d808a';
+                      (e.currentTarget as HTMLButtonElement).style.borderColor = '#2b2d34';
                     }
                   }}
                 >

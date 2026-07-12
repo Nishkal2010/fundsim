@@ -37,15 +37,15 @@ export function FeedbackWidget() {
           bottom: 24,
           right: 24,
           zIndex: 1000,
-          background: "linear-gradient(135deg, #6366F1, #4F46E5)",
-          color: "#F9FAFB",
+          background: "linear-gradient(135deg, #c6a14b, #4F46E5)",
+          color: "#ece9e2",
           border: "none",
           borderRadius: 12,
           padding: "10px 16px",
           fontSize: 12,
           fontWeight: 700,
           cursor: "pointer",
-          boxShadow: "0 4px 20px rgba(99,102,241,0.4)",
+          boxShadow: "0 4px 20px rgba(198, 161, 75,0.4)",
           display: "flex",
           alignItems: "center",
           gap: 6,
@@ -75,8 +75,8 @@ export function FeedbackWidget() {
         >
           <div
             style={{
-              background: "#111827",
-              border: "1px solid rgba(99,102,241,0.3)",
+              background: "#141519",
+              border: "1px solid rgba(198, 161, 75,0.3)",
               borderRadius: 16,
               padding: 24,
               width: 340,
@@ -88,7 +88,7 @@ export function FeedbackWidget() {
                 <div style={{ fontSize: 32, marginBottom: 8 }}>🎉</div>
                 <div
                   style={{
-                    color: "#F9FAFB",
+                    color: "#ece9e2",
                     fontSize: 15,
                     fontWeight: 700,
                     marginBottom: 4,
@@ -96,7 +96,7 @@ export function FeedbackWidget() {
                 >
                   Thanks for the feedback!
                 </div>
-                <div style={{ color: "#9CA3AF", fontSize: 13 }}>
+                <div style={{ color: "#a6a8b0", fontSize: 13 }}>
                   Your mail app should open now.
                 </div>
               </div>
@@ -113,7 +113,7 @@ export function FeedbackWidget() {
                   <div>
                     <div
                       style={{
-                        color: "#F9FAFB",
+                        color: "#ece9e2",
                         fontSize: 15,
                         fontWeight: 700,
                         marginBottom: 4,
@@ -121,7 +121,7 @@ export function FeedbackWidget() {
                     >
                       How did we do?
                     </div>
-                    <div style={{ color: "#9CA3AF", fontSize: 12 }}>
+                    <div style={{ color: "#a6a8b0", fontSize: 12 }}>
                       Did these scenarios match your real PE/VC experience?
                     </div>
                   </div>
@@ -130,7 +130,7 @@ export function FeedbackWidget() {
                     style={{
                       background: "none",
                       border: "none",
-                      color: "#6B7280",
+                      color: "#7d808a",
                       cursor: "pointer",
                       fontSize: 18,
                       lineHeight: 1,
@@ -162,7 +162,7 @@ export function FeedbackWidget() {
                         cursor: "pointer",
                         fontSize: 28,
                         color:
-                          star <= (hover || rating) ? "#F59E0B" : "#374151",
+                          star <= (hover || rating) ? "#e8913a" : "#2b2d34",
                         transition: "color 0.1s",
                         padding: "2px 4px",
                       }}
@@ -179,8 +179,8 @@ export function FeedbackWidget() {
                   placeholder="What worked well? What didn't match real interviews? Any scenarios you'd like to see?"
                   style={{
                     width: "100%",
-                    background: "#0D1220",
-                    border: "1px solid #374151",
+                    background: "#0e1014",
+                    border: "1px solid #2b2d34",
                     borderRadius: 8,
                     color: "#E5E7EB",
                     fontSize: 12,
@@ -202,9 +202,9 @@ export function FeedbackWidget() {
                     width: "100%",
                     background:
                       rating === 0
-                        ? "#1F2937"
-                        : "linear-gradient(135deg, #6366F1, #4F46E5)",
-                    color: rating === 0 ? "#6B7280" : "#F9FAFB",
+                        ? "#1b1d22"
+                        : "linear-gradient(135deg, #c6a14b, #4F46E5)",
+                    color: rating === 0 ? "#7d808a" : "#ece9e2",
                     border: "none",
                     borderRadius: 10,
                     padding: "12px 0",
@@ -219,7 +219,7 @@ export function FeedbackWidget() {
 
                 <div
                   style={{
-                    color: "#4B5563",
+                    color: "#3a3d45",
                     fontSize: 11,
                     textAlign: "center",
                     marginTop: 8,

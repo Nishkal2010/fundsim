@@ -12,7 +12,8 @@ export type FlagName =
   | "stressTest"
   | "clubChallenge"
   | "assignmentMode"
-  | "quant";
+  | "quant"
+  | "liveData";
 
 const DEFAULTS: Record<FlagName, boolean> = {
   startHere: true,
@@ -20,6 +21,7 @@ const DEFAULTS: Record<FlagName, boolean> = {
   clubChallenge: false, // requires DB schema additions
   assignmentMode: false, // requires DB schema additions
   quant: false, // Quant simulator track — ships dark until QA passes
+  liveData: false, // Real-time market data auto-fill — ships dark, needs FMP/FRED keys
 };
 
 function getUrlFlags(): Set<string> {

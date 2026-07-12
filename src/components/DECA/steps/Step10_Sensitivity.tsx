@@ -22,15 +22,15 @@ import {
 // ─── Styles ──────────────────────────────────────────────────────────────────
 
 const PANEL = {
-  background: "#111827",
+  background: "#141519",
   borderRadius: 12,
-  border: "1px solid #1f2937",
+  border: "1px solid #1b1d22",
   padding: "24px",
   marginBottom: 24,
 };
 
 const LABEL: React.CSSProperties = {
-  color: "#9ca3af",
+  color: "#a6a8b0",
   fontSize: 12,
   fontWeight: 600,
   letterSpacing: "0.08em",
@@ -39,21 +39,21 @@ const LABEL: React.CSSProperties = {
 };
 
 const TH: React.CSSProperties = {
-  background: "#1f2937",
-  color: "#9ca3af",
+  background: "#1b1d22",
+  color: "#a6a8b0",
   fontSize: 11,
   fontWeight: 700,
   letterSpacing: "0.07em",
   textTransform: "uppercase",
   padding: "10px 14px",
   textAlign: "left",
-  borderBottom: "1px solid #374151",
+  borderBottom: "1px solid #2b2d34",
 };
 
 const TD: React.CSSProperties = {
   padding: "10px 14px",
-  borderBottom: "1px solid #1f2937",
-  color: "#f9fafb",
+  borderBottom: "1px solid #1b1d22",
+  color: "#ece9e2",
   fontFamily: "'Courier New', monospace",
   fontSize: 13,
 };
@@ -256,19 +256,19 @@ function TornadoTooltip({ active, payload, label }: TooltipProps) {
   return (
     <div
       style={{
-        background: "#1f2937",
-        border: "1px solid #374151",
+        background: "#1b1d22",
+        border: "1px solid #2b2d34",
         borderRadius: 8,
         padding: "10px 14px",
         fontFamily: "'Courier New', monospace",
         fontSize: 12,
       }}
     >
-      <div style={{ color: "#9ca3af", marginBottom: 6, fontWeight: 700 }}>
+      <div style={{ color: "#a6a8b0", marginBottom: 6, fontWeight: 700 }}>
         {label}
       </div>
       {payload.map((p, i) => (
-        <div key={i} style={{ color: p.value >= 0 ? "#10b981" : "#ef4444" }}>
+        <div key={i} style={{ color: p.value >= 0 ? "#1fa971" : "#e0524f" }}>
           {p.name}: {formatCurrency(p.value)}
         </div>
       ))}
@@ -319,10 +319,10 @@ export function Step10_Sensitivity() {
     [assumptions, startupCosts],
   );
 
-  const colColors = ["#ef4444", "#60a5fa", "#10b981"];
+  const colColors = ["#e0524f", "#7fa8de", "#1fa971"];
 
   return (
-    <div style={{ color: "#f9fafb" }}>
+    <div style={{ color: "#ece9e2" }}>
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
         <div
@@ -338,15 +338,15 @@ export function Step10_Sensitivity() {
               margin: 0,
               fontSize: 22,
               fontWeight: 800,
-              color: "#f9fafb",
+              color: "#ece9e2",
             }}
           >
             Sensitivity Analysis
           </h2>
           <span
             style={{
-              background: "linear-gradient(135deg, #92700a 0%, #d4af37 100%)",
-              color: "#0a0f1e",
+              background: "linear-gradient(135deg, #92700a 0%, #c6a14b 100%)",
+              color: "#0c0d10",
               fontSize: 11,
               fontWeight: 800,
               letterSpacing: "0.1em",
@@ -358,7 +358,7 @@ export function Step10_Sensitivity() {
             ICDC Level
           </span>
         </div>
-        <p style={{ color: "#6b7280", fontSize: 14, margin: 0 }}>
+        <p style={{ color: "#7d808a", fontSize: 14, margin: 0 }}>
           Three-scenario financial sensitivity analysis. Test how your
           projections hold under different conditions.
         </p>
@@ -385,92 +385,92 @@ export function Step10_Sensitivity() {
             <thead>
               <tr>
                 <th style={TH}>Variable</th>
-                <th style={{ ...TH, color: "#ef4444" }}>Worst Case</th>
-                <th style={{ ...TH, color: "#60a5fa" }}>Expected Case</th>
-                <th style={{ ...TH, color: "#10b981" }}>Best Case</th>
+                <th style={{ ...TH, color: "#e0524f" }}>Worst Case</th>
+                <th style={{ ...TH, color: "#7fa8de" }}>Expected Case</th>
+                <th style={{ ...TH, color: "#1fa971" }}>Best Case</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style={{ ...TD, color: "#9ca3af" }}>
+                <td style={{ ...TD, color: "#a6a8b0" }}>
                   Revenue Growth Rate (MoM)
                 </td>
-                <td style={{ ...TD, color: "#ef4444" }}>
+                <td style={{ ...TD, color: "#e0524f" }}>
                   {formatPercentRaw(assumptions.momGrowthRate * 0.5)}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (-50% of base)
                   </span>
                 </td>
-                <td style={{ ...TD, color: "#60a5fa" }}>
+                <td style={{ ...TD, color: "#7fa8de" }}>
                   {formatPercentRaw(assumptions.momGrowthRate)}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (base)
                   </span>
                 </td>
-                <td style={{ ...TD, color: "#10b981" }}>
+                <td style={{ ...TD, color: "#1fa971" }}>
                   {formatPercentRaw(assumptions.momGrowthRate * 1.5)}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (+50% of base)
                   </span>
                 </td>
               </tr>
               <tr>
-                <td style={{ ...TD, color: "#9ca3af" }}>COGS %</td>
-                <td style={{ ...TD, color: "#ef4444" }}>
+                <td style={{ ...TD, color: "#a6a8b0" }}>COGS %</td>
+                <td style={{ ...TD, color: "#e0524f" }}>
                   {formatPercentRaw(Math.min(100, assumptions.cogsPercent + 5))}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (+5 pts)
                   </span>
                 </td>
-                <td style={{ ...TD, color: "#60a5fa" }}>
+                <td style={{ ...TD, color: "#7fa8de" }}>
                   {formatPercentRaw(assumptions.cogsPercent)}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (base)
                   </span>
                 </td>
-                <td style={{ ...TD, color: "#10b981" }}>
+                <td style={{ ...TD, color: "#1fa971" }}>
                   {formatPercentRaw(Math.max(0, assumptions.cogsPercent - 5))}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (-5 pts)
                   </span>
                 </td>
               </tr>
               <tr>
-                <td style={{ ...TD, color: "#9ca3af", borderBottom: "none" }}>
+                <td style={{ ...TD, color: "#a6a8b0", borderBottom: "none" }}>
                   Customer Growth Rate (MoM)
                 </td>
-                <td style={{ ...TD, color: "#ef4444", borderBottom: "none" }}>
+                <td style={{ ...TD, color: "#e0524f", borderBottom: "none" }}>
                   {formatPercentRaw(assumptions.customerGrowthRate * 0.7)}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (-30%)
                   </span>
                 </td>
-                <td style={{ ...TD, color: "#60a5fa", borderBottom: "none" }}>
+                <td style={{ ...TD, color: "#7fa8de", borderBottom: "none" }}>
                   {formatPercentRaw(assumptions.customerGrowthRate)}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (base)
                   </span>
                 </td>
-                <td style={{ ...TD, color: "#10b981", borderBottom: "none" }}>
+                <td style={{ ...TD, color: "#1fa971", borderBottom: "none" }}>
                   {formatPercentRaw(assumptions.customerGrowthRate * 1.3)}
                   <span
-                    style={{ color: "#6b7280", fontSize: 11, marginLeft: 4 }}
+                    style={{ color: "#7d808a", fontSize: 11, marginLeft: 4 }}
                   >
                     (+30%)
                   </span>
@@ -505,7 +505,7 @@ export function Step10_Sensitivity() {
                 {
                   label: "Year 1 Total Revenue",
                   values: scenarios.map((s) => formatCurrency(s.year1Revenue)),
-                  colors: ["#ef4444", "#60a5fa", "#10b981"],
+                  colors: ["#e0524f", "#7fa8de", "#1fa971"],
                 },
                 {
                   label: "Year 1 Net Income",
@@ -513,7 +513,7 @@ export function Step10_Sensitivity() {
                     formatCurrency(s.year1NetIncome),
                   ),
                   colors: scenarios.map((s) =>
-                    s.year1NetIncome >= 0 ? "#10b981" : "#ef4444",
+                    s.year1NetIncome >= 0 ? "#1fa971" : "#e0524f",
                   ),
                 },
                 {
@@ -525,10 +525,10 @@ export function Step10_Sensitivity() {
                   ),
                   colors: scenarios.map((s) =>
                     s.breakEvenMonth > 12
-                      ? "#ef4444"
+                      ? "#e0524f"
                       : s.breakEvenMonth <= 6
-                        ? "#10b981"
-                        : "#f59e0b",
+                        ? "#1fa971"
+                        : "#e8913a",
                   ),
                 },
                 {
@@ -537,7 +537,7 @@ export function Step10_Sensitivity() {
                     formatCurrency(s.threeYearCumNetIncome),
                   ),
                   colors: scenarios.map((s) =>
-                    s.threeYearCumNetIncome >= 0 ? "#10b981" : "#ef4444",
+                    s.threeYearCumNetIncome >= 0 ? "#1fa971" : "#e0524f",
                   ),
                 },
               ].map((row, rowIdx, arr) => (
@@ -545,11 +545,11 @@ export function Step10_Sensitivity() {
                   <td
                     style={{
                       ...TD,
-                      color: "#9ca3af",
+                      color: "#a6a8b0",
                       borderBottom:
                         rowIdx === arr.length - 1
                           ? "none"
-                          : "1px solid #1f2937",
+                          : "1px solid #1b1d22",
                     }}
                   >
                     {row.label}
@@ -565,7 +565,7 @@ export function Step10_Sensitivity() {
                         borderBottom:
                           rowIdx === arr.length - 1
                             ? "none"
-                            : "1px solid #1f2937",
+                            : "1px solid #1b1d22",
                         fontWeight: 700,
                       }}
                     >
@@ -586,7 +586,7 @@ export function Step10_Sensitivity() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 12,
             marginBottom: 20,
             marginTop: 0,
@@ -603,37 +603,37 @@ export function Step10_Sensitivity() {
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="#1f2937"
+              stroke="#1b1d22"
               horizontal={false}
             />
             <XAxis
               type="number"
               tickFormatter={(v: number) => formatCurrency(v)}
               tick={{
-                fill: "#6b7280",
+                fill: "#7d808a",
                 fontSize: 11,
                 fontFamily: "'Courier New', monospace",
               }}
-              axisLine={{ stroke: "#374151" }}
-              tickLine={{ stroke: "#374151" }}
+              axisLine={{ stroke: "#2b2d34" }}
+              tickLine={{ stroke: "#2b2d34" }}
             />
             <YAxis
               type="category"
               dataKey="variable"
               width={100}
-              tick={{ fill: "#9ca3af", fontSize: 12 }}
+              tick={{ fill: "#a6a8b0", fontSize: 12 }}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip content={<TornadoTooltip />} />
-            <ReferenceLine x={0} stroke="#374151" strokeWidth={2} />
+            <ReferenceLine x={0} stroke="#2b2d34" strokeWidth={2} />
             <Bar
               dataKey="positiveImpact"
               name="Positive Impact"
               radius={[0, 4, 4, 0]}
             >
               {tornadoData.map((_, index) => (
-                <Cell key={`pos-${index}`} fill="#10b981" fillOpacity={0.85} />
+                <Cell key={`pos-${index}`} fill="#1fa971" fillOpacity={0.85} />
               ))}
             </Bar>
             <Bar
@@ -642,7 +642,7 @@ export function Step10_Sensitivity() {
               radius={[0, 4, 4, 0]}
             >
               {tornadoData.map((_, index) => (
-                <Cell key={`neg-${index}`} fill="#ef4444" fillOpacity={0.85} />
+                <Cell key={`neg-${index}`} fill="#e0524f" fillOpacity={0.85} />
               ))}
             </Bar>
           </BarChart>
@@ -661,10 +661,10 @@ export function Step10_Sensitivity() {
                 width: 12,
                 height: 12,
                 borderRadius: 2,
-                background: "#10b981",
+                background: "#1fa971",
               }}
             />
-            <span style={{ color: "#9ca3af", fontSize: 12 }}>
+            <span style={{ color: "#a6a8b0", fontSize: 12 }}>
               Positive Impact
             </span>
           </div>
@@ -674,10 +674,10 @@ export function Step10_Sensitivity() {
                 width: 12,
                 height: 12,
                 borderRadius: 2,
-                background: "#ef4444",
+                background: "#e0524f",
               }}
             />
-            <span style={{ color: "#9ca3af", fontSize: 12 }}>
+            <span style={{ color: "#a6a8b0", fontSize: 12 }}>
               Negative Impact
             </span>
           </div>
@@ -691,7 +691,7 @@ export function Step10_Sensitivity() {
         </div>
         <p
           style={{
-            color: "#6b7280",
+            color: "#7d808a",
             fontSize: 13,
             marginBottom: 12,
             marginTop: 0,
@@ -712,10 +712,10 @@ export function Step10_Sensitivity() {
           rows={6}
           style={{
             width: "100%",
-            background: "#0a0f1e",
-            border: "1px solid #374151",
+            background: "#0c0d10",
+            border: "1px solid #2b2d34",
             borderRadius: 8,
-            color: "#f9fafb",
+            color: "#ece9e2",
             fontSize: 14,
             padding: "12px 14px",
             resize: "vertical",
@@ -724,13 +724,13 @@ export function Step10_Sensitivity() {
             lineHeight: 1.6,
             outline: "none",
           }}
-          onFocus={(e) => (e.currentTarget.style.borderColor = "#2563eb")}
-          onBlur={(e) => (e.currentTarget.style.borderColor = "#374151")}
+          onFocus={(e) => (e.currentTarget.style.borderColor = "#3e6dc4")}
+          onBlur={(e) => (e.currentTarget.style.borderColor = "#2b2d34")}
         />
         <div
           style={{ display: "flex", justifyContent: "flex-end", marginTop: 6 }}
         >
-          <span style={{ color: "#6b7280", fontSize: 11 }}>
+          <span style={{ color: "#7d808a", fontSize: 11 }}>
             {sensitivity.worstCaseResponse.length} characters
           </span>
         </div>
@@ -740,7 +740,7 @@ export function Step10_Sensitivity() {
       <div
         style={{
           background: "#0d1a30",
-          border: "1px solid #1d4ed8",
+          border: "1px solid #2f57a8",
           borderRadius: 10,
           padding: "16px 20px",
           display: "flex",
@@ -752,7 +752,7 @@ export function Step10_Sensitivity() {
         <div>
           <div
             style={{
-              color: "#60a5fa",
+              color: "#7fa8de",
               fontWeight: 700,
               fontSize: 13,
               marginBottom: 4,
@@ -760,7 +760,7 @@ export function Step10_Sensitivity() {
           >
             ICDC Judge Tip
           </div>
-          <div style={{ color: "#9ca3af", fontSize: 13, lineHeight: 1.6 }}>
+          <div style={{ color: "#a6a8b0", fontSize: 13, lineHeight: 1.6 }}>
             Sensitivity analysis separates state competitors from ICDC
             finalists. Judges expect you to know your numbers' breaking points.
             Show that you've stress-tested your model and have a credible
