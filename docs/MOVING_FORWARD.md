@@ -17,7 +17,7 @@ FundSim is a **college-application traction project, not a revenue startup**: th
 ## Current state (as of 2026-07-11)
 
 - **Branch `feat/quant-simulator`**: Quant career track (4th track, blue `#5b9dff`) + live market data layer (`api/market.ts`, `src/lib/marketData.ts`, `MarketData/`, `QuantLiveBar`, `marketSeries` utils) + gold restyle. Build clean, 349/349 tests passing, committed through `9332c8d`. NOT pushed, NOT merged.
-- **To ship Quant to prod**: cherry-pick/re-apply the Quant + market-data feature onto `main` WITHOUT the gold recolor commits (use `scripts/recolor.mjs` history to identify pure-style hunks), keep purple accents, then verify on port 5200 and get founder "ship it."
+- **Quant/market-data ship status (updated same day)**: main already had Quant live (`quant: true` since `0e279c9`). The missing market-data layer has been ported purple-styled onto branch **`feat/quant-on-main`** (worktree `~/fundsim-quant-on-main`, commit `4973b48`, build clean, 349/349 tests, gold-grep clean, `liveData` flag dark). Remaining: founder browser QA + "ship it" → merge to main. Full detail: `docs/QUANT_TO_MAIN_PORT_PLAN.md`.
 - **Roadmap**: Linear FUN-57→FUN-69 (user acquisition phase). Feature-building is DONE for now — the bottleneck is users, not product.
 - **Growth assets ready** (in `docs/growth/`): marketing plan, WSO post, X thread, Discord target list, campus outreach tracker (Texas batches 1–4 done — read `campus-outreach/README.md` status log before the next batch), comms kit templates, DECA playbook.
 
