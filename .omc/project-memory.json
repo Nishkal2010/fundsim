@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1780371340889,
+  "lastScanned": 1782019955383,
   "projectRoot": "/Users/nishkaldachepelly/fundsim",
   "techStack": {
     "languages": [
@@ -86,21 +86,21 @@
     "api": {
       "path": "api",
       "purpose": "API routes",
-      "fileCount": 5,
-      "lastAccessed": 1780371340803,
+      "fileCount": 6,
+      "lastAccessed": 1782019955341,
       "keyFiles": [
         "chat.ts",
         "health.ts",
+        "market.ts",
         "og.ts",
-        "share-create.ts",
-        "share-meta.ts"
+        "share-create.ts"
       ]
     },
     "dist": {
       "path": "dist",
       "purpose": "Distribution/build output",
       "fileCount": 11,
-      "lastAccessed": 1780371340812,
+      "lastAccessed": 1782019955342,
       "keyFiles": [
         "favicon.svg",
         "icons.svg",
@@ -112,8 +112,8 @@
     "docs": {
       "path": "docs",
       "purpose": "Documentation",
-      "fileCount": 7,
-      "lastAccessed": 1780371340816,
+      "fileCount": 10,
+      "lastAccessed": 1782019955346,
       "keyFiles": [
         "AI-NATIVE-OPERATING-SYSTEM.md",
         "DECISION_LOG.md",
@@ -126,7 +126,7 @@
       "path": "marketing",
       "purpose": null,
       "fileCount": 1,
-      "lastAccessed": 1780371340818,
+      "lastAccessed": 1782019955347,
       "keyFiles": [
         "README.md"
       ]
@@ -135,7 +135,7 @@
       "path": "public",
       "purpose": "Public files",
       "fileCount": 6,
-      "lastAccessed": 1780371340822,
+      "lastAccessed": 1782019955347,
       "keyFiles": [
         "favicon.svg",
         "icons.svg",
@@ -147,19 +147,21 @@
     "scripts": {
       "path": "scripts",
       "purpose": "Build/utility scripts",
-      "fileCount": 3,
-      "lastAccessed": 1780371340828,
+      "fileCount": 6,
+      "lastAccessed": 1782019955349,
       "keyFiles": [
         "overnight_agent.py",
         "post_digest.py",
-        "requirements.txt"
+        "recolor.mjs",
+        "requirements.txt",
+        "vault_digest.py"
       ]
     },
     "shonen-slugger": {
       "path": "shonen-slugger",
       "purpose": null,
       "fileCount": 1,
-      "lastAccessed": 1780371340834,
+      "lastAccessed": 1782019955350,
       "keyFiles": [
         "characters.js"
       ]
@@ -167,11 +169,12 @@
     "src": {
       "path": "src",
       "purpose": "Source code",
-      "fileCount": 4,
-      "lastAccessed": 1780371340835,
+      "fileCount": 5,
+      "lastAccessed": 1782019955353,
       "keyFiles": [
         "App.css",
         "App.tsx",
+        "globals.d.ts",
         "index.css",
         "main.tsx"
       ]
@@ -180,7 +183,7 @@
       "path": "src_backup_20260421_200745",
       "purpose": null,
       "fileCount": 4,
-      "lastAccessed": 1780371340837,
+      "lastAccessed": 1782019955355,
       "keyFiles": [
         "App.css",
         "App.tsx",
@@ -192,32 +195,32 @@
       "path": "supabase",
       "purpose": null,
       "fileCount": 0,
-      "lastAccessed": 1780371340837,
+      "lastAccessed": 1782019955356,
       "keyFiles": []
     },
     "dist/assets": {
       "path": "dist/assets",
       "purpose": "Static assets",
-      "fileCount": 60,
-      "lastAccessed": 1780371340846,
+      "fileCount": 84,
+      "lastAccessed": 1782019955358,
       "keyFiles": [
-        "ComparePage-BlGyys68.js",
-        "DECAFinanceSuite-CnHS6pvC.js",
-        "DealChallengeModal-CKlq9bth.js"
+        "AssignmentBuilder-DbO8hlQ0.js",
+        "BacktestTab-DB3pellK.js",
+        "ComparePage-B22x3VTd.js"
       ]
     },
     "marketing/assets": {
       "path": "marketing/assets",
       "purpose": "Static assets",
       "fileCount": 0,
-      "lastAccessed": 1780371340846,
+      "lastAccessed": 1782019955363,
       "keyFiles": []
     },
     "src/assets": {
       "path": "src/assets",
       "purpose": "Static assets",
       "fileCount": 3,
-      "lastAccessed": 1780371340853,
+      "lastAccessed": 1782019955369,
       "keyFiles": [
         "hero.png",
         "react.svg",
@@ -227,8 +230,8 @@
     "src/components": {
       "path": "src/components",
       "purpose": "UI components",
-      "fileCount": 25,
-      "lastAccessed": 1780371340854,
+      "fileCount": 27,
+      "lastAccessed": 1782019955369,
       "keyFiles": [
         "AppErrorBoundary.tsx",
         "ComparePage.tsx",
@@ -239,7 +242,7 @@
       "path": "src/data",
       "purpose": "Data files",
       "fileCount": 3,
-      "lastAccessed": 1780371340855,
+      "lastAccessed": 1782019955370,
       "keyFiles": [
         "finfoxGlossary.ts",
         "glossary.ts",
@@ -249,8 +252,8 @@
     "src/lib": {
       "path": "src/lib",
       "purpose": "Library code",
-      "fileCount": 10,
-      "lastAccessed": 1780371340855,
+      "fileCount": 12,
+      "lastAccessed": 1782019955370,
       "keyFiles": [
         "analytics.ts",
         "dealShare.ts",
@@ -261,7 +264,7 @@
       "path": "src_backup_20260421_200745/assets",
       "purpose": "Static assets",
       "fileCount": 3,
-      "lastAccessed": 1780371340857,
+      "lastAccessed": 1782019955375,
       "keyFiles": [
         "hero.png",
         "react.svg",
@@ -272,7 +275,7 @@
       "path": "src_backup_20260421_200745/components",
       "purpose": "UI components",
       "fileCount": 16,
-      "lastAccessed": 1780371340859,
+      "lastAccessed": 1782019955377,
       "keyFiles": [
         "ComparePage.tsx",
         "ComparePanel.tsx",
@@ -283,7 +286,7 @@
       "path": "src_backup_20260421_200745/data",
       "purpose": "Data files",
       "fileCount": 2,
-      "lastAccessed": 1780371340860,
+      "lastAccessed": 1782019955379,
       "keyFiles": [
         "glossary.ts",
         "scenarios.ts"
@@ -293,7 +296,7 @@
       "path": "src_backup_20260421_200745/lib",
       "purpose": "Library code",
       "fileCount": 1,
-      "lastAccessed": 1780371340862,
+      "lastAccessed": 1782019955380,
       "keyFiles": [
         "supabase.ts"
       ]
@@ -302,7 +305,7 @@
       "path": "src_backup_20260421_200745/test",
       "purpose": "Test files",
       "fileCount": 1,
-      "lastAccessed": 1780371340866,
+      "lastAccessed": 1782019955381,
       "keyFiles": [
         "setup.ts"
       ]
@@ -310,8 +313,8 @@
     "supabase/migrations": {
       "path": "supabase/migrations",
       "purpose": "Database migrations",
-      "fileCount": 5,
-      "lastAccessed": 1780371340867,
+      "fileCount": 6,
+      "lastAccessed": 1782019955383,
       "keyFiles": [
         "20260430_deal_shares.sql",
         "20260510_profiles_is_pro.sql",
@@ -321,303 +324,303 @@
   },
   "hotPaths": [
     {
-      "path": "docs/AI-NATIVE-OPERATING-SYSTEM.md",
-      "accessCount": 28,
-      "lastAccessed": 1780374152213,
-      "type": "file"
-    },
-    {
-      "path": "src/components/Scenarios/ScenarioCompare.tsx",
-      "accessCount": 13,
-      "lastAccessed": 1780119854016,
-      "type": "file"
-    },
-    {
-      "path": "docs/OPERATING_MODEL.md",
-      "accessCount": 12,
-      "lastAccessed": 1780374155433,
-      "type": "file"
-    },
-    {
-      "path": "docs/INSTRUMENTATION_PLAYBOOK.md",
-      "accessCount": 12,
-      "lastAccessed": 1780374157858,
-      "type": "file"
-    },
-    {
-      "path": "COMPANY.md",
-      "accessCount": 11,
-      "lastAccessed": 1780374158235,
-      "type": "file"
-    },
-    {
-      "path": ".claude/agents/growth-loop.md",
-      "accessCount": 10,
-      "lastAccessed": 1780119094691,
-      "type": "file"
-    },
-    {
-      "path": ".claude/commands/feature.md",
-      "accessCount": 10,
-      "lastAccessed": 1780119095540,
-      "type": "file"
-    },
-    {
-      "path": ".claude/agents/finance-engine-reviewer.md",
-      "accessCount": 10,
-      "lastAccessed": 1780374163732,
-      "type": "file"
-    },
-    {
-      "path": ".claude/agents/weekly-telemetry-review.md",
-      "accessCount": 9,
-      "lastAccessed": 1780119094219,
+      "path": "src/components/IB/IBSimulator.tsx",
+      "accessCount": 16,
+      "lastAccessed": 1781803012917,
       "type": "file"
     },
     {
       "path": "src/App.tsx",
-      "accessCount": 9,
-      "lastAccessed": 1780162753874,
+      "accessCount": 14,
+      "lastAccessed": 1781733202723,
       "type": "file"
     },
     {
-      "path": ".claude/context/architecture.md",
+      "path": "src/components/TabBar.tsx",
+      "accessCount": 11,
+      "lastAccessed": 1781733391465,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/quant/stochastic.ts",
       "accessCount": 8,
-      "lastAccessed": 1780162406337,
+      "lastAccessed": 1781803170260,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/flags.ts",
+      "accessCount": 7,
+      "lastAccessed": 1781802110541,
+      "type": "file"
+    },
+    {
+      "path": "src/components/SimulatorSelector.tsx",
+      "accessCount": 6,
+      "lastAccessed": 1781732522147,
+      "type": "file"
+    },
+    {
+      "path": "src/components/DCF/DCFCalculator.tsx",
+      "accessCount": 6,
+      "lastAccessed": 1781762786777,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/quant/montecarlo.ts",
+      "accessCount": 5,
+      "lastAccessed": 1781801856203,
+      "type": "file"
+    },
+    {
+      "path": "src/types/fund.ts",
+      "accessCount": 5,
+      "lastAccessed": 1781801869035,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/quant/stats.ts",
+      "accessCount": 5,
+      "lastAccessed": 1781803152371,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/quant/types.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781802013136,
+      "type": "file"
+    },
+    {
+      "path": "src/components/FinFox/ChatPanel.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1781731306404,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/irr.ts",
+      "accessCount": 3,
+      "lastAccessed": 1781801852189,
       "type": "file"
     },
     {
       "path": "package.json",
-      "accessCount": 7,
-      "lastAccessed": 1780265725363,
+      "accessCount": 2,
+      "lastAccessed": 1781730674227,
       "type": "file"
     },
     {
-      "path": "docs/templates/feature-spec-template.md",
-      "accessCount": 5,
-      "lastAccessed": 1780117779176,
-      "type": "file"
-    },
-    {
-      "path": ".claude/context/README.md",
-      "accessCount": 5,
-      "lastAccessed": 1780119012869,
+      "path": "README.md",
+      "accessCount": 2,
+      "lastAccessed": 1781730686781,
       "type": "file"
     },
     {
       "path": "docs/DECISION_LOG.md",
-      "accessCount": 4,
-      "lastAccessed": 1780374156048,
-      "type": "file"
-    },
-    {
-      "path": "src/components/ProGate.tsx",
-      "accessCount": 3,
-      "lastAccessed": 1780118254064,
-      "type": "file"
-    },
-    {
-      "path": "src/components/IB/IBSimulator.tsx",
-      "accessCount": 3,
-      "lastAccessed": 1780119754533,
-      "type": "file"
-    },
-    {
-      "path": "CODEBASE.md",
       "accessCount": 2,
-      "lastAccessed": 1780117450070,
+      "lastAccessed": 1781730696042,
       "type": "file"
     },
     {
-      "path": "vite.config.ts",
+      "path": "src/utils/fundLifecycle.ts",
       "accessCount": 2,
-      "lastAccessed": 1780265773906,
+      "lastAccessed": 1781730721772,
       "type": "file"
     },
     {
-      "path": "docs/outreach/club-vp-email.md",
+      "path": "src/utils/portfolio.ts",
       "accessCount": 2,
-      "lastAccessed": 1780374165487,
+      "lastAccessed": 1781730991230,
       "type": "file"
     },
     {
-      "path": "docs/outreach/professor-email.md",
+      "path": "src/utils/performance.ts",
       "accessCount": 2,
-      "lastAccessed": 1780374166544,
+      "lastAccessed": 1781730991903,
       "type": "file"
     },
     {
-      "path": "docs/outreach/club-drip-sequence.md",
+      "path": "src/utils/stressTest.ts",
       "accessCount": 2,
-      "lastAccessed": 1780374166731,
+      "lastAccessed": 1781730992141,
       "type": "file"
     },
     {
-      "path": "docs/social/twitter-threads.md",
+      "path": "src/hooks/useFundModel.ts",
       "accessCount": 2,
-      "lastAccessed": 1780374167242,
+      "lastAccessed": 1781731277171,
       "type": "file"
     },
     {
-      "path": "docs/social/faq-content.md",
+      "path": "src/components/JCurve/JCurveTab.tsx",
       "accessCount": 2,
-      "lastAccessed": 1780374167962,
+      "lastAccessed": 1781731285986,
       "type": "file"
     },
     {
-      "path": "src/main.tsx",
-      "accessCount": 1,
-      "lastAccessed": 1780117439148,
+      "path": "src/utils/__tests__/quant/stats.test.ts",
+      "accessCount": 2,
+      "lastAccessed": 1781732381617,
       "type": "file"
     },
     {
-      "path": "PRODUCT_STRATEGY.md",
-      "accessCount": 1,
-      "lastAccessed": 1780117440000,
+      "path": "api/chat.ts",
+      "accessCount": 2,
+      "lastAccessed": 1781761607701,
       "type": "file"
     },
     {
-      "path": "src/test/vcRound.test.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117448633,
-      "type": "file"
-    },
-    {
-      "path": "src/test/setup.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117449941,
-      "type": "file"
-    },
-    {
-      "path": "src/utils/__tests__/performance.test.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117450407,
+      "path": "src/utils/lbo.ts",
+      "accessCount": 2,
+      "lastAccessed": 1781801852107,
       "type": "file"
     },
     {
       "path": "src/utils/waterfall.ts",
       "accessCount": 1,
-      "lastAccessed": 1780117450771,
-      "type": "file"
-    },
-    {
-      "path": "src/utils/jCurve.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117450794,
-      "type": "file"
-    },
-    {
-      "path": "src/utils/irr.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117450883,
-      "type": "file"
-    },
-    {
-      "path": "src/utils/lbo.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117451089,
-      "type": "file"
-    },
-    {
-      "path": "src/utils/fundLifecycle.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117456386,
-      "type": "file"
-    },
-    {
-      "path": "src/utils/portfolio.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780117456443,
+      "lastAccessed": 1781730684499,
       "type": "file"
     },
     {
       "path": "src/utils/vcRound.ts",
       "accessCount": 1,
-      "lastAccessed": 1780117456507,
+      "lastAccessed": 1781730684844,
       "type": "file"
     },
     {
-      "path": "src/utils/performance.ts",
+      "path": "src/utils/jCurve.ts",
       "accessCount": 1,
-      "lastAccessed": 1780117456997,
+      "lastAccessed": 1781730686935,
+      "type": "file"
+    },
+    {
+      "path": "src/components/FundLifecycle/FundLifecycleTab.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1781730688640,
       "type": "file"
     },
     {
       "path": "src/utils/marketSizing.ts",
       "accessCount": 1,
-      "lastAccessed": 1780117457166,
+      "lastAccessed": 1781730693607,
       "type": "file"
     },
     {
-      "path": "src/test/irr.test.ts",
+      "path": "src/utils/formatting.ts",
       "accessCount": 1,
-      "lastAccessed": 1780117460927,
+      "lastAccessed": 1781730695833,
       "type": "file"
     },
     {
-      "path": "vercel.json",
+      "path": "src/components/FundLifecycle/DeploymentChart.tsx",
       "accessCount": 1,
-      "lastAccessed": 1780117484994,
+      "lastAccessed": 1781730697304,
       "type": "file"
     },
     {
-      "path": "supabase/migrations/20260521_deal_shares_throttle.sql",
+      "path": "src/components/GlobalInputs.tsx",
       "accessCount": 1,
-      "lastAccessed": 1780117485473,
+      "lastAccessed": 1781730697952,
       "type": "file"
     },
     {
-      "path": "supabase/migrations/20260522_deal_shares_percentile.sql",
+      "path": "src/components/FundLifecycle/FeeTable.tsx",
       "accessCount": 1,
-      "lastAccessed": 1780117485986,
+      "lastAccessed": 1781730697990,
       "type": "file"
     },
     {
-      "path": "vitest.config.ts",
+      "path": "src/utils/__tests__/irr.test.ts",
       "accessCount": 1,
-      "lastAccessed": 1780117605347,
+      "lastAccessed": 1781730702089,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/__tests__/waterfall.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1781730704166,
+      "type": "file"
+    },
+    {
+      "path": "src/components/DECA/DECAFinanceSuite.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1781730705737,
+      "type": "file"
+    },
+    {
+      "path": "docs/OPERATING_MODEL.md",
+      "accessCount": 1,
+      "lastAccessed": 1781730706256,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/__tests__/vcRound.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1781730706789,
+      "type": "file"
+    },
+    {
+      "path": "docs/blog/why-fundsim.md",
+      "accessCount": 1,
+      "lastAccessed": 1781730707604,
+      "type": "file"
+    },
+    {
+      "path": "src/test/lbo.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1781730727752,
+      "type": "file"
+    },
+    {
+      "path": "src/test/jCurve.test.ts",
+      "accessCount": 1,
+      "lastAccessed": 1781730728593,
+      "type": "file"
+    },
+    {
+      "path": "src/utils/finfoxApi.ts",
+      "accessCount": 1,
+      "lastAccessed": 1781730729646,
+      "type": "file"
+    },
+    {
+      "path": "src/components/StartHere/StartHereMode.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1781730738015,
+      "type": "file"
+    },
+    {
+      "path": "docs/growth/README.md",
+      "accessCount": 1,
+      "lastAccessed": 1781730739599,
+      "type": "file"
+    },
+    {
+      "path": "src/hooks/useFinFox.ts",
+      "accessCount": 1,
+      "lastAccessed": 1781731277822,
+      "type": "file"
+    },
+    {
+      "path": "src/components/FinFox/FinFoxProvider.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1781731285443,
       "type": "file"
     },
     {
       "path": "src/lib/posthog.ts",
       "accessCount": 1,
-      "lastAccessed": 1780118113675,
+      "lastAccessed": 1781731294189,
       "type": "file"
     },
     {
-      "path": "api/create-checkout.ts",
+      "path": ".claude/agents/finance-engine-reviewer.md",
       "accessCount": 1,
-      "lastAccessed": 1780118124267,
+      "lastAccessed": 1781731315596,
       "type": "file"
     },
     {
-      "path": "docs/specs/posthog-revenue-funnel-events.md",
+      "path": "src/components/PathFlow/PathFlowMap.tsx",
       "accessCount": 1,
-      "lastAccessed": 1780118210245,
-      "type": "file"
-    },
-    {
-      "path": "src/test/proReturn.test.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780118213635,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/proReturn.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780118229604,
-      "type": "file"
-    },
-    {
-      "path": ".claude/launch.json",
-      "accessCount": 1,
-      "lastAccessed": 1780118378680,
-      "type": "file"
-    },
-    {
-      "path": "src/lib/useProStatus.ts",
-      "accessCount": 1,
-      "lastAccessed": 1780119658139,
+      "lastAccessed": 1781731322172,
       "type": "file"
     }
   ],

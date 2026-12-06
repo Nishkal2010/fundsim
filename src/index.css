@@ -13,8 +13,8 @@
   --text-primary: #ece9e2;
   --text-secondary: #a6a8b0;
   --text-muted: #7d808a;
-  --accent-indigo: #c6a14b;
-  --accent-indigo-light: #d9be7a;
+  --accent-gold: #c6a14b;
+  --accent-gold-light: #d9be7a;
   --accent-emerald: #1fa971;
   --accent-red: #e0524f;
   --accent-amber: #e8913a;
@@ -122,7 +122,7 @@ h3,
 }
 
 .btn-nav:focus-visible {
-  outline: 2px solid var(--accent-indigo);
+  outline: 2px solid var(--accent-gold);
   outline-offset: 2px;
 }
 
@@ -171,7 +171,7 @@ input[type="range"]::-webkit-slider-runnable-track {
   border-radius: 2px;
   background: linear-gradient(
     to right,
-    var(--accent-indigo) var(--range-progress, 50%),
+    var(--accent-gold) var(--range-progress, 50%),
     var(--bg-tertiary) var(--range-progress, 50%)
   );
 }
@@ -183,7 +183,7 @@ input[type="range"]::-moz-range-track {
 input[type="range"]::-moz-range-progress {
   height: 4px;
   border-radius: 2px;
-  background: var(--accent-indigo);
+  background: var(--accent-gold);
 }
 
 /* Thumb — centered on the track */
@@ -193,10 +193,10 @@ input[type="range"]::-webkit-slider-thumb {
   width: var(--thumb-size);
   height: var(--thumb-size);
   border-radius: 50%;
-  background: var(--accent-indigo);
+  background: var(--accent-gold);
   border: 2.5px solid #0c0d10;
   box-shadow:
-    0 0 0 2px var(--accent-indigo),
+    0 0 0 2px var(--accent-gold),
     0 2px 8px rgba(198, 161, 75, 0.4);
   cursor: grab;
   transition:
@@ -221,9 +221,9 @@ input[type="range"]::-moz-range-thumb {
   width: var(--thumb-size);
   height: var(--thumb-size);
   border-radius: 50%;
-  background: var(--accent-indigo);
+  background: var(--accent-gold);
   border: 2.5px solid #0c0d10;
-  box-shadow: 0 0 0 2px var(--accent-indigo);
+  box-shadow: 0 0 0 2px var(--accent-gold);
   cursor: grab;
   transition: transform 0.15s ease;
 }
@@ -233,7 +233,7 @@ input[type="range"]::-moz-range-thumb:hover {
 
 /* Focus ring */
 input[type="range"]:focus-visible {
-  outline: 2px solid var(--accent-indigo);
+  outline: 2px solid var(--accent-gold);
   outline-offset: 3px;
   border-radius: 4px;
 }

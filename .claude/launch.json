@@ -2,10 +2,127 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "nexus-frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "/Users/nishkaldachepelly/dealswipe/frontend"
+      ],
+      "port": 5300,
+      "autoPort": false
+    },
+    {
       "name": "fundsim-dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5200
+    },
+    {
+      "name": "stakeout-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "/Users/nishkaldachepelly/stakeout"
+      ],
+      "port": 5200,
+      "autoPort": false
+    },
+    {
+      "name": "scouly-fix-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "/tmp/wt-fix"],
+      "port": 5200,
+      "autoPort": false
+    },
+    {
+      "name": "scouly-thesis-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "/private/tmp/wt-thesis-pipeline"
+      ],
+      "port": 5200,
+      "autoPort": false
+    },
+    {
+      "name": "scouly-selflearn-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "/private/tmp/wt-selflearn"],
+      "port": 5200,
+      "autoPort": false
+    },
+    {
+      "name": "scouly-seo-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "/private/tmp/wt-seo"],
+      "port": 5200,
+      "autoPort": false
+    },
+    {
+      "name": "patently-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "/Users/nishkaldachepelly/patently"
+      ],
+      "port": 5300,
+      "autoPort": false
+    },
+    {
+      "name": "fundsim-mobile-web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "serve",
+        "/Users/nishkaldachepelly/fundsim-mobile/dist",
+        "-l",
+        "4178",
+        "-s"
+      ],
+      "port": 4178
+    },
+    {
+      "name": "nexus-os",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "/Users/nishkaldachepelly/nexus-os"
+      ],
+      "port": 5400,
+      "autoPort": false
+    },
+    {
+      "name": "nishkal-portfolio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        "/Users/nishkaldachepelly/nishkal-portfolio"
+      ],
+      "port": 5300,
+      "autoPort": false
+    },
+    {
+      "name": "scafflow-redesign",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "serve",
+        "/Users/nishkaldachepelly/scafflow-redesign",
+        "-l",
+        "5350"
+      ],
+      "port": 5350,
+      "autoPort": false
     }
   ]
 }

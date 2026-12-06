@@ -12,8 +12,6 @@ export default {
         "text-primary": "#ECE9E2",
         "text-secondary": "#A6A8B0",
         "text-muted": "#7D808A",
-        "accent-indigo": "#C6A14B",
-        "accent-indigo-light": "#D9BE7A",
         "accent-gold": "#C6A14B",
         "accent-gold-light": "#D9BE7A",
         "accent-emerald": "#1FA971",

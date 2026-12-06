@@ -111,7 +111,7 @@ export function Header({
               onChallenge();
             }}
             style={{
-              color: "var(--accent-indigo-light)",
+              color: "var(--accent-gold-light)",
               borderColor: "rgba(198, 161, 75,0.3)",
             }}
             title="Weekly Deal Challenge"

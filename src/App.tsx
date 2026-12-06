@@ -12,7 +12,6 @@ import { Footer } from "./components/Footer";
 import { LoginPage } from "./components/LoginPage";
 import { SimulatorSelector } from "./components/SimulatorSelector";
 import type { SimulatorId } from "./components/SimulatorSelector";
-import { Hero } from "./components/Hero";
 import { KeyboardShortcutsModal } from "./components/KeyboardShortcutsModal";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import {
@@ -27,11 +26,6 @@ import { ChatPanel } from "./components/FinFox/ChatPanel";
 import { useFinFox } from "./hooks/useFinFox";
 import LoadingSkeleton from "./components/LoadingSkeleton";
 import { ShareView } from "./components/ShareView";
-const OnboardingTour = React.lazy(() =>
-  import("./components/OnboardingTour").then((m) => ({
-    default: m.OnboardingTour,
-  })),
-);
 const FundLifecycleTab = React.lazy(() =>
   import("./components/FundLifecycle/FundLifecycleTab").then((m) => ({
     default: m.FundLifecycleTab,
@@ -154,9 +148,6 @@ const ScenarioCompare = React.lazy(() =>
 const StatusPage = React.lazy(() =>
   import("./components/StatusPage").then((m) => ({ default: m.StatusPage })),
 );
-const PathFlowMap = React.lazy(
-  () => import("./components/PathFlow/PathFlowMap"),
-);
 const LeaderboardPanel = React.lazy(() =>
   import("./components/Leaderboard/LeaderboardPanel").then((m) => ({
     default: m.LeaderboardPanel,
@@ -170,11 +161,6 @@ const DealChallengeModal = React.lazy(() =>
 const AssignmentBuilder = React.lazy(() =>
   import("./components/Assignment/AssignmentBuilder").then((m) => ({
     default: m.AssignmentBuilder,
-  })),
-);
-const StartHereMode = React.lazy(() =>
-  import("./components/StartHere/StartHereMode").then((m) => ({
-    default: m.StartHereMode,
   })),
 );
 const PricePathsTab = React.lazy(() =>
@@ -287,12 +273,6 @@ function AppContent({ user, onLogout }: AppContentProps) {
       window.location.hash === "#assignment-builder",
   );
   const [hash, setHash] = useState(() => window.location.hash.replace("#", ""));
-  const [showStartHere, setShowStartHere] = useState(
-    () => isFlagEnabled("startHere") && !localStorage.getItem("startHere_seen"),
-  );
-  // Holds a pending FinFox message to fire after React commits the new
-  // activeSimulator state — avoids the 400ms magic-number race in StartHereMode.
-  const pendingFinfoxMsg = React.useRef<string | null>(null);
 
   useEffect(() => {
     const onHash = () => {
@@ -323,7 +303,7 @@ function AppContent({ user, onLogout }: AppContentProps) {
 
   // Sync simulator + active tab into FinFox so the chatbot's quick chips
   // and system prompt reflect exactly what the user is looking at.
-  const { setActiveSim, setActiveScreen, openChat } = useFinFox();
+  const { setActiveSim, setActiveScreen } = useFinFox();
   useEffect(() => {
     setActiveSim(activeSimulator);
     if (activeSimulator === null) {
@@ -345,16 +325,6 @@ function AppContent({ user, onLogout }: AppContentProps) {
     if (activeSimulator === "quant") setActiveScreen(activeQuantTab);
   }, [activeSimulator, activeQuantTab, setActiveScreen]);
 
-  // Fire the FinFox greeting that StartHere queued AFTER React has committed
-  // the new activeSimulator + tab state — this is the proper handshake that
-  // replaces the fragile 400ms setTimeout that lived inside StartHereMode.
-  useEffect(() => {
-    const msg = pendingFinfoxMsg.current;
-    if (msg && activeSimulator !== null) {
-      pendingFinfoxMsg.current = null;
-      openChat(msg);
-    }
-  }, [activeSimulator, openChat]);
 
   // Scroll to top whenever a simulator is entered or tab changes within a sim.
   // Without this, entering a simulator can land the user mid-page.
@@ -520,51 +490,9 @@ function AppContent({ user, onLogout }: AppContentProps) {
               transition={{ duration: 0.2 }}
               className="flex-1"
             >
-              <Hero
-                onStart={() => {
-                  document
-                    .getElementById("simulator-selector")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
-              />
-              {isFlagEnabled("startHere") && (
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    padding: "0 1.5rem 1.25rem",
-                  }}
-                >
-                  <button
-                    onClick={() => setShowStartHere(true)}
-                    style={{
-                      background: "rgba(217, 190, 122,0.08)",
-                      border: "1px solid rgba(217, 190, 122,0.3)",
-                      borderRadius: 10,
-                      color: "#d9be7a",
-                      fontSize: 14,
-                      fontWeight: 600,
-                      padding: "10px 22px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    New here? Start here →
-                  </button>
-                </div>
-              )}
               <div id="simulator-selector">
                 <SimulatorSelector onSelect={setActiveSimulator} />
               </div>
-              <React.Suspense fallback={null}>
-                <PathFlowMap
-                  onSelectSimulator={setActiveSimulator}
-                  onSelectPETab={(t) => setActivePETab(t as PETabId)}
-                  onSelectVCTab={(t) => setActiveVCTab(t as VCTabId)}
-                  onSelectIBView={(v) =>
-                    setIbView(v as "simulator" | "compare" | "roleplay")
-                  }
-                />
-              </React.Suspense>
             </motion.div>
           )}
 
@@ -786,38 +714,11 @@ function AppContent({ user, onLogout }: AppContentProps) {
           <AssignmentBuilder onClose={() => setShowAssignmentBuilder(false)} />
         </React.Suspense>
       )}
-      {showStartHere && (
-        <React.Suspense fallback={null}>
-          <StartHereMode
-            onClose={() => {
-              localStorage.setItem("startHere_seen", "1");
-              setShowStartHere(false);
-            }}
-            onComplete={(sim, peTab, vcTab, ib, finfoxMsg) => {
-              localStorage.setItem("startHere_seen", "1");
-              setShowStartHere(false);
-              // Queue finfox message before setting simulator so the useEffect
-              // can pick it up on the same render cycle that commits the new tab.
-              if (finfoxMsg) pendingFinfoxMsg.current = finfoxMsg;
-              setActiveSimulator(sim);
-              if (peTab) setActivePETab(peTab);
-              if (vcTab) setActiveVCTab(vcTab);
-              if (ib) setIbView(ib);
-            }}
-          />
-        </React.Suspense>
-      )}
 
       {/* FinFox chatbot */}
       <ChatPanel />
       <FinFoxMascot />
 
-      {/* Onboarding tour — lazy-loaded, fires once per browser on the home screen */}
-      {activeSimulator === null && !hash && (
-        <React.Suspense fallback={null}>
-          <OnboardingTour />
-        </React.Suspense>
-      )}
     </div>
   );
 }
